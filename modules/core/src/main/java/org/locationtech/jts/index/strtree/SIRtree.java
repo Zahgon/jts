@@ -21,88 +21,65 @@ import java.util.List;
  * P. Rigaux, Michel Scholl and Agnes Voisard. Spatial Databases With
  * Application To GIS. Morgan Kaufmann, San Francisco, 2002.
  * <p>
- * This class is thread-safe.  Building the tree is synchronized, 
+ * This class is thread-safe.  Building the tree is synchronized,
  * and querying is stateless.
- * 
+ *
  * @see STRtree
  *
  * @version 1.7
  */
 public class SIRtree extends AbstractSTRtree {
 
-  private Comparator comparator = new Comparator() {
-    public int compare(Object o1, Object o2) {
-      return compareDoubles(
-          ((Interval)((Boundable)o1).getBounds()).getCentre(),
-          ((Interval)((Boundable)o2).getBounds()).getCentre());
-    }
-  };
+    private Comparator comparator = new Comparator() {
 
-  private IntersectsOp intersectsOp = new IntersectsOp() {
-    public boolean intersects(Object aBounds, Object bBounds) {
-      return ((Interval)aBounds).intersects((Interval)bBounds);
-    }
-  };
-  
-  /**
-   * Constructs an SIRtree with the default node capacity.
-   */
-  public SIRtree() { this(10); }
-   
-  /**
-   * Constructs an SIRtree with the given maximum number of child nodes that
-   * a node may have
-   */
-  public SIRtree(int nodeCapacity) {
-    super(nodeCapacity);
-  }
-
-  protected AbstractNode createNode(int level) {
-    return new AbstractNode(level) {
-      protected Object computeBounds() {
-        Interval bounds = null;
-        for (Iterator i = getChildBoundables().iterator(); i.hasNext(); ) {
-          Boundable childBoundable = (Boundable) i.next();
-          if (bounds == null) {
-            bounds = new Interval((Interval)childBoundable.getBounds());
-          }
-          else {
-            bounds.expandToInclude((Interval)childBoundable.getBounds());
-          }
+        public int compare(Object o1, Object o2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        return bounds;
-      }
     };
-  }
 
-  /**
-   * Inserts an item having the given bounds into the tree.
-   */
-  public void insert(double x1, double x2, Object item) {
-    super.insert(new Interval(Math.min(x1, x2), Math.max(x1, x2)), item);
-  }
+    private IntersectsOp intersectsOp = new IntersectsOp() {
 
-  /**
-   * Returns items whose bounds intersect the given value.
-   */
-  public List query(double x) {
-    return query(x, x);
-  }
+        public boolean intersects(Object aBounds, Object bBounds) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-  /**
-   * Returns items whose bounds intersect the given bounds.
-   * @param x1 possibly equal to x2
-   */
-  public List query(double x1, double x2) {
-    return super.query(new Interval(Math.min(x1, x2), Math.max(x1, x2)));
-  }
+    /**
+     * Constructs an SIRtree with the default node capacity.
+     */
+    public SIRtree() {
+        this(10);
+    }
 
-  protected IntersectsOp getIntersectsOp() {
-    return intersectsOp;
-  }
+    /**
+     * Constructs an SIRtree with the given maximum number of child nodes that
+     * a node may have
+     */
+    public SIRtree(int nodeCapacity) {
+        super(nodeCapacity);
+    }
 
-  protected Comparator getComparator() {
-    return comparator;
-  }
+    protected AbstractNode createNode(int level) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void insert(double x1, double x2, Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List query(double x) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List query(double x1, double x2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected IntersectsOp getIntersectsOp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected Comparator getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

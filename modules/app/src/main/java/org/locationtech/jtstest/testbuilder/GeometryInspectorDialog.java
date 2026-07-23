@@ -13,50 +13,39 @@ package org.locationtech.jtstest.testbuilder;
 
 import java.awt.Frame;
 import javax.swing.JDialog;
-
 import org.locationtech.jts.geom.Geometry;
-
 
 /**
  * @version 1.7
  */
-public class GeometryInspectorDialog extends JDialog
-{
+public class GeometryInspectorDialog extends JDialog {
 
-  InspectorPanel inspectPanel;
-  
-  public GeometryInspectorDialog(Frame frame, String title, boolean modal)
-  {
-    super(frame, title, modal);
-    try {
-      initUI();
-      pack();
-      setSize(500, 500);
+    InspectorPanel inspectPanel;
+
+    public GeometryInspectorDialog(Frame frame, String title, boolean modal) {
+        super(frame, title, modal);
+        try {
+            initUI();
+            pack();
+            setSize(500, 500);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-    catch (Exception ex) {
-      ex.printStackTrace();
+
+    public GeometryInspectorDialog() {
+        this(null, "", false);
     }
-  }
 
-  public GeometryInspectorDialog()
-  {
-    this(null, "", false);
-  }
+    public GeometryInspectorDialog(Frame frame) {
+        this(frame, "Geometry Inspector", false);
+    }
 
-  public GeometryInspectorDialog(Frame frame)
-  {
-    this(frame, "Geometry Inspector", false);
-  }
-  
-  void initUI() throws Exception
-  {
-    inspectPanel = new InspectorPanel(false);
-    getContentPane().add(inspectPanel);
-  }
+    void initUI() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setGeometry(int geomIndex, Geometry geometry) {
-    String tag = geomIndex == 0 ? AppStrings.GEOM_LABEL_A : AppStrings.GEOM_LABEL_B;
-    inspectPanel.setGeometry(tag, geometry, geomIndex, false);
-  }
-
+    public void setGeometry(int geomIndex, Geometry geometry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

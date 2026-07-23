@@ -12,47 +12,38 @@
 package org.locationtech.jts.index.intervalrtree;
 
 import java.util.Comparator;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.index.ItemVisitor;
 import org.locationtech.jts.io.WKTWriter;
 
+public abstract class IntervalRTreeNode {
 
-public abstract class IntervalRTreeNode 
-{
-	protected double min = Double.POSITIVE_INFINITY;
-	protected double max = Double.NEGATIVE_INFINITY;
+    protected double min = Double.POSITIVE_INFINITY;
 
-	public double getMin() { return min; }
-	public double getMax() { return max; }
-	
-	public abstract void query(double queryMin, double queryMax, ItemVisitor visitor);
-	
-	protected boolean intersects(double queryMin, double queryMax)
-	{
-		if (min > queryMax 
-				|| max < queryMin)
-			return false;
-		return true;
-	}
+    protected double max = Double.NEGATIVE_INFINITY;
 
-	public String toString()
-	{
-		return WKTWriter.toLineString(new Coordinate(min, 0), new Coordinate(max, 0));
-	}
-  
-  public static class NodeComparator implements Comparator
-  {
-    public int compare(Object o1, Object o2)
-    {
-      IntervalRTreeNode n1 = (IntervalRTreeNode) o1;
-      IntervalRTreeNode n2 = (IntervalRTreeNode) o2;
-      double mid1 = (n1.min + n1.max) / 2;
-      double mid2 = (n2.min + n2.max) / 2;
-      if (mid1 < mid2) return -1;
-      if (mid1 > mid2) return 1;
-      return 0;
+    public double getMin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    public double getMax() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public abstract void query(double queryMin, double queryMax, ItemVisitor visitor);
+
+    protected boolean intersects(double queryMin, double queryMax) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static class NodeComparator implements Comparator {
+
+        public int compare(Object o1, Object o2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

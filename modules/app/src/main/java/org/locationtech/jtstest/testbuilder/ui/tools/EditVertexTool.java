@@ -17,120 +17,56 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import javax.swing.SwingUtilities;
-
 import org.locationtech.jts.awt.GeometryCollectionShape;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jtstest.testbuilder.AppCursors;
 import org.locationtech.jtstest.testbuilder.geom.GeometryLocation;
 
-
 /**
  * @version 1.7
  */
-public class EditVertexTool 
-extends IndicatorTool 
-{
-  private static EditVertexTool instance = null;
+public class EditVertexTool extends IndicatorTool {
 
-  //Point2D currentIndicatorLoc = null;
-  Coordinate currentVertexLoc = null;
-  
-  private Coordinate selectedVertexLocation = null;
-  private Coordinate[] adjVertices = null;
+    private static EditVertexTool instance = null;
 
-  public static EditVertexTool getInstance() {
-    if (instance == null)
-      instance = new EditVertexTool();
-    return instance;
-  }
+    //Point2D currentIndicatorLoc = null;
+    Coordinate currentVertexLoc = null;
 
-  private EditVertexTool() {
-    super(AppCursors.EDIT_VERTEX);
-  }
+    private Coordinate selectedVertexLocation = null;
 
-  public void mousePressed(MouseEvent e) {
-  	currentVertexLoc = null;
-    if (SwingUtilities.isRightMouseButton(e))
-      return;
-    
-    // initiate moving a vertex
-    Coordinate mousePtModel = toModelCoordinate(e.getPoint());
-    double tolModel = getModelSnapTolerance();
+    private Coordinate[] adjVertices = null;
 
-    selectedVertexLocation = geomModel().locateVertexPt(mousePtModel, tolModel);
-    if (selectedVertexLocation != null) {
-      adjVertices = geomModel().findAdjacentVertices(selectedVertexLocation);
-      currentVertexLoc = selectedVertexLocation;
-      redrawIndicator();
+    public static EditVertexTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public void mouseReleased(MouseEvent e) {
-    if (SwingUtilities.isRightMouseButton(e))
-      return;
-    
-    clearIndicator();
-    // finish the move of the vertex
-    if (selectedVertexLocation != null) {
-      Coordinate newLoc = toModelSnapped(e.getPoint());
-      geomModel().moveVertex(selectedVertexLocation, newLoc);
+    private EditVertexTool() {
+        super(AppCursors.EDIT_VERTEX);
     }
-  }
 
-  public void mouseDragged(MouseEvent e) {
-  	currentVertexLoc = toModelSnapped(e.getPoint());
-    if (selectedVertexLocation != null)
-      redrawIndicator();
-  }
-
-  public void mouseClicked(MouseEvent e) {
-    if (! SwingUtilities.isRightMouseButton(e))
-      return;
-    
-    Coordinate mousePtModel = toModelCoordinate(e.getPoint());
-    double tolModel = getModelSnapTolerance();
-
-    boolean isMove = ! e.isControlDown();
-    if (isMove) {
-      GeometryLocation geomLoc = geomModel().locateNonVertexPoint(mousePtModel, tolModel);
-      //System.out.println("Testing: insert vertex at " + geomLoc);
-      if (geomLoc != null) {
-        geomModel().setGeometry(geomLoc.insert());
-      }
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    else {  // is a delete
-      GeometryLocation geomLoc = geomModel().locateVertex(mousePtModel, tolModel);
-      //System.out.println("Testing: delete vertex at " + geomLoc);
-      if (geomLoc != null) {
-        geomModel().setGeometry(geomLoc.delete());
-      }
+
+    public void mouseReleased(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  protected Shape getShape() 
-  {
-  	GeometryCollectionShape ind = new GeometryCollectionShape();
-  	Point2D currentIndicatorLoc = toView(currentVertexLoc);
-  	ind.add(getIndicatorCircle(currentIndicatorLoc));
-  	if (adjVertices != null) {
-  		for (int i = 0; i < adjVertices.length; i++) {
-  	    GeneralPath line = new GeneralPath();
-  	    line.moveTo((float) currentIndicatorLoc.getX(), (float) currentIndicatorLoc.getY());
-  	    Point2D pt = toView(adjVertices[i]);
-  	    line.lineTo((float) pt.getX(), (float) pt.getY());
-  	    ind.add(line);
-  		}
-  	}
-  	return ind;
-  	
-//    return getIndicatorCircle(currentIndicatorLoc);
-  }
+    public void mouseDragged(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private static final double IND_CIRCLE_RADIUS = 10.0;
+    public void mouseClicked(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  protected Shape getIndicatorCircle(Point2D p) {
-    return new Ellipse2D.Double(p.getX() - (IND_CIRCLE_RADIUS / 2), p.getY()
-        - (IND_CIRCLE_RADIUS / 2), IND_CIRCLE_RADIUS, IND_CIRCLE_RADIUS);
-  }
+    protected Shape getShape() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private static final double IND_CIRCLE_RADIUS = 10.0;
+
+    protected Shape getIndicatorCircle(Point2D p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

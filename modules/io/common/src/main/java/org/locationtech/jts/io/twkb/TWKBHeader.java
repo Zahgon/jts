@@ -13,7 +13,6 @@ package org.locationtech.jts.io.twkb;
 
 import java.util.Objects;
 import java.util.function.Function;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -31,7 +30,6 @@ import org.locationtech.jts.geom.Polygon;
 class TWKBHeader {
 
     public TWKBHeader() {
-
     }
 
     public TWKBHeader(TWKBHeader other) {
@@ -49,128 +47,112 @@ class TWKBHeader {
     }
 
     public GeometryType geometryType() {
-        return this.geometryType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int xyPrecision() {
-        return this.xyPrecision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasBBOX() {
-        return this.hasBBOX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasSize() {
-        return this.hasSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasIdList() {
-        return this.hasIdList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return this.isEmpty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasZ() {
-        return this.hasZ;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasM() {
-        return this.hasM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int zPrecision() {
-        return this.zPrecision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int mPrecision() {
-        return this.mPrecision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setGeometryType(GeometryType geometryType) {
-        this.geometryType = geometryType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setXyPrecision(int xyPrecision) {
-        this.xyPrecision = xyPrecision;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setHasBBOX(boolean hasBBOX) {
-        this.hasBBOX = hasBBOX;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setHasSize(boolean hasSize) {
-        this.hasSize = hasSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setHasIdList(boolean hasIdList) {
-        this.hasIdList = hasIdList;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setEmpty(boolean empty) {
-        isEmpty = empty;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setHasZ(boolean hasZ) {
-        this.hasZ = hasZ;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setHasM(boolean hasM) {
-        this.hasM = hasM;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setZPrecision(int zPrecision) {
-        this.zPrecision = zPrecision;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setMPrecision(int mPrecision) {
-        this.mPrecision = mPrecision;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBHeader setGeometryBodySize(int geometryBodySize) {
-        this.geometryBodySize = geometryBodySize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TWKBHeader{" +
-            "geometryType=" + geometryType +
-            ", xyPrecision=" + xyPrecision +
-            ", hasBBOX=" + hasBBOX +
-            ", hasSize=" + hasSize +
-            ", hasIdList=" + hasIdList +
-            ", isEmpty=" + isEmpty +
-            ", hasZ=" + hasZ +
-            ", hasM=" + hasM +
-            ", zPrecision=" + zPrecision +
-            ", mPrecision=" + mPrecision +
-            ", geometryBodySize=" + geometryBodySize +
-            '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int geometryBodySize() {
-        return this.geometryBodySize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     enum GeometryType {
-        POINT(1, GeometryFactory::createPoint), //
-        LINESTRING(2, GeometryFactory::createLineString), //
-        POLYGON(3, GeometryFactory::createPolygon), //
-        MULTIPOINT(4, GeometryFactory::createMultiPoint), //
-        MULTILINESTRING(5, GeometryFactory::createMultiLineString), //
-        MULTIPOLYGON(6, GeometryFactory::createMultiPolygon), //
+
+        //
+        POINT(1, GeometryFactory::createPoint),
+        //
+        LINESTRING(2, GeometryFactory::createLineString),
+        //
+        POLYGON(3, GeometryFactory::createPolygon),
+        //
+        MULTIPOINT(4, GeometryFactory::createMultiPoint),
+        //
+        MULTILINESTRING(5, GeometryFactory::createMultiLineString),
+        //
+        MULTIPOLYGON(6, GeometryFactory::createMultiPolygon),
         GEOMETRYCOLLECTION(7, GeometryFactory::createGeometryCollection);
 
         private final int value;
@@ -183,7 +165,7 @@ class TWKBHeader {
         }
 
         public int getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // held as a class variable cause calling values() on a tight loop has a non-depreciable
@@ -191,31 +173,15 @@ class TWKBHeader {
         private static final GeometryType[] VALUES = GeometryType.values();
 
         public static GeometryType valueOf(int value) {
-            return VALUES[value - 1];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static GeometryType valueOf(Class<? extends Geometry> gclass) {
-            Objects.requireNonNull(gclass);
-            if (Point.class.isAssignableFrom(gclass))
-                return POINT;
-            if (LineString.class.isAssignableFrom(gclass))
-                return LINESTRING;
-            if (Polygon.class.isAssignableFrom(gclass))
-                return POLYGON;
-            if (MultiPoint.class.isAssignableFrom(gclass))
-                return MULTIPOINT;
-            if (MultiLineString.class.isAssignableFrom(gclass))
-                return MULTILINESTRING;
-            if (MultiPolygon.class.isAssignableFrom(gclass))
-                return MULTIPOLYGON;
-            if (GeometryCollection.class.isAssignableFrom(gclass))
-                return GEOMETRYCOLLECTION;
-
-            throw new IllegalArgumentException("Unrecognized geometry tpye: " + gclass);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Geometry createEmpty(GeometryFactory factory) {
-            return this.emptyBuilder.apply(factory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -230,7 +196,7 @@ class TWKBHeader {
     private boolean hasIdList = false;
 
     public boolean hasExtendedPrecision() {
-        return hasZ() || hasM();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isEmpty = false;
@@ -252,28 +218,10 @@ class TWKBHeader {
     private int geometryBodySize;
 
     public int getDimensions() {
-        return 2 + (hasZ ? 1 : 0) + (hasM ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPrecision(final int dimensionIndex) {
-        switch (dimensionIndex) {
-        case 0:
-        case 1:
-            return xyPrecision;
-        case 2:
-            if (!(hasZ || hasM)) {
-                throw new IllegalArgumentException("Geometry only has XY dimensions.");
-            }
-            return hasZ ? zPrecision : mPrecision;
-        case 3:
-            if (!(hasZ && hasM)) {
-                throw new IllegalArgumentException("Geometry has no M dimension.");
-            }
-            return mPrecision;
-        default:
-            throw new IllegalArgumentException(
-                    "Dimension index shall be between 0 and 3: " + dimensionIndex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

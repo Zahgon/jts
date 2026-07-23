@@ -9,43 +9,30 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.index;
 
 import java.util.ArrayList;
 
 /**
  * Builds an array of all visited items.
- * 
+ *
  * @version 1.7
  */
-public class ArrayListVisitor
-    implements ItemVisitor
-{
+public class ArrayListVisitor implements ItemVisitor {
 
-  private ArrayList items = new ArrayList();
-  
-  /**
-   * Creates a new instance.
-   */
-  public ArrayListVisitor() {
-  }
+    private ArrayList items = new ArrayList();
 
-  /**
-   * Visits an item.
-   * 
-   * @param item the item to visit
-   */
-  public void visitItem(Object item)
-  {
-    items.add(item);
-  }
+    /**
+     * Creates a new instance.
+     */
+    public ArrayListVisitor() {
+    }
 
-  /**
-   * Gets the array of visited items.
-   * 
-   * @return the array of items
-   */
-  public ArrayList getItems() { return items; }
+    public void visitItem(Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public ArrayList getItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

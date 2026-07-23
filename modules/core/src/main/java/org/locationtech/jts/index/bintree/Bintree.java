@@ -16,7 +16,6 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-
 /**
  * An <code>BinTree</code> (or "Binary Interval Tree")
  * is a 1-dimensional version of a quadtree.
@@ -24,9 +23,9 @@ import java.util.List;
  * be the projection of 2-D objects on an axis).
  * It supports range searching
  * (where the range may be a single point).
- * This structure is dynamic - 
- * new items can be added at any time,   
- * and it will support deletion of items 
+ * This structure is dynamic -
+ * new items can be added at any time,
+ * and it will support deletion of items
  * (although this is not currently implemented).
  * <p>
  * This implementation does not require specifying the extent of the inserted
@@ -46,144 +45,69 @@ import java.util.List;
  *
  * @version 1.7
  */
-public class Bintree
-{
-  /**
-   * Ensure that the Interval for the inserted item has non-zero extents.
-   * Use the current minExtent to pad it, if necessary
-   */
-  public static Interval ensureExtent(Interval itemInterval, double minExtent)
-  {
-    double min = itemInterval.getMin();
-    double max = itemInterval.getMax();
-    // has a non-zero extent
-    if (min != max) return itemInterval;
+public class Bintree {
 
-    // pad extent
-    if (min == max) {
-      min = min - minExtent / 2.0;
-      max = min + minExtent / 2.0;
+    public static Interval ensureExtent(Interval itemInterval, double minExtent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return new Interval(min, max);
-  }
 
-  private Root root;
-  /**
-  *  Statistics
-  *
-  * minExtent is the minimum extent of all items
-  * inserted into the tree so far. It is used as a heuristic value
-  * to construct non-zero extents for features with zero extent.
-  * Start with a non-zero extent, in case the first feature inserted has
-  * a zero extent in both directions.  This value may be non-optimal, but
-  * only one feature will be inserted with this value.
-  **/
-  private double minExtent = 1.0;
+    private Root root;
 
-  public Bintree()
-  {
-    root = new Root();
-  }
-
-  public int depth()
-  {
-    if (root != null) return root.depth();
-    return 0;
-  }
-  public int size()
-  {
-    if (root != null) return root.size();
-    return 0;
-  }
-  /**
-   * Compute the total number of nodes in the tree
-   *
-   * @return the number of nodes in the tree
-   */
-  public int nodeSize()
-  {
-    if (root != null) return root.nodeSize();
-    return 0;
-  }
-
-  public void insert(Interval itemInterval, Object item)
-  {
-    collectStats(itemInterval);
-    Interval insertInterval = ensureExtent(itemInterval, minExtent);
-//int oldSize = size();
-    root.insert(insertInterval, item);
-    /* DEBUG
-int newSize = size();
-System.out.println("BinTree: size = " + newSize + "   node size = " + nodeSize());
-if (newSize <= oldSize) {
-      System.out.println("Lost item!");
-      root.insert(insertInterval, item);
-      System.out.println("reinsertion size = " + size());
-}
-    */
-  }
-
-  /**
-   * Removes a single item from the tree.
-   *
-   * @param itemInterval the interval of the item to be removed
-   * @param item the item to remove
-   * @return <code>true</code> if the item was found (and thus removed)
-   */
-  public boolean remove(Interval itemInterval, Object item)
-  {
-    Interval insertInterval = ensureExtent(itemInterval, minExtent);
-    return root.remove(insertInterval, item);
-  }
-  
-  public Iterator iterator()
-  {
-    List foundItems = new ArrayList();
-    root.addAllItems(foundItems);
-    return foundItems.iterator();
-  }
-
-  public List query(double x)
-  {
-    return query(new Interval(x, x));
-  }
-
-  /**
-   * Queries the tree to find all candidate items which 
-   * may overlap the query interval.
-   * If the query interval is <tt>null</tt>, all items in the tree are found.
-   * 
-   * min and max may be the same value
-   */
-  public List query(Interval interval)
-  {
     /**
-     * the items that are matched are all items in intervals
-     * which overlap the query interval
+     *  Statistics
+     *
+     * minExtent is the minimum extent of all items
+     * inserted into the tree so far. It is used as a heuristic value
+     * to construct non-zero extents for features with zero extent.
+     * Start with a non-zero extent, in case the first feature inserted has
+     * a zero extent in both directions.  This value may be non-optimal, but
+     * only one feature will be inserted with this value.
      */
-    List foundItems = new ArrayList();
-    query(interval, foundItems);
-    return foundItems;
-  }
+    private double minExtent = 1.0;
 
-  /**
-   * Adds items in the tree which potentially overlap the query interval
-   * to the given collection.
-   * If the query interval is <tt>null</tt>, add all items in the tree.
-   * 
-   * @param interval a query interval, or null
-   * @param foundItems the candidate items found
-   */
-  public void query(Interval interval, Collection foundItems)
-  {
-    root.addAllItemsFromOverlapping(interval, foundItems);
-  }
+    public Bintree() {
+        root = new Root();
+    }
 
-  private void collectStats(Interval interval)
-  {
-    double del = interval.getWidth();
-    if (del < minExtent && del > 0.0)
-      minExtent = del;
-  }
+    public int depth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int nodeSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void insert(Interval itemInterval, Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean remove(Interval itemInterval, Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Iterator iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List query(double x) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List query(Interval interval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void query(Interval interval, Collection foundItems) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void collectStats(Interval interval) {
+        double del = interval.getWidth();
+        if (del < minExtent && del > 0.0)
+            minExtent = del;
+    }
 }

@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.simplify;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -21,22 +20,27 @@ import org.locationtech.jts.geom.LineSegment;
  * Used to index the segments in a geometry and recover the segment locations
  * from the index.
  */
-class TaggedLineSegment
-    extends LineSegment
-{
-  private Geometry parent;
-  private int index;
+class TaggedLineSegment extends LineSegment {
 
-  public TaggedLineSegment(Coordinate p0, Coordinate p1, Geometry parent, int index) {
-    super(p0, p1);
-    this.parent = parent;
-    this.index = index;
-  }
+    private Geometry parent;
 
-  public TaggedLineSegment(Coordinate p0, Coordinate p1) {
-    this(p0, p1, null, -1);
-  }
+    private int index;
 
-  public Geometry getParent() { return parent; }
-  public int getIndex() { return index; }
+    public TaggedLineSegment(Coordinate p0, Coordinate p1, Geometry parent, int index) {
+        super(p0, p1);
+        this.parent = parent;
+        this.index = index;
+    }
+
+    public TaggedLineSegment(Coordinate p0, Coordinate p1) {
+        this(p0, p1, null, -1);
+    }
+
+    public Geometry getParent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

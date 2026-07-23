@@ -13,7 +13,6 @@ package org.locationtech.jts.coverage;
 
 import java.util.HashSet;
 import java.util.Set;
-
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequenceFilter;
 import org.locationtech.jts.geom.Geometry;
@@ -26,65 +25,43 @@ import org.locationtech.jts.geom.LineSegment;
  * <p>
  * In an invalid coverage, segments might occur in 3 or more elements.
  * This situation is not detected.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 class CoverageBoundarySegmentFinder implements CoordinateSequenceFilter {
-  
-  public static Set<LineSegment> findBoundarySegments(Geometry[] geoms) {
-    Set<LineSegment> segs = new HashSet<LineSegment>();
-    CoverageBoundarySegmentFinder finder = new CoverageBoundarySegmentFinder(segs);
-    for (Geometry geom : geoms) {
-      geom.apply(finder);
+
+    public static Set<LineSegment> findBoundarySegments(Geometry[] geoms) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return segs;
-  }
 
-  public static boolean isBoundarySegment(Set<LineSegment> boundarySegs, CoordinateSequence seq, int i) {
-    LineSegment seg = createSegment(seq, i);
-    return boundarySegs.contains(seg);
-  }
-  
-  private Set<LineSegment> boundarySegs;
-
-  public CoverageBoundarySegmentFinder(Set<LineSegment> segs) {
-    this.boundarySegs = segs;
-  }
-
-  @Override
-  public void filter(CoordinateSequence seq, int i) {
-    //-- final point does not start a segment
-    if (i >= seq.size() - 1)
-      return;
-    LineSegment seg = createSegment(seq, i);
-    /**
-     * Records segments with an odd number of occurrences.
-     * In a valid coverage each segment can occur only 1 or 2 times.
-     * This does not detect invalid situations, where a segment might occur 3 or more times.
-     */
-    if (boundarySegs.contains(seg)) {
-      boundarySegs.remove(seg);
+    public static boolean isBoundarySegment(Set<LineSegment> boundarySegs, CoordinateSequence seq, int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    else {
-      boundarySegs.add(seg);
+
+    private Set<LineSegment> boundarySegs;
+
+    public CoverageBoundarySegmentFinder(Set<LineSegment> segs) {
+        this.boundarySegs = segs;
     }
-  }
 
-  private static LineSegment createSegment(CoordinateSequence seq, int i) {
-    LineSegment seg = new LineSegment(seq.getCoordinate(i), seq.getCoordinate(i + 1));
-    seg.normalize();
-    return seg;
-  }
+    @Override
+    public void filter(CoordinateSequence seq, int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isDone() {
-    return false;
-  }
+    private static LineSegment createSegment(CoordinateSequence seq, int i) {
+        LineSegment seg = new LineSegment(seq.getCoordinate(i), seq.getCoordinate(i + 1));
+        seg.normalize();
+        return seg;
+    }
 
-  @Override
-  public boolean isGeometryChanged() {
-    return false;
-  }
+    @Override
+    public boolean isDone() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean isGeometryChanged() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

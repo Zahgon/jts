@@ -13,7 +13,6 @@ package org.locationtech.jts.noding;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.algorithm.LineIntersector;
 import org.locationtech.jts.geom.Coordinate;
 
@@ -22,73 +21,38 @@ import org.locationtech.jts.geom.Coordinate;
  * and adds them as nodes
  * using {@link NodedSegmentString#addIntersection(LineIntersector, int, int, int)}.
  * <p>
- * This class is used primarily for Snap-Rounding.  
+ * This class is used primarily for Snap-Rounding.
  * For general-purpose noding, use {@link IntersectionAdder}.
  *
  * @version 1.7
  * @see IntersectionAdder
  * @deprecated see InteriorIntersectionFinderAdder
  */
-public class IntersectionFinderAdder
-    implements SegmentIntersector
-{
-  private LineIntersector li;
-  private final List interiorIntersections;
+public class IntersectionFinderAdder implements SegmentIntersector {
 
+    private LineIntersector li;
 
-  /**
-   * Creates an intersection finder which finds all proper intersections
-   *
-   * @param li the LineIntersector to use
-   */
-  public IntersectionFinderAdder(LineIntersector li)
-  {
-    this.li = li;
-    interiorIntersections = new ArrayList();
-  }
+    private final List interiorIntersections;
 
-  public List getInteriorIntersections()  {    return interiorIntersections;  }
-
-  /**
-   * This method is called by clients
-   * of the {@link SegmentIntersector} class to process
-   * intersections for two segments of the {@link SegmentString}s being intersected.
-   * Note that some clients (such as <code>MonotoneChain</code>s) may optimize away
-   * this call for segment pairs which they have determined do not intersect
-   * (e.g. by an disjoint envelope test).
-   */
-  public void processIntersections(
-      SegmentString e0,  int segIndex0,
-      SegmentString e1,  int segIndex1
-      )
-  {
-    // don't bother intersecting a segment with itself
-    if (e0 == e1 && segIndex0 == segIndex1) return;
-
-    Coordinate p00 = e0.getCoordinate(segIndex0);
-    Coordinate p01 = e0.getCoordinate(segIndex0 + 1);
-    Coordinate p10 = e1.getCoordinate(segIndex1);
-    Coordinate p11 = e1.getCoordinate(segIndex1 + 1);
-
-    li.computeIntersection(p00, p01, p10, p11);
-//if (li.hasIntersection() && li.isProper()) Debug.println(li);
-
-    if (li.hasIntersection()) {
-      if (li.isInteriorIntersection()) {
-        for (int intIndex = 0; intIndex < li.getIntersectionNum(); intIndex++) {
-          interiorIntersections.add(li.getIntersection(intIndex));
-        }
-        ((NodedSegmentString) e0).addIntersections(li, segIndex0, 0);
-        ((NodedSegmentString) e1).addIntersections(li, segIndex1, 1);
-      }
+    /**
+     * Creates an intersection finder which finds all proper intersections
+     *
+     * @param li the LineIntersector to use
+     */
+    public IntersectionFinderAdder(LineIntersector li) {
+        this.li = li;
+        interiorIntersections = new ArrayList();
     }
-  }
-  
-  /**
-   * Always process all intersections
-   * 
-   * @return false always
-   */
-  public boolean isDone() { return false; }
 
+    public List getInteriorIntersections() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void processIntersections(SegmentString e0, int segIndex0, SegmentString e1, int segIndex1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isDone() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

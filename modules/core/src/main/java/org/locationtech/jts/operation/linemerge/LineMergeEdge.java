@@ -21,17 +21,17 @@ import org.locationtech.jts.planargraph.Edge;
  * @version 1.7
  */
 public class LineMergeEdge extends Edge {
-  private LineString line;
-  /**
-   * Constructs a LineMergeEdge with vertices given by the specified LineString.
-   */
-  public LineMergeEdge(LineString line) {
-    this.line = line;
-  }
-  /**
-   * Returns the LineString specifying the vertices of this edge.
-   */
-  public LineString getLine() {
-    return line;
-  }
+
+    private LineString line;
+
+    /**
+     * Constructs a LineMergeEdge with vertices given by the specified LineString.
+     */
+    public LineMergeEdge(LineString line) {
+        this.line = line;
+    }
+
+    public LineString getLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

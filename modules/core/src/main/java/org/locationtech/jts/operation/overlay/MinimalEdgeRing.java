@@ -24,21 +24,17 @@ import org.locationtech.jts.geomgraph.EdgeRing;
  * @version 1.7
  * @see org.locationtech.jts.operation.overlay.MaximalEdgeRing
  */
-public class MinimalEdgeRing
-  extends EdgeRing
-{
+public class MinimalEdgeRing extends EdgeRing {
 
-  public MinimalEdgeRing(DirectedEdge start, GeometryFactory geometryFactory) {
-    super(start, geometryFactory);
-  }
+    public MinimalEdgeRing(DirectedEdge start, GeometryFactory geometryFactory) {
+        super(start, geometryFactory);
+    }
 
-  public DirectedEdge getNext(DirectedEdge de)
-  {
-    return de.getNextMin();
-  }
-  public void setEdgeRing(DirectedEdge de, EdgeRing er)
-  {
-    de.setMinEdgeRing(er);
-  }
+    public DirectedEdge getNext(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void setEdgeRing(DirectedEdge de, EdgeRing er) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

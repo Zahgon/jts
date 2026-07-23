@@ -16,35 +16,25 @@ import org.locationtech.jts.geom.Geometry;
 
 /**
  * Removes holes which are smaller than a given area.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
 public class SmallHoleRemover {
 
-  private static class IsSmall implements HoleRemover.Predicate {
-    private double area;
+    private static class IsSmall implements HoleRemover.Predicate {
 
-    public IsSmall(double area) {
-      this.area = area;
+        private double area;
+
+        public IsSmall(double area) {
+            this.area = area;
+        }
+
+        public boolean value(Geometry geom) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
-    public boolean value(Geometry geom) {
-      double holeArea = Area.ofRing(geom.getCoordinates());
-      return holeArea <= area;
+    public static Geometry clean(Geometry geom, double areaTolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-  }
-  
-  /**
-   * Removes small holes from the polygons in a geometry.
-   * 
-   * @param geom the geometry to clean
-   * @return the geometry with invalid holes removed
-   */
-  public static Geometry clean(Geometry geom, double areaTolerance) {
-    HoleRemover remover = new HoleRemover(geom, new IsSmall(areaTolerance));
-    return remover.getResult();
-  }
-  
 }

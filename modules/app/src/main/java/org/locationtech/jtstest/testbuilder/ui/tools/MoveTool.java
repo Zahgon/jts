@@ -18,7 +18,6 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.util.List;
-
 import org.locationtech.jts.awt.GeometryCollectionShape;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
@@ -28,128 +27,82 @@ import org.locationtech.jtstest.testbuilder.AppCursors;
 import org.locationtech.jtstest.testbuilder.geom.GeometryComponentTransformer;
 import org.locationtech.jtstest.testbuilder.geom.GeometryLocation;
 
-
 /**
  * @version 1.7
  */
-public class MoveTool 
-extends IndicatorTool 
-{
-  private static MoveTool instance = null;
+public class MoveTool extends IndicatorTool {
 
-  private Point2D startIndicatorLoc = null;
-  private Coordinate currentVertexLoc = null;
-  private Geometry targetComp;
-  
-  public static MoveTool getInstance() {
-    if (instance == null)
-      instance = new MoveTool();
-    return instance;
-  }
+    private static MoveTool instance = null;
 
-  private MoveTool() {
-    super(AppCursors.EDIT_VERTEX);
-  }
+    private Point2D startIndicatorLoc = null;
 
-  private Geometry getComponent(Coordinate pt, double tolerance) {
-    List<GeometryLocation> geoms = geomModel().getComponents(pt, tolerance);
-    if (geoms.size() <= 0) return null;
-    return geoms.get(0).getComponent();
-  }
-  
-  public void mousePressed(MouseEvent e) {
-    startIndicatorLoc = null;
-    //TODO: only start move if cursor is over geometry
-    Coordinate mousePtModel = toModelCoordinate(e.getPoint());
-    double tolModel = getModelSnapTolerance();
-    Geometry comp = getComponent(mousePtModel, tolModel);
-    if (comp == null) {
-      return;
-    }
-    //-- Ctl-Drag -> use component, otherwise use entire geom
-    targetComp = e.isControlDown() ? comp : null;
-    
-    //-- over a geom - start gesture
-    startIndicatorLoc = e.getPoint();
-  	currentVertexLoc = null;
-    
-    // initiate move
-  	currentVertexLoc = toModelCoordinate(e.getPoint());
-    redrawIndicator();
-  }
+    private Coordinate currentVertexLoc = null;
 
-  public void mouseReleased(MouseEvent e) {
-    clearIndicator();
-    // execute the move
-    if (startIndicatorLoc != null) {
-      Coordinate startLoc = toModelCoordinate((Point) startIndicatorLoc);
-      Coordinate newLoc = toModelSnapped(e.getPoint());
-      execute(startLoc, newLoc, e.isControlDown());
-    }
-    startIndicatorLoc = null;
-  }
+    private Geometry targetComp;
 
-  private void execute(Coordinate fromLoc, Coordinate toLoc, boolean isComponentMoved) {
-    double dx = toLoc.getX() - fromLoc.getX();
-    double dy = toLoc.getY() - fromLoc.getY();
-    AffineTransformation trans = AffineTransformation.translationInstance(dx, dy);
-    Geometry geomTrans = null;
-    if (isComponentMoved) {
-      geomTrans = GeometryComponentTransformer.transform(geomModel().getGeometry(), targetComp, trans);
-    }
-    else {
-      geomTrans = GeometryComponentTransformer.transform(geomModel().getGeometry(), trans);
-    }
-    geomModel().setGeometry(geomTrans);
-  }
-
-  public void mouseDragged(MouseEvent e) {
-  	currentVertexLoc = toModelSnapped(e.getPoint());
-    if (startIndicatorLoc != null)
-      redrawIndicator();
-  }
-
-  protected Shape getShape() 
-  {
-    Point2D currentIndicatorLoc = toView(currentVertexLoc);
-    GeneralPath line = new GeneralPath();
-    line.moveTo((float) currentIndicatorLoc.getX(), (float) currentIndicatorLoc.getY());
-    Point2D pt = startIndicatorLoc;
-    line.lineTo((float) pt.getX(), (float) pt.getY());
-    
-    GeometryCollectionShape ind = new GeometryCollectionShape();
-    ind.add(line);
-    
-    int dx = (int) (currentIndicatorLoc.getX() - startIndicatorLoc.getX());
-    int dy = (int) (currentIndicatorLoc.getY() - startIndicatorLoc.getY());
-    Rectangle rect = boxTarget(dx, dy);
-    if (rect != null) {
-      ind.add(rect);
+    public static MoveTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return ind;
-  }
-
-  private Rectangle boxTarget(int dx, int dy) {
-    Envelope env = null;
-    if (targetComp != null) {
-      env = targetComp.getEnvelopeInternal();
+    private MoveTool() {
+        super(AppCursors.EDIT_VERTEX);
     }
-    else if (geomModel().getGeometry() != null) {
-      env = geomModel().getGeometry().getEnvelopeInternal();
-    }
-    if (env == null) return null;
-    return box(env, dx, dy);
-  }
 
-  
-  private Rectangle box(Envelope env, int dx, int dy) {
-    Coordinate envLL = new Coordinate(env.getMinX(), env.getMinY());
-    Point2D boxLL = toView(envLL);
-    Coordinate envUR = new Coordinate(env.getMaxX(), env.getMaxY());
-    Point2D boxUR = toView(envUR);
-    int width = (int) Math.abs(boxUR.getX() - boxLL.getX());
-    int height = (int) Math.abs(boxUR.getY() - boxLL.getY());
-    return new Rectangle((int) boxLL.getX() + dx, (int) boxUR.getY() + dy, width, height);
-  }
+    private Geometry getComponent(Coordinate pt, double tolerance) {
+        List<GeometryLocation> geoms = geomModel().getComponents(pt, tolerance);
+        if (geoms.size() <= 0)
+            return null;
+        return geoms.get(0).getComponent();
+    }
+
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void mouseReleased(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void execute(Coordinate fromLoc, Coordinate toLoc, boolean isComponentMoved) {
+        double dx = toLoc.getX() - fromLoc.getX();
+        double dy = toLoc.getY() - fromLoc.getY();
+        AffineTransformation trans = AffineTransformation.translationInstance(dx, dy);
+        Geometry geomTrans = null;
+        if (isComponentMoved) {
+            geomTrans = GeometryComponentTransformer.transform(geomModel().getGeometry(), targetComp, trans);
+        } else {
+            geomTrans = GeometryComponentTransformer.transform(geomModel().getGeometry(), trans);
+        }
+        geomModel().setGeometry(geomTrans);
+    }
+
+    public void mouseDragged(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected Shape getShape() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Rectangle boxTarget(int dx, int dy) {
+        Envelope env = null;
+        if (targetComp != null) {
+            env = targetComp.getEnvelopeInternal();
+        } else if (geomModel().getGeometry() != null) {
+            env = geomModel().getGeometry().getEnvelopeInternal();
+        }
+        if (env == null)
+            return null;
+        return box(env, dx, dy);
+    }
+
+    private Rectangle box(Envelope env, int dx, int dy) {
+        Coordinate envLL = new Coordinate(env.getMinX(), env.getMinY());
+        Point2D boxLL = toView(envLL);
+        Coordinate envUR = new Coordinate(env.getMaxX(), env.getMaxY());
+        Point2D boxUR = toView(envUR);
+        int width = (int) Math.abs(boxUR.getX() - boxLL.getX());
+        int height = (int) Math.abs(boxUR.getY() - boxLL.getY());
+        return new Rectangle((int) boxLL.getX() + dx, (int) boxUR.getY() + dy, width, height);
+    }
 }

@@ -9,18 +9,13 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.util;
 
 import org.locationtech.jts.geom.Geometry;
 
-public class GeometryDataUtil 
-{
-	public static void setComponentDataToIndex(Geometry geom)
-	{
-		for (int i = 0; i < geom.getNumGeometries(); i++) {
-			Geometry comp = geom.getGeometryN(i);
-			comp.setUserData("Component # " + i); 
-		}
-	}
+public class GeometryDataUtil {
+
+    public static void setComponentDataToIndex(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

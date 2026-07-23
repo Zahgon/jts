@@ -9,83 +9,70 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateArrays;
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequenceFilter;
 import org.locationtech.jts.geom.Geometry;
 
-
 /**
- * Locates all vertices in a geometry which are adjacent 
+ * Locates all vertices in a geometry which are adjacent
  * to a given vertex.
- * 
- * @author mbdavis
  *
+ * @author mbdavis
  */
-public class AdjacentVertexFinder 
-{
-  public static Coordinate[] findVertices(Geometry geom, Coordinate testPt)
-  {
-  	AdjacentVertexFinder finder = new AdjacentVertexFinder(geom);
-    return finder.getVertices(testPt);
-  }
+public class AdjacentVertexFinder {
 
-  private Geometry geom;
-  private Coordinate vertexPt;
-  private int vertexIndex = -1;
-  
-  public AdjacentVertexFinder(Geometry geom) {
-    this.geom = geom;
-  }
-  
-  public Coordinate[] getVertices(Coordinate testPt)
-  {
-  	AdjacentVertexFilter filter = new AdjacentVertexFilter(testPt);
-    geom.apply(filter);
-    return filter.getVertices();
-  }
-  
-  public int getIndex() { return vertexIndex; }
-  
-  static class AdjacentVertexFilter implements CoordinateSequenceFilter
-  {
-    private Coordinate basePt;
-    private List adjVerts = new ArrayList();
-    
-    public AdjacentVertexFilter(Coordinate basePt)
-    {
-      this.basePt = basePt;
+    public static Coordinate[] findVertices(Geometry geom, Coordinate testPt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void filter(CoordinateSequence seq, int i)
-    {
-      Coordinate p = seq.getCoordinate(i);
-      if (! p.equals2D(basePt))
-      	return;
+    private Geometry geom;
 
-      if (i > 0) {
-      	adjVerts.add(seq.getCoordinate(i - 1));
-      }
-      if (i < seq.size() - 1) {
-      	adjVerts.add(seq.getCoordinate(i + 1));
-      }
+    private Coordinate vertexPt;
+
+    private int vertexIndex = -1;
+
+    public AdjacentVertexFinder(Geometry geom) {
+        this.geom = geom;
     }
-    
-    public Coordinate[] getVertices() 
-    {
-      return CoordinateArrays.toCoordinateArray(adjVerts);
+
+    public Coordinate[] getVertices(Coordinate testPt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public boolean isDone() { return false; }
 
-    public boolean isGeometryChanged() { return false; }
-  }
+    public int getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    static class AdjacentVertexFilter implements CoordinateSequenceFilter {
+
+        private Coordinate basePt;
+
+        private List adjVerts = new ArrayList();
+
+        public AdjacentVertexFilter(Coordinate basePt) {
+            this.basePt = basePt;
+        }
+
+        public void filter(CoordinateSequence seq, int i) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Coordinate[] getVertices() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isDone() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isGeometryChanged() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -15,37 +15,15 @@ import java.lang.annotation.Annotation;
 
 public class MetadataUtil {
 
-  public static String name(Annotation[] anno) {
-    for (int i = 0; i < anno.length; i++) {
-      if (anno[i] instanceof Metadata) {
-        Metadata doc = (Metadata) anno[i];
-        if (doc != null)
-          return doc.name();
-      }
+    public static String name(Annotation[] anno) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  public static String title(Annotation[] anno) {
-    for (int i = 0; i < anno.length; i++) {
-      if (anno[i] instanceof Metadata) {
-        Metadata doc = (Metadata) anno[i];
-        if (doc != null)
-          return doc.title();
-      }
+    public static String title(Annotation[] anno) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  public static boolean isRequired(Annotation[] anno) {
-    for (int i = 0; i < anno.length; i++) {
-      if (anno[i] instanceof Metadata) {
-        Metadata doc = (Metadata) anno[i];
-        if (doc != null)
-          return doc.isRequired();
-      }
+    public static boolean isRequired(Annotation[] anno) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return true;
-  }
-
 }

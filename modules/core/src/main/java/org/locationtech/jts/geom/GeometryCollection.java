@@ -13,292 +13,154 @@ package org.locationtech.jts.geom;
 
 import java.util.Arrays;
 import java.util.TreeSet;
-
 import org.locationtech.jts.util.Assert;
 
-
 /**
- * Models a collection of {@link Geometry}s of
- * arbitrary type and dimension.
+ *  Models a collection of {@link Geometry}s of
+ *  arbitrary type and dimension.
  *
- *
- *@version 1.7
+ * @version 1.7
  */
 public class GeometryCollection extends Geometry {
-//  With contributions from Markus Schaber [schabios@logi-track.com] 2004-03-26
-  private static final long serialVersionUID = -5694727726395021467L;
-  /**
-   *  Internal representation of this <code>GeometryCollection</code>.
-   */
-  protected Geometry[] geometries;
 
-  /** @deprecated Use GeometryFactory instead */
-  public GeometryCollection(Geometry[] geometries, PrecisionModel precisionModel, int SRID) {
-      this(geometries, new GeometryFactory(precisionModel, SRID));
-  }
+    //  With contributions from Markus Schaber [schabios@logi-track.com] 2004-03-26
+    private static final long serialVersionUID = -5694727726395021467L;
 
+    /**
+     *  Internal representation of this <code>GeometryCollection</code>.
+     */
+    protected Geometry[] geometries;
 
-  /**
-   * @param geometries
-   *            the <code>Geometry</code>s for this <code>GeometryCollection</code>,
-   *            or <code>null</code> or an empty array to create the empty
-   *            geometry. Elements may be empty <code>Geometry</code>s,
-   *            but not <code>null</code>s.
-   */
-  public GeometryCollection(Geometry[] geometries, GeometryFactory factory) {
-    super(factory);
-    if (geometries == null) {
-      geometries = new Geometry[]{};
+    /**
+     * @deprecated Use GeometryFactory instead
+     */
+    public GeometryCollection(Geometry[] geometries, PrecisionModel precisionModel, int SRID) {
+        this(geometries, new GeometryFactory(precisionModel, SRID));
     }
-    if (hasNullElements(geometries)) {
-      throw new IllegalArgumentException("geometries must not contain null elements");
+
+    /**
+     * @param geometries
+     *            the <code>Geometry</code>s for this <code>GeometryCollection</code>,
+     *            or <code>null</code> or an empty array to create the empty
+     *            geometry. Elements may be empty <code>Geometry</code>s,
+     *            but not <code>null</code>s.
+     */
+    public GeometryCollection(Geometry[] geometries, GeometryFactory factory) {
+        super(factory);
+        if (geometries == null) {
+            geometries = new Geometry[] {};
+        }
+        if (hasNullElements(geometries)) {
+            throw new IllegalArgumentException("geometries must not contain null elements");
+        }
+        this.geometries = geometries;
     }
-    this.geometries = geometries;
-  }
 
-  public Coordinate getCoordinate() {
-    for (int i = 0; i < geometries.length; i++) {
-      if (! geometries[i].isEmpty()) {
-        return geometries[i].getCoordinate();
-      }
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  /**
-   * Collects all coordinates of all subgeometries into an Array.
-   *
-   * Note that while changes to the coordinate objects themselves
-   * may modify the Geometries in place, the returned Array as such
-   * is only a temporary container which is not synchronized back.
-   *
-   * @return the collected coordinates
-   *    */
-  public Coordinate[] getCoordinates() {
-    Coordinate[] coordinates = new Coordinate[getNumPoints()];
-    int k = -1;
-    for (int i = 0; i < geometries.length; i++) {
-      Coordinate[] childCoordinates = geometries[i].getCoordinates();
-      for (int j = 0; j < childCoordinates.length; j++) {
-        k++;
-        coordinates[k] = childCoordinates[j];
-      }
+    public Coordinate[] getCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return coordinates;
-  }
 
-  public boolean isEmpty() {
-    for (int i = 0; i < geometries.length; i++) {
-      if (!geometries[i].isEmpty()) {
-        return false;
-      }
+    public boolean isEmpty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return true;
-  }
 
-  public int getDimension() {
-    int dimension = Dimension.FALSE;
-    for (int i = 0; i < geometries.length; i++) {
-      dimension = Math.max(dimension, geometries[i].getDimension());
+    public int getDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return dimension;
-  }
 
-  public boolean hasDimension(int dim) {
-    for (int i = 0; i < geometries.length; i++) {
-      if (geometries[i].hasDimension(dim))
-        return true;
+    public boolean hasDimension(int dim) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return false;
-  }
-  
-  public int getBoundaryDimension() {
-    int dimension = Dimension.FALSE;
-    for (int i = 0; i < geometries.length; i++) {
-      dimension = Math.max(dimension, ((Geometry) geometries[i]).getBoundaryDimension());
+
+    public int getBoundaryDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return dimension;
-  }
 
-  public int getNumGeometries() {
-    return geometries.length;
-  }
-
-  public Geometry getGeometryN(int n) {
-    return geometries[n];
-  }
-
-  public int getNumPoints() {
-    int numPoints = 0;
-    for (int i = 0; i < geometries.length; i++) {
-      numPoints += ((Geometry) geometries[i]).getNumPoints();
+    public int getNumGeometries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return numPoints;
-  }
 
-  public String getGeometryType() {
-    return Geometry.TYPENAME_GEOMETRYCOLLECTION;
-  }
-
-  public Geometry getBoundary() {
-    checkNotGeometryCollection(this);
-    Assert.shouldNeverReachHere();
-    return null;
-  }
-
-  /**
-   *  Returns the area of this <code>GeometryCollection</code>
-   *
-   * @return the area of the polygon
-   */
-  public double getArea()
-  {
-    double area = 0.0;
-    for (int i = 0; i < geometries.length; i++) {
-      area += geometries[i].getArea();
+    public Geometry getGeometryN(int n) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return area;
-  }
 
-  public double getLength()
-  {
-    double sum = 0.0;
-    for (int i = 0; i < geometries.length; i++) {
-      sum += (geometries[i]).getLength();
+    public int getNumPoints() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return sum;
-  }
 
-  public boolean equalsExact(Geometry other, double tolerance) {
-    if (!isEquivalentClass(other)) {
-      return false;
+    public String getGeometryType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    GeometryCollection otherCollection = (GeometryCollection) other;
-    if (geometries.length != otherCollection.geometries.length) {
-      return false;
+
+    public Geometry getBoundary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    for (int i = 0; i < geometries.length; i++) {
-      if (!((Geometry) geometries[i]).equalsExact(otherCollection.geometries[i], tolerance)) {
-        return false;
-      }
+
+    public double getArea() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return true;
-  }
 
-  public void apply(CoordinateFilter filter) {
-	    for (int i = 0; i < geometries.length; i++) {
-	      geometries[i].apply(filter);
-	    }
-	  }
-
-  public void apply(CoordinateSequenceFilter filter) {
-    if (geometries.length == 0)
-      return;
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i].apply(filter);
-      if (filter.isDone()) {
-        break;
-      }
+    public double getLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (filter.isGeometryChanged())
-      geometryChanged();
-  }
 
-  public void apply(GeometryFilter filter) {
-    filter.filter(this);
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i].apply(filter);
+    public boolean equalsExact(Geometry other, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public void apply(GeometryComponentFilter filter) {
-    filter.filter(this);
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i].apply(filter);
+    public void apply(CoordinateFilter filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Creates and returns a full copy of this {@link GeometryCollection} object.
-   * (including all coordinates contained by it).
-   *
-   * @return a clone of this instance
-   * @deprecated
-   */
-  public Object clone() {
-    return copy();
-  }
-
-  protected GeometryCollection copyInternal() {
-    Geometry[] geometries = new Geometry[this.geometries.length];
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i] = this.geometries[i].copy();
+    public void apply(CoordinateSequenceFilter filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return new GeometryCollection(geometries, factory);
-  }
 
-  public void normalize() {
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i].normalize();
+    public void apply(GeometryFilter filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Arrays.sort(geometries);
-  }
 
-  protected Envelope computeEnvelopeInternal() {
-    Envelope envelope = new Envelope();
-    for (int i = 0; i < geometries.length; i++) {
-      envelope.expandToInclude(geometries[i].getEnvelopeInternal());
+    public void apply(GeometryComponentFilter filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return envelope;
-  }
 
-  protected int compareToSameClass(Object o) {
-    TreeSet theseElements = new TreeSet(Arrays.asList(geometries));
-    TreeSet otherElements = new TreeSet(Arrays.asList(((GeometryCollection) o).geometries));
-    return compare(theseElements, otherElements);
-  }
-
-  protected int compareToSameClass(Object o, CoordinateSequenceComparator comp) {
-    GeometryCollection gc = (GeometryCollection) o;
-
-    int n1 = getNumGeometries();
-    int n2 = gc.getNumGeometries();
-    int i = 0;
-    while (i < n1 && i < n2) {
-      Geometry thisGeom = getGeometryN(i);
-      Geometry otherGeom = gc.getGeometryN(i);
-      int holeComp = thisGeom.compareToSameClass(otherGeom, comp);
-      if (holeComp != 0) return holeComp;
-      i++;
+    public Object clone() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (i < n1) return 1;
-    if (i < n2) return -1;
-    return 0;
 
-  }
-  
-  protected int getTypeCode() {
-    return Geometry.TYPECODE_GEOMETRYCOLLECTION;
-  }
-
-  /**
-   * Creates a {@link GeometryCollection} with
-   * every component reversed.
-   * The order of the components in the collection are not reversed.
-   *
-   * @return a {@link GeometryCollection} in the reverse order
-   */
-  public GeometryCollection reverse() {
-    return (GeometryCollection) super.reverse();
-  }
-
-  protected GeometryCollection reverseInternal()
-  {
-    Geometry[] geometries = new Geometry[this.geometries.length];
-    for (int i = 0; i < geometries.length; i++) {
-      geometries[i] = this.geometries[i].reverse();
+    protected GeometryCollection copyInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return new GeometryCollection(geometries, factory);
-  }
+
+    public void normalize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected Envelope computeEnvelopeInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int compareToSameClass(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int compareToSameClass(Object o, CoordinateSequenceComparator comp) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int getTypeCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public GeometryCollection reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected GeometryCollection reverseInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

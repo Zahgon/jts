@@ -24,30 +24,34 @@ import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
 import org.locationtech.jtstest.test.Testable;
 import org.locationtech.jtstest.testbuilder.model.TestCaseEdit;
 
-
-
 /**
  * @version 1.7
  */
 public class TestListPanel extends JPanel {
+
     BorderLayout borderLayout1 = new BorderLayout();
+
     private DefaultListModel listModel = new DefaultListModel();
+
     JScrollPane jScrollPane1 = new JScrollPane();
+
     JList list = new JList(listModel);
+
     BorderLayout borderLayout2 = new BorderLayout();
 
     private class TestListCellRenderer extends JLabel implements ListCellRenderer {
-      
+
         private static final String INDEX_SEP = " - ";
+
         private static final String GEOM_SEP = " / ";
+
         private static final String DESC_SEP = " -- ";
-        
+
         /*
         private final ImageIcon tickIcon =
             new ImageIcon(this.getClass().getResource("tickShaded.gif"));
@@ -55,68 +59,43 @@ public class TestListPanel extends JPanel {
             new ImageIcon(this.getClass().getResource("crossShaded.gif"));
         private final ImageIcon clearIcon = new ImageIcon(this.getClass().getResource("clear.gif"));
          */
-        
-        public Component getListCellRendererComponent(
-            JList list,
-            Object value,
-            int index,
-            boolean isSelected,
-            boolean cellHasFocus) {
-            Testable testCase = (Testable) value;
-            setText(testName(testCase));
-            setOpaque(true);
-            if (isSelected) {
-                setBackground(list.getSelectionBackground());
-                setForeground(list.getSelectionForeground());
-            } else {
-                setBackground(list.getBackground());
-                setForeground(list.getForeground());
+        public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private String testName(Testable testCase) {
+            String name = testCase.getName();
+            if ((name == null || name.length() == 0) && testCase instanceof TestCaseEdit) {
+                name = ((TestCaseEdit) testCase).getDescription();
             }
-            setEnabled(list.isEnabled());
-            setFont(list.getFont());
-            return this;
+            if (name == null || name.length() == 0) {
+                name = "";
+            }
+            int testSkey = 1 + JTSTestBuilderFrame.instance().getModel().getCases().indexOf(testCase);
+            String nameFinal = "# " + testSkey + INDEX_SEP + testCaseSignatureHTML(testCase);
+            if (name != "")
+                nameFinal = nameFinal + DESC_SEP + name;
+            return "<html>" + nameFinal + "<html>";
         }
-        
-        private String testName(Testable testCase)
-        {
-          String name = testCase.getName();
-          if ((name == null || name.length() == 0) && testCase instanceof TestCaseEdit) {
-              name = ((TestCaseEdit) testCase).getDescription();
-          }
-          if (name == null || name.length() == 0) {
-              name = "";
-          }
-          int testSkey = 1 + JTSTestBuilderFrame.instance().getModel().getCases().indexOf(testCase);
-          String nameFinal = "# " + testSkey + INDEX_SEP + testCaseSignatureHTML(testCase);
-          if (name != "")
-          	nameFinal = nameFinal + DESC_SEP + name;
-          return "<html>" + nameFinal + "<html>";
+
+        private String testCaseSignatureHTML(Testable testCase) {
+            String sig0 = geometrySignature(testCase.getGeometry(0));
+            String sig1 = geometrySignature(testCase.getGeometry(1));
+            Object sep = sig0.length() > 0 && sig1.length() > 0 ? GEOM_SEP : "";
+            return "<font color='blue'>" + sig0 + "</font>" + sep + "<font color='red'>" + sig1 + "</font>";
         }
-        
-        private String testCaseSignatureHTML(Testable testCase)
-        {
-          String sig0 = geometrySignature(testCase.getGeometry(0));
-          String sig1 = geometrySignature(testCase.getGeometry(1));
-          Object sep = sig0.length() > 0 && sig1.length() > 0 ? GEOM_SEP : "";
-        	return "<font color='blue'>" + sig0 + "</font>" 
-        	      + sep
-        	      + "<font color='red'>" + sig1 + "</font>";
-        }
-        
-        private String geometrySignature(Geometry geom)
-        {
-          // visual indication of null geometry
-        	if (geom == null) 
-        		return ""; 
-        	
-        	String sig = geom.getGeometryType();
-        	if (geom instanceof GeometryCollection) {
-        		sig += "[" + geom.getNumGeometries() + "]";
-        	}
-          else {
-            sig += "(" + geom.getNumPoints() + ")";
-          }
-        	return sig;
+
+        private String geometrySignature(Geometry geom) {
+            // visual indication of null geometry
+            if (geom == null)
+                return "";
+            String sig = geom.getGeometryType();
+            if (geom instanceof GeometryCollection) {
+                sig += "[" + geom.getNumGeometries() + "]";
+            } else {
+                sig += "(" + geom.getNumPoints() + ")";
+            }
+            return sig;
         }
     }
 
@@ -147,21 +126,12 @@ public class TestListPanel extends JPanel {
         list.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
 
             public void valueChanged(ListSelectionEvent e) {
-                if (list.getSelectedValue() == null)
-                    return;
-                JTSTestBuilderFrame.instance().setCurrentTestCase(
-                    (TestCaseEdit) list.getSelectedValue());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     public void populateList() {
-        listModel.clear();
-        for (Iterator i = JTSTestBuilderFrame.instance().getModel().getCases().iterator();
-            i.hasNext();
-            ) {
-            Testable testCase = (Testable) i.next();
-            listModel.addElement(testCase);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

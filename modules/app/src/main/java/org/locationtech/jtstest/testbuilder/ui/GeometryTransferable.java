@@ -9,61 +9,43 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.ui;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jtstest.testbuilder.io.IOUtil;
 
-public class GeometryTransferable implements Transferable 
-{
-  public static final DataFlavor GEOMETRY_FLAVOR =
-    new DataFlavor(Geometry.class, "Geometry");
-  
-  private Geometry geom;
-  private boolean isFormatted;
-  
-  private static final DataFlavor[] flavors = { 
-  	DataFlavor.stringFlavor,       
-  	GEOMETRY_FLAVOR };
+public class GeometryTransferable implements Transferable {
 
-  public GeometryTransferable(Geometry geom) {
-    this.geom = geom;
-  }
+    public static final DataFlavor GEOMETRY_FLAVOR = new DataFlavor(Geometry.class, "Geometry");
 
-  public GeometryTransferable(Geometry geom, boolean isFormatted) {
-    this.geom = geom;
-    this.isFormatted = isFormatted;
-  }
+    private Geometry geom;
 
-  public DataFlavor[] getTransferDataFlavors() {
-      return flavors;
-  }
+    private boolean isFormatted;
 
-  public boolean isDataFlavorSupported(DataFlavor flavor) {
-      for (int i = 0; i < flavors.length; i++) {
-          if (flavor.equals(flavors[i])) {
-              return true;
-          }
-      }
-      return false;
-  }
+    private static final DataFlavor[] flavors = { DataFlavor.stringFlavor, GEOMETRY_FLAVOR };
 
-  public Object getTransferData(DataFlavor flavor)
-      throws UnsupportedFlavorException, IOException
-  {
-    if (flavor.equals(GEOMETRY_FLAVOR)) {
-      return geom;
-  }
-  if (flavor.equals(DataFlavor.stringFlavor)) {
-    return IOUtil.toWKT(geom, isFormatted);
-  }
-  throw new UnsupportedFlavorException(flavor);
+    public GeometryTransferable(Geometry geom) {
+        this.geom = geom;
+    }
 
-  }
+    public GeometryTransferable(Geometry geom, boolean isFormatted) {
+        this.geom = geom;
+        this.isFormatted = isFormatted;
+    }
+
+    public DataFlavor[] getTransferDataFlavors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isDataFlavorSupported(DataFlavor flavor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object getTransferData(DataFlavor flavor) throws UnsupportedFlavorException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

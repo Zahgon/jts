@@ -28,95 +28,70 @@ import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.Border;
 import javax.swing.event.ListSelectionListener;
-
 import org.locationtech.jtstest.geomfunction.GeometryFunction;
 import org.locationtech.jtstest.util.StringUtil;
-
 
 /**
  * @version 1.7
  */
 public class GeometryFunctionListPanel extends JPanel {
-  BorderLayout borderLayout1 = new BorderLayout();
 
-  private DefaultListModel listModel = new DefaultListModel();
+    BorderLayout borderLayout1 = new BorderLayout();
 
-  JScrollPane jScrollPane1 = new JScrollPane();
+    private DefaultListModel listModel = new DefaultListModel();
 
-  JList list = new JList(listModel){
-    public String getToolTipText(MouseEvent e) {
-      int index = locationToIndex(e.getPoint());
-      if (-1 < index) {
-      	GeometryFunction func = (GeometryFunction) getModel().getElementAt(index);
-        return func.getSignature();
-      } else {
-        return null;
-      }
-    }
-  };
+    JScrollPane jScrollPane1 = new JScrollPane();
 
-  BorderLayout borderLayout2 = new BorderLayout();
-  Border border1;
+    JList list = new JList(listModel) {
 
-  private class GeometryFunctionCellRenderer extends JLabel implements
-      ListCellRenderer 
-  {
-    Border spaceBorder = BorderFactory.createEmptyBorder(0, 4, 1, 0);
-    
-    private final ImageIcon binaryIcon = new ImageIcon(this.getClass()
-        .getResource("BinaryGeomFunction.png"));
+        public String getToolTipText(MouseEvent e) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-    private final ImageIcon unaryIcon = new ImageIcon(this.getClass()
-        .getResource("UnaryGeomFunction.png"));
+    BorderLayout borderLayout2 = new BorderLayout();
 
-    public Component getListCellRendererComponent(JList list, Object value,
-        int index, boolean isSelected, boolean cellHasFocus) {
-      GeometryFunction func = (GeometryFunction) value;
-      String name = StringUtil.capitalize(func.getName());
-      setBorder(spaceBorder);
-      setText(name);
-      setOpaque(true);
-      setIcon(func.isBinary() ? binaryIcon : unaryIcon);
-      if (isSelected) {
-        setBackground(list.getSelectionBackground());
-        setForeground(list.getSelectionForeground());
-      } else {
-        setBackground(list.getBackground());
-        setForeground(list.getForeground());
-      }
-      setEnabled(list.isEnabled());
-      setFont(list.getFont());
-      return this;
-    }
-    
-    /*
+    Border border1;
+
+    private class GeometryFunctionCellRenderer extends JLabel implements ListCellRenderer {
+
+        Border spaceBorder = BorderFactory.createEmptyBorder(0, 4, 1, 0);
+
+        private final ImageIcon binaryIcon = new ImageIcon(this.getClass().getResource("BinaryGeomFunction.png"));
+
+        private final ImageIcon unaryIcon = new ImageIcon(this.getClass().getResource("UnaryGeomFunction.png"));
+
+        public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+        /*
     public String getToolTipText(MouseEvent e)
     {
     	return getText();
     }
     */
-  }
-
-  public GeometryFunctionListPanel() {
-    try {
-      jbInit();
-    } catch (Exception ex) {
-      ex.printStackTrace();
     }
-    list.setCellRenderer(new GeometryFunctionCellRenderer());
-  }
 
-  private void jbInit() throws Exception {
-    setSize(200, 250);
-    border1 = BorderFactory.createEmptyBorder(4, 4, 4, 4);
-    setLayout(borderLayout2);
-    setBorder(border1);
-    list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-    add(jScrollPane1, BorderLayout.CENTER);
-    jScrollPane1.getViewport().add(list, null);
-  }
+    public GeometryFunctionListPanel() {
+        try {
+            jbInit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        list.setCellRenderer(new GeometryFunctionCellRenderer());
+    }
 
-  /*
+    private void jbInit() throws Exception {
+        setSize(200, 250);
+        border1 = BorderFactory.createEmptyBorder(4, 4, 4, 4);
+        setLayout(borderLayout2);
+        setBorder(border1);
+        list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        add(jScrollPane1, BorderLayout.CENTER);
+        jScrollPane1.getViewport().add(list, null);
+    }
+
+    /*
   private void registerListSelectionListener() {
     list.getSelectionModel().addListSelectionListener(
         new ListSelectionListener() {
@@ -128,26 +103,19 @@ public class GeometryFunctionListPanel extends JPanel {
         });
   }
 */
-  
-  public void registerListSelectionListener(ListSelectionListener listener) {
-    list.getSelectionModel().addListSelectionListener(listener);
-  }
+    public void registerListSelectionListener(ListSelectionListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void registerMouseListener(MouseListener listener) {
-    list.addMouseListener(listener);
-  }
+    public void registerMouseListener(MouseListener listener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public GeometryFunction getFunction() {
-    if (list.getSelectedValue() == null)
-      return null;
-    return (GeometryFunction) list.getSelectedValue();
-  }
-   
-  public void populate(List funcs) {
-//  listModel.clear();
-         for (Iterator i = funcs.iterator(); i.hasNext(); ) {
-             GeometryFunction func = (GeometryFunction) i.next();
-             listModel.addElement(func);
-         }
-     }
+    public GeometryFunction getFunction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void populate(List funcs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

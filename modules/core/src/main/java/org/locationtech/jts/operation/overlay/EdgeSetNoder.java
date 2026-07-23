@@ -14,7 +14,6 @@ package org.locationtech.jts.operation.overlay;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
 import org.locationtech.jts.algorithm.LineIntersector;
 import org.locationtech.jts.geomgraph.Edge;
 import org.locationtech.jts.geomgraph.index.EdgeSetIntersector;
@@ -30,30 +29,19 @@ import org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector;
  */
 public class EdgeSetNoder {
 
-  private LineIntersector li;
-  private List inputEdges = new ArrayList();
+    private LineIntersector li;
 
-  public EdgeSetNoder(LineIntersector li) {
-    this.li = li;
-  }
+    private List inputEdges = new ArrayList();
 
-  public void addEdges(List edges)
-  {
-    inputEdges.addAll(edges);
-  }
-
-  public List getNodedEdges()
-  {
-    EdgeSetIntersector esi = new SimpleMCSweepLineIntersector();
-    SegmentIntersector si = new SegmentIntersector(li, true, false);
-    esi.computeIntersections(inputEdges, si, true);
-//Debug.println("has proper int = " + si.hasProperIntersection());
-
-    List splitEdges = new ArrayList();
-    for (Iterator i = inputEdges.iterator(); i.hasNext(); ) {
-      Edge e = (Edge) i.next();
-      e.getEdgeIntersectionList().addSplitEdges(splitEdges);
+    public EdgeSetNoder(LineIntersector li) {
+        this.li = li;
     }
-    return splitEdges;
-  }
+
+    public void addEdges(List edges) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List getNodedEdges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

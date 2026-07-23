@@ -16,60 +16,42 @@ import java.util.Map;
 
 /**
  * Counts occurrences of objects.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
-public class ObjectCounter 
-{
+public class ObjectCounter {
 
-  private Map counts = new HashMap();
-  
-  public ObjectCounter() {
-  }
+    private Map counts = new HashMap();
 
-  public void add(Object o)
-  {
-    Counter counter = (Counter) counts.get(o);
-    if (counter == null)
-      counts.put(o, new Counter(1));
-    else
-      counter.increment();
-  }
-  
-  // TODO: add remove(Object o)
-  
-  public int count(Object o)
-  {
-    Counter counter = (Counter) counts.get(o);
-    if (counter == null)
-      return 0;
-    else
-      return counter.count();
-   
-  }
-  private static class Counter
-  {
-    int count = 0;
-    
-    public Counter()
-    {
-      
+    public ObjectCounter() {
     }
-    
-    public Counter(int count)
-    {
-      this.count = count;
+
+    public void add(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public int count()
-    {
-      return count;
+
+    // TODO: add remove(Object o)
+    public int count(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public void increment()
-    {
-      count++;
+
+    private static class Counter {
+
+        int count = 0;
+
+        public Counter() {
+        }
+
+        public Counter(int count) {
+            this.count = count;
+        }
+
+        public int count() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public void increment() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
 }

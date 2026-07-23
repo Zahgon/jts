@@ -12,7 +12,6 @@
 package org.locationtech.jts.geomgraph;
 
 import java.io.PrintStream;
-
 import org.locationtech.jts.geom.Coordinate;
 
 /**
@@ -25,76 +24,65 @@ import org.locationtech.jts.geom.Coordinate;
  *
  * @version 1.7
  */
-public class EdgeIntersection
-    implements Comparable
-{
+public class EdgeIntersection implements Comparable {
 
-  /** Point of intersection */
-  public Coordinate coord;
+    /**
+     * Point of intersection
+     */
+    public Coordinate coord;
 
-  /** Index of the containing line segment in the parent edge */
-  public int segmentIndex;
+    /**
+     * Index of the containing line segment in the parent edge
+     */
+    public int segmentIndex;
 
-  /** Edge distance of this point along the containing line segment */
-  public double dist;
+    /**
+     * Edge distance of this point along the containing line segment
+     */
+    public double dist;
 
-  /**
-   * EdgeIntersection.
-   *
-   * @param coord Point of intersection
-   * @param segmentIndex Index of the containing line segment in the parent edge
-   * @param dist Edge distance of this point along the containing line segment
-   */
-  public EdgeIntersection(Coordinate coord, int segmentIndex, double dist) {
-    this.coord = new Coordinate(coord);
-    this.segmentIndex = segmentIndex;
-    this.dist = dist;
-  }
+    /**
+     * EdgeIntersection.
+     *
+     * @param coord Point of intersection
+     * @param segmentIndex Index of the containing line segment in the parent edge
+     * @param dist Edge distance of this point along the containing line segment
+     */
+    public EdgeIntersection(Coordinate coord, int segmentIndex, double dist) {
+        this.coord = new Coordinate(coord);
+        this.segmentIndex = segmentIndex;
+        this.dist = dist;
+    }
 
-  public Coordinate getCoordinate() { return coord; }
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int getSegmentIndex() { return segmentIndex; }
+    public int getSegmentIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public double getDistance() { return dist; }
+    public double getDistance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int compareTo(Object obj)
-  {
-    EdgeIntersection other = (EdgeIntersection) obj;
-    return compare(other.segmentIndex, other.dist);
-  }
-  /**
-   * Comparison with segment and distance.
-   *
-   * @param segmentIndex index of the containing line segment
-   * @param dist dge distance of this point along the containing line segment
-   * @return {@code 1} this EdgeIntersection is located before the argument location,
-   *         {@code 0} this EdgeIntersection is at the argument location,
-   *         {@code 1} this EdgeIntersection is located after the argument location
-   */
-  public int compare(int segmentIndex, double dist)
-  {
-    if (this.segmentIndex < segmentIndex) return -1;
-    if (this.segmentIndex > segmentIndex) return 1;
-    if (this.dist < dist) return -1;
-    if (this.dist > dist) return 1;
-    return 0;
-  }
+    public int compareTo(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public boolean isEndPoint(int maxSegmentIndex)
-  {
-    if (segmentIndex == 0 && dist == 0.0) return true;
-    if (segmentIndex == maxSegmentIndex) return true;
-    return false;
-  }
+    public int compare(int segmentIndex, double dist) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void print(PrintStream out)
-  {
-    out.print(coord);
-    out.print(" seg # = " + segmentIndex);
-    out.println(" dist = " + dist);
-  }
-  public String toString()
-  {
-    return coord + " seg # = " + segmentIndex + " dist = " + dist;
-  }
+    public boolean isEndPoint(int maxSegmentIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void print(PrintStream out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

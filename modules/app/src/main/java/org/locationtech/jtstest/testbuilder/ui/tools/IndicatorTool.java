@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.ui.tools;
 
 import java.awt.Color;
@@ -20,154 +19,133 @@ import java.awt.Point;
 import java.awt.Shape;
 import java.awt.Stroke;
 import java.awt.event.MouseEvent;
-
 import org.locationtech.jts.awt.FontGlyphReader;
 import org.locationtech.jtstest.testbuilder.AppConstants;
 
+public abstract class IndicatorTool extends BasicTool {
 
-public abstract class IndicatorTool extends BasicTool
-{
-  private Color bandColor = AppConstants.BAND_CLR;
-  
-  private Point mousePoint;
-  private Shape lastShapeDrawn;
-  private String lastLabelDrawn = null;
-  private Point lastLabelLoc = null;
+    private Color bandColor = AppConstants.BAND_CLR;
 
-  private boolean isIndicatorVisible = false;
-  private Color originalColor;
-  private Stroke originalStroke;
-  private Font originalFont;
+    private Point mousePoint;
 
-  public IndicatorTool() {
-    super();
-  }
+    private Shape lastShapeDrawn;
 
-  public IndicatorTool(Cursor cursor) {
-    super(cursor);
-  }
+    private String lastLabelDrawn = null;
 
-  /**
-   * Gets the shape for displaying the current state of the action.
-   * Subclasses should override.
-   * 
-   * @return null if nothing should be drawn
-   */
-  protected Shape getShape()
-  {
-    return null;
-  }
+    private Point lastLabelLoc = null;
 
-  /**
-   * Important for XOR drawing. Even if #getShape returns null, this method
-   * will return true between calls of #redrawShape and #clearShape.
-   */
-  public boolean isIndicatorVisible() {
-    return isIndicatorVisible;
-  }
+    private boolean isIndicatorVisible = false;
 
-  private void setIndicatorVisible(boolean isIndicatorVisible) {
-    this.isIndicatorVisible = isIndicatorVisible;
-  }
+    private Color originalColor;
 
-  protected void clearIndicator() {
-    clearShape(getGraphics2D());
-  }
+    private Stroke originalStroke;
 
-  protected void redrawIndicator() 
-  {
-    try {
-      redrawShape(getGraphics2D());
+    private Font originalFont;
+
+    public IndicatorTool() {
+        super();
     }
-    catch (Exception ex) {
-      // no other way to handle exception
-      ex.printStackTrace();
+
+    public IndicatorTool(Cursor cursor) {
+        super(cursor);
     }
-  }
 
-  private void clearShape(Graphics2D graphics) {
-    if (!isIndicatorVisible) {
-      return;
+    protected Shape getShape() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    drawShapeXOR(graphics, lastShapeDrawn, lastLabelDrawn, lastLabelLoc);
-    setIndicatorVisible(false);
-  }
 
-  private void redrawShape(Graphics2D graphics) throws Exception {
-    clearShape(graphics);
-    drawShapeXOR(graphics);
-    setIndicatorVisible(true);
-  }
+    public boolean isIndicatorVisible() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private void drawShapeXOR(Graphics2D g) throws Exception {
-    Shape newShape = getShape();
-    String label = getLabel();
-    drawShapeXOR(g, newShape, label, mousePoint);
-    lastShapeDrawn = newShape;
-    lastLabelDrawn = label;
-    lastLabelLoc = mousePoint;
-  }
+    private void setIndicatorVisible(boolean isIndicatorVisible) {
+        this.isIndicatorVisible = isIndicatorVisible;
+    }
 
-  private void drawShapeXOR(Graphics2D graphics, Shape shape, String label, Point labelLoc) {
-    setup(graphics);
-    try {
-      if (shape != null) {
-        graphics.draw(shape);
-      }
-      /*
+    protected void clearIndicator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void redrawIndicator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void clearShape(Graphics2D graphics) {
+        if (!isIndicatorVisible) {
+            return;
+        }
+        drawShapeXOR(graphics, lastShapeDrawn, lastLabelDrawn, lastLabelLoc);
+        setIndicatorVisible(false);
+    }
+
+    private void redrawShape(Graphics2D graphics) throws Exception {
+        clearShape(graphics);
+        drawShapeXOR(graphics);
+        setIndicatorVisible(true);
+    }
+
+    private void drawShapeXOR(Graphics2D g) throws Exception {
+        Shape newShape = getShape();
+        String label = getLabel();
+        drawShapeXOR(g, newShape, label, mousePoint);
+        lastShapeDrawn = newShape;
+        lastLabelDrawn = label;
+        lastLabelLoc = mousePoint;
+    }
+
+    private void drawShapeXOR(Graphics2D graphics, Shape shape, String label, Point labelLoc) {
+        setup(graphics);
+        try {
+            if (shape != null) {
+                graphics.draw(shape);
+            }
+            /*
        // TODO: make this work
       if (label != null)
         graphics.drawString(label, labelLoc.x, labelLoc.y);
 */
-    } 
-    finally {
-      teardown(graphics);
+        } finally {
+            teardown(graphics);
+        }
     }
-  }
 
-  private void setup(Graphics2D graphics) {
-    originalColor = graphics.getColor();
-    originalStroke = graphics.getStroke();
-    originalFont = graphics.getFont();
-    graphics.setFont(new Font(FontGlyphReader.FONT_SANSSERIF, Font.PLAIN, 14));
-    graphics.setColor(bandColor);
-    graphics.setXORMode(Color.white);
-  }
+    private void setup(Graphics2D graphics) {
+        originalColor = graphics.getColor();
+        originalStroke = graphics.getStroke();
+        originalFont = graphics.getFont();
+        graphics.setFont(new Font(FontGlyphReader.FONT_SANSSERIF, Font.PLAIN, 14));
+        graphics.setColor(bandColor);
+        graphics.setXORMode(Color.white);
+    }
 
-  private void teardown(Graphics2D graphics) {
-    graphics.setPaintMode();
-    graphics.setColor(originalColor);
-    graphics.setStroke(originalStroke);
-    graphics.setFont(originalFont);
-  }
+    private void teardown(Graphics2D graphics) {
+        graphics.setPaintMode();
+        graphics.setColor(originalColor);
+        graphics.setStroke(originalStroke);
+        graphics.setFont(originalFont);
+    }
 
-  /*
+    /*
   protected void setStroke(Stroke stroke) {
     this.stroke = stroke;
   }
 */
-  
-  private void recordLabel(Point p)
-  {
-    mousePoint = new Point(p.x + 5, p.y);
-  }
-  
-  private String getLabel()
-  {
-    if (mousePoint == null) return null;
-    return mousePoint.x + "," + mousePoint.y;
-  }
-  
-//  protected void gestureFinished() throws Exception;
+    private void recordLabel(Point p) {
+        mousePoint = new Point(p.x + 5, p.y);
+    }
 
-  public void mouseDragged(MouseEvent e) 
-  {
-    recordLabel(e.getPoint());    
-  }
+    private String getLabel() {
+        if (mousePoint == null)
+            return null;
+        return mousePoint.x + "," + mousePoint.y;
+    }
 
-  public void mouseMoved(MouseEvent e) {
-    recordLabel(e.getPoint());
-  }
+    //  protected void gestureFinished() throws Exception;
+    public void mouseDragged(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-
+    public void mouseMoved(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

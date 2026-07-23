@@ -12,7 +12,6 @@
 package org.locationtech.jts.operation.relate;
 
 import java.util.Iterator;
-
 import org.locationtech.jts.geom.IntersectionMatrix;
 import org.locationtech.jts.geomgraph.EdgeEnd;
 import org.locationtech.jts.geomgraph.EdgeEndStar;
@@ -24,43 +23,19 @@ import org.locationtech.jts.geomgraph.EdgeEndStar;
  *
  * @version 1.7
  */
-public class EdgeEndBundleStar
-  extends EdgeEndStar
-{
-  /**
-   * Creates a new empty EdgeEndBundleStar
-   */
-  public EdgeEndBundleStar() {
-  }
+public class EdgeEndBundleStar extends EdgeEndStar {
 
-  /**
-   * Insert a EdgeEnd in order in the list.
-   * If there is an existing EdgeStubBundle which is parallel, the EdgeEnd is
-   * added to the bundle.  Otherwise, a new EdgeEndBundle is created
-   * to contain the EdgeEnd.
-   * <br>
-   */
-  public void insert(EdgeEnd e)
-  {
-    EdgeEndBundle eb = (EdgeEndBundle) edgeMap.get(e);
-    if (eb == null) {
-      eb = new EdgeEndBundle(e);
-      insertEdgeEnd(e, eb);
+    /**
+     * Creates a new empty EdgeEndBundleStar
+     */
+    public EdgeEndBundleStar() {
     }
-    else {
-      eb.insert(e);
-    }
-  }
 
-  /**
-   * Update the IM with the contribution for the EdgeStubs around the node.
-   */
-  void updateIM(IntersectionMatrix im)
-  {
-    for (Iterator it = iterator(); it.hasNext(); ) {
-      EdgeEndBundle esb = (EdgeEndBundle) it.next();
-      esb.updateIM(im);
+    public void insert(EdgeEnd e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    void updateIM(IntersectionMatrix im) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

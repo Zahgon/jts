@@ -13,7 +13,6 @@ package org.locationtech.jts.coverage;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequenceFilter;
@@ -23,47 +22,34 @@ import org.locationtech.jts.geom.Geometry;
 /**
  * Counts the number of rings containing each vertex.
  * Vertices which are contained by 3 or more rings are nodes in the coverage topology
- * (although not the only ones - 
+ * (although not the only ones -
  * boundary vertices with 3 or more incident edges are also nodes).
  * @author mdavis
- *
  */
 class VertexRingCounter implements CoordinateSequenceFilter {
 
-  public static Map<Coordinate, Integer> count(Geometry[] geoms) {
-    Map<Coordinate, Integer> vertexRingCount = new HashMap<Coordinate, Integer>();
-    VertexRingCounter counter = new VertexRingCounter(vertexRingCount);
-    for (Geometry geom : geoms) {
-      geom.apply(counter);
+    public static Map<Coordinate, Integer> count(Geometry[] geoms) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return vertexRingCount;
-  }
 
-  private Map<Coordinate, Integer> vertexRingCount;
-  
-  public VertexRingCounter(Map<Coordinate, Integer> vertexRingCount) {
-    this.vertexRingCount = vertexRingCount;
-  }
+    private Map<Coordinate, Integer> vertexRingCount;
 
-  @Override
-  public void filter(CoordinateSequence seq, int i) {
-    //-- for rings don't double-count duplicate endpoint
-    if (CoordinateSequences.isRing(seq) && i == 0)
-      return;
-    Coordinate v = seq.getCoordinate(i);
-    int count = vertexRingCount.containsKey(v) ? vertexRingCount.get(v) : 0;
-    count++;
-    vertexRingCount.put(v, count);
-  }
+    public VertexRingCounter(Map<Coordinate, Integer> vertexRingCount) {
+        this.vertexRingCount = vertexRingCount;
+    }
 
-  @Override
-  public boolean isDone() {
-    return false;
-  }
+    @Override
+    public void filter(CoordinateSequence seq, int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isGeometryChanged() {
-    return false;
-  }
+    @Override
+    public boolean isDone() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean isGeometryChanged() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,49 +23,45 @@ import org.locationtech.jts.geomgraph.GeometryGraph;
  *
  * @version 1.7
  */
-public class GeometryGraphOperation
-{
-  protected final LineIntersector li = new RobustLineIntersector();
-  protected PrecisionModel resultPrecisionModel;
+public class GeometryGraphOperation {
 
-  /**
-   * The operation args into an array so they can be accessed by index
-   */
-  protected GeometryGraph[] arg;  // the arg(s) of the operation
+    protected final LineIntersector li = new RobustLineIntersector();
 
-  public GeometryGraphOperation(Geometry g0, Geometry g1)
-  {
-    this(g0, g1,
-         BoundaryNodeRule.OGC_SFS_BOUNDARY_RULE
-//         BoundaryNodeRule.ENDPOINT_BOUNDARY_RULE
-         );
-  }
+    protected PrecisionModel resultPrecisionModel;
 
-  public GeometryGraphOperation(Geometry g0, Geometry g1, BoundaryNodeRule boundaryNodeRule)
-  {
-    // use the most precise model for the result
-    if (g0.getPrecisionModel().compareTo(g1.getPrecisionModel()) >= 0)
-      setComputationPrecision(g0.getPrecisionModel());
-    else
-      setComputationPrecision(g1.getPrecisionModel());
+    /**
+     * The operation args into an array so they can be accessed by index
+     */
+    // the arg(s) of the operation
+    protected GeometryGraph[] arg;
 
-    arg = new GeometryGraph[2];
-    arg[0] = new GeometryGraph(0, g0, boundaryNodeRule);
-    arg[1] = new GeometryGraph(1, g1, boundaryNodeRule);
-  }
+    public GeometryGraphOperation(Geometry g0, Geometry g1) {
+        this(g0, g1, BoundaryNodeRule.OGC_SFS_BOUNDARY_RULE);
+    }
 
-  public GeometryGraphOperation(Geometry g0) {
-    setComputationPrecision(g0.getPrecisionModel());
+    public GeometryGraphOperation(Geometry g0, Geometry g1, BoundaryNodeRule boundaryNodeRule) {
+        // use the most precise model for the result
+        if (g0.getPrecisionModel().compareTo(g1.getPrecisionModel()) >= 0)
+            setComputationPrecision(g0.getPrecisionModel());
+        else
+            setComputationPrecision(g1.getPrecisionModel());
+        arg = new GeometryGraph[2];
+        arg[0] = new GeometryGraph(0, g0, boundaryNodeRule);
+        arg[1] = new GeometryGraph(1, g1, boundaryNodeRule);
+    }
 
-    arg = new GeometryGraph[1];
-    arg[0] = new GeometryGraph(0, g0);;
-  }
+    public GeometryGraphOperation(Geometry g0) {
+        setComputationPrecision(g0.getPrecisionModel());
+        arg = new GeometryGraph[1];
+        arg[0] = new GeometryGraph(0, g0);
+        ;
+    }
 
-  public Geometry getArgGeometry(int i) { return arg[i].getGeometry(); }
+    public Geometry getArgGeometry(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  protected void setComputationPrecision(PrecisionModel pm)
-  {
-    resultPrecisionModel = pm;
-    li.setPrecisionModel(resultPrecisionModel);
-  }
+    protected void setComputationPrecision(PrecisionModel pm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

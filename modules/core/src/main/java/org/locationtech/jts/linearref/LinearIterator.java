@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.linearref;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -35,158 +34,105 @@ import org.locationtech.jts.geom.MultiLineString;
  *
  * @version 1.7
  */
-public class LinearIterator
-{
-  private static int segmentEndVertexIndex(LinearLocation loc)
-  {
-    if (loc.getSegmentFraction() > 0.0)
-      return loc.getSegmentIndex() + 1;
-    return loc.getSegmentIndex();
-  }
+public class LinearIterator {
 
-  private Geometry linearGeom;
-  private final int numLines;
-
-  /**
-   * Invariant: currentLine <> null if the iterator is pointing at a valid coordinate
-   */
-  private LineString currentLine;
-  private int componentIndex = 0;
-  private int vertexIndex = 0;
-
-  /**
-   * Creates an iterator initialized to the start of a linear {@link Geometry}
-   *
-   * @param linear the linear geometry to iterate over
-   * @throws IllegalArgumentException if linearGeom is not lineal
-   */
-  public LinearIterator(Geometry linear) {
-    this(linear, 0, 0);
-  }
-
-  /**
-   * Creates an iterator starting at
-   * a {@link LinearLocation} on a linear {@link Geometry}
-   *
-   * @param linear the linear geometry to iterate over
-   * @param start the location to start at
-   * @throws IllegalArgumentException if linearGeom is not lineal
-   */
-  public LinearIterator(Geometry linear, LinearLocation start) {
-    this(linear, start.getComponentIndex(), segmentEndVertexIndex(start));
-  }
-
-  /**
-   * Creates an iterator starting at
-   * a specified component and vertex in a linear {@link Geometry}
-   *
-   * @param linearGeom the linear geometry to iterate over
-   * @param componentIndex the component to start at
-   * @param vertexIndex the vertex to start at
-   * @throws IllegalArgumentException if linearGeom is not lineal
-   */
-  public LinearIterator(Geometry linearGeom, int componentIndex, int vertexIndex) 
-  {
-  	if (! (linearGeom instanceof Lineal))
-  			throw new IllegalArgumentException("Lineal geometry is required");
-    this.linearGeom = linearGeom;
-    numLines = linearGeom.getNumGeometries();
-    this.componentIndex = componentIndex;
-    this.vertexIndex = vertexIndex;
-    loadCurrentLine();
-  }
-
-  private void loadCurrentLine()
-  {
-    if (componentIndex >= numLines) {
-      currentLine = null;
-      return;
+    private static int segmentEndVertexIndex(LinearLocation loc) {
+        if (loc.getSegmentFraction() > 0.0)
+            return loc.getSegmentIndex() + 1;
+        return loc.getSegmentIndex();
     }
-    currentLine = (LineString) linearGeom.getGeometryN(componentIndex);
-  }
 
-  /**
-   * Tests whether there are any vertices left to iterator over.
-   * Specifically, hasNext() return <tt>true</tt> if the
-   * current state of the iterator represents a valid location
-   * on the linear geometry. 
-   * 
-   * @return <code>true</code> if there are more vertices to scan
-   */
-  public boolean hasNext()
-  {
-    if (componentIndex >= numLines) return false;
-    if (componentIndex == numLines - 1
-        && vertexIndex >= currentLine.getNumPoints())
-      return false;
-    return true;
-  }
+    private Geometry linearGeom;
 
-  /**
-   * Moves the iterator ahead to the next vertex and (possibly) linear component.
-   */
-  public void next()
-  {
-    if (! hasNext()) return;
+    private final int numLines;
 
-    vertexIndex++;
-    if (vertexIndex >= currentLine.getNumPoints()) {
-      componentIndex++;
-      loadCurrentLine();
-      vertexIndex = 0;
+    /**
+     * Invariant: currentLine <> null if the iterator is pointing at a valid coordinate
+     */
+    private LineString currentLine;
+
+    private int componentIndex = 0;
+
+    private int vertexIndex = 0;
+
+    /**
+     * Creates an iterator initialized to the start of a linear {@link Geometry}
+     *
+     * @param linear the linear geometry to iterate over
+     * @throws IllegalArgumentException if linearGeom is not lineal
+     */
+    public LinearIterator(Geometry linear) {
+        this(linear, 0, 0);
     }
-  }
 
-  /**
-   * Checks whether the iterator cursor is pointing to the
-   * endpoint of a component {@link LineString}.
-   *
-   * @return <code>true</code> if the iterator is at an endpoint
-   */
-  public boolean isEndOfLine() {
-    if (componentIndex >= numLines) return false;
-    //LineString currentLine = (LineString) linear.getGeometryN(componentIndex);
-    if (vertexIndex < currentLine.getNumPoints() - 1)
-      return false;
-    return true;
-  }
+    /**
+     * Creates an iterator starting at
+     * a {@link LinearLocation} on a linear {@link Geometry}
+     *
+     * @param linear the linear geometry to iterate over
+     * @param start the location to start at
+     * @throws IllegalArgumentException if linearGeom is not lineal
+     */
+    public LinearIterator(Geometry linear, LinearLocation start) {
+        this(linear, start.getComponentIndex(), segmentEndVertexIndex(start));
+    }
 
-  /**
-   * The component index of the vertex the iterator is currently at.
-   * @return the current component index
-   */
-  public int getComponentIndex() { return componentIndex; }
+    /**
+     * Creates an iterator starting at
+     * a specified component and vertex in a linear {@link Geometry}
+     *
+     * @param linearGeom the linear geometry to iterate over
+     * @param componentIndex the component to start at
+     * @param vertexIndex the vertex to start at
+     * @throws IllegalArgumentException if linearGeom is not lineal
+     */
+    public LinearIterator(Geometry linearGeom, int componentIndex, int vertexIndex) {
+        if (!(linearGeom instanceof Lineal))
+            throw new IllegalArgumentException("Lineal geometry is required");
+        this.linearGeom = linearGeom;
+        numLines = linearGeom.getNumGeometries();
+        this.componentIndex = componentIndex;
+        this.vertexIndex = vertexIndex;
+        loadCurrentLine();
+    }
 
-  /**
-   * The vertex index of the vertex the iterator is currently at.
-   * @return the current vertex index
-   */
-  public int getVertexIndex() { return vertexIndex; }
+    private void loadCurrentLine() {
+        if (componentIndex >= numLines) {
+            currentLine = null;
+            return;
+        }
+        currentLine = (LineString) linearGeom.getGeometryN(componentIndex);
+    }
 
-  /**
-   * Gets the {@link LineString} component the iterator is current at.
-   * @return a linestring
-   */
-  public LineString getLine()  {    return currentLine;  }
+    public boolean hasNext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the first {@link Coordinate} of the current segment.
-   * (the coordinate of the current vertex).
-   * @return a {@link Coordinate}
-   */
-  public Coordinate getSegmentStart() { return currentLine.getCoordinateN(vertexIndex); }
+    public void next() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the second {@link Coordinate} of the current segment.
-   * (the coordinate of the next vertex).
-   * If the iterator is at the end of a line, <code>null</code> is returned.
-   *
-   * @return a {@link Coordinate} or <code>null</code>
-   */
-  public Coordinate getSegmentEnd()
-  {
-    if (vertexIndex < getLine().getNumPoints() - 1)
-      return currentLine.getCoordinateN(vertexIndex + 1);
-    return null;
-  }
+    public boolean isEndOfLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getComponentIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getVertexIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LineString getLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getSegmentStart() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getSegmentEnd() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

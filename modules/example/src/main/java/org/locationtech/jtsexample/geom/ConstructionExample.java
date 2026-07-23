@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtsexample.geom;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -33,23 +32,9 @@ import org.locationtech.jts.geom.Point;
  *
  * @version 1.7
  */
-public class ConstructionExample
-{
+public class ConstructionExample {
 
-  public static void main(String[] args)
-      throws Exception
-  {
-    // create a factory using default values (e.g. floating precision)
-    GeometryFactory fact = new GeometryFactory();
-
-    Point p1 = fact.createPoint(new Coordinate(0,0));
-    System.out.println(p1);
-
-    Point p2 = fact.createPoint(new Coordinate(1,1));
-    System.out.println(p2);
-
-    MultiPoint mpt = fact.createMultiPointFromCoords(new Coordinate[] { new Coordinate(0,0), new Coordinate(1,1) } );
-    System.out.println(mpt);
-
-  }
+    public static void main(String[] args) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 
 /**
@@ -24,137 +23,69 @@ import org.locationtech.jts.geom.Coordinate;
  *
  * @version 1.7
  */
-public class DirectedEdgeStar
-{
+public class DirectedEdgeStar {
 
-  /**
-   * The underlying list of outgoing DirectedEdges
-   */
-  protected List<DirectedEdge> outEdges = new ArrayList<>();
-  private boolean sorted = false;
+    /**
+     * The underlying list of outgoing DirectedEdges
+     */
+    protected List<DirectedEdge> outEdges = new ArrayList<>();
 
-  /**
-   * Constructs a DirectedEdgeStar with no edges.
-   */
-  public DirectedEdgeStar() {
-  }
-  /**
-   * Adds a new member to this DirectedEdgeStar.
-   */
-  public void add(DirectedEdge de)
-  {
-    outEdges.add(de);
-    sorted = false;
-  }
-  /**
-   * Drops a member of this DirectedEdgeStar.
-   */
-  public void remove(DirectedEdge de)
-  {
-    outEdges.remove(de);
-  }
-  /**
-   * Returns an Iterator over the DirectedEdges, in ascending order by angle with the positive x-axis.
-   */
-  public Iterator<DirectedEdge> iterator()
-  {
-    sortEdges();
-    return outEdges.iterator();
-  }
+    private boolean sorted = false;
 
-  /**
-   * Returns the number of edges around the Node associated with this DirectedEdgeStar.
-   */
-  public int getDegree() { return outEdges.size(); }
-
-  /**
-   * Returns the coordinate for the node at which this star is based
-   */
-  public Coordinate getCoordinate()
-  {
-    Iterator<DirectedEdge> it = iterator();
-    if (! it.hasNext()) return null;
-    DirectedEdge e = (DirectedEdge) it.next();
-    return e.getCoordinate();
-  }
-
-  /**
-   * Returns the DirectedEdges, in ascending order by angle with the positive x-axis.
-   */
-  public List<DirectedEdge> getEdges()
-  {
-    sortEdges();
-    return outEdges;
-  }
-
-  private void sortEdges()
-  {
-    if (! sorted) {
-      Collections.sort(outEdges);
-      sorted = true;
+    /**
+     * Constructs a DirectedEdgeStar with no edges.
+     */
+    public DirectedEdgeStar() {
     }
-  }
-  /**
-   * Returns the zero-based index of the given Edge, after sorting in ascending order
-   * by angle with the positive x-axis.
-   */
-  public int getIndex(Edge edge)
-  {
-    sortEdges();
-    for (int i = 0; i < outEdges.size(); i++) {
-      DirectedEdge de = (DirectedEdge) outEdges.get(i);
-      if (de.getEdge() == edge)
-        return i;
-    }
-    return -1;
-  }
-  /**
-   * Returns the zero-based index of the given DirectedEdge, after sorting in ascending order
-   * by angle with the positive x-axis.
-   */  
-  public int getIndex(DirectedEdge dirEdge)
-  {
-    sortEdges();
-    for (int i = 0; i < outEdges.size(); i++) {
-      DirectedEdge de = (DirectedEdge) outEdges.get(i);
-      if (de == dirEdge)
-        return i;
-    }
-    return -1;
-  }
-  /**
-   * Returns value of i modulo the number of edges in this DirectedEdgeStar
-   * (i.e. the remainder when i is divided by the number of edges)
-   * 
-   * @param i an integer (positive, negative or zero)
-   */
-  public int getIndex(int i)
-  {
-    int modi = i % outEdges.size();
-    //I don't think modi can be 0 (assuming i is positive) [Jon Aquino 10/28/2003] 
-    if (modi < 0) modi += outEdges.size();
-    return modi;
-  }
 
-  /**
-   * Returns the {@link DirectedEdge} on the left-hand (CCW) 
-   * side of the given {@link DirectedEdge} 
-   * (which must be a member of this DirectedEdgeStar). 
-   */
-  public DirectedEdge getNextEdge(DirectedEdge dirEdge)
-  {
-    int i = getIndex(dirEdge);
-    return (DirectedEdge) outEdges.get(getIndex(i + 1));
-  }
-  
-  /**
-   * Returns the {@link DirectedEdge} on the right-hand (CW) 
-   * side of the given {@link DirectedEdge} 
-   * (which must be a member of this DirectedEdgeStar). 
-   */
-  public DirectedEdge getNextCWEdge(DirectedEdge dirEdge)
-  {
-    int i = getIndex(dirEdge);
-    return (DirectedEdge) outEdges.get(getIndex(i - 1));
-  }
+    public void add(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void remove(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Iterator<DirectedEdge> iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getDegree() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<DirectedEdge> getEdges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void sortEdges() {
+        if (!sorted) {
+            Collections.sort(outEdges);
+            sorted = true;
+        }
+    }
+
+    public int getIndex(Edge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getIndex(DirectedEdge dirEdge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getIndex(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public DirectedEdge getNextEdge(DirectedEdge dirEdge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public DirectedEdge getNextCWEdge(DirectedEdge dirEdge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

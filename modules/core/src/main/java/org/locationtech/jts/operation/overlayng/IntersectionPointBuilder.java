@@ -13,7 +13,6 @@ package org.locationtech.jts.operation.overlayng;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
 
@@ -23,83 +22,80 @@ import org.locationtech.jts.geom.Point;
  * between non-Point inputs.
  * Points may be created during intersection
  * if lines or areas touch one another at single points.
- * Intersection is the only overlay operation which can 
+ * Intersection is the only overlay operation which can
  * result in Points from non-Point inputs.
  * <p>
- * Overlay operations where one or more inputs 
+ * Overlay operations where one or more inputs
  * are Points are handled via a different code path.
- * 
- * 
- * @author Martin Davis
- * 
- * @see OverlayPoints
  *
+ * @author Martin Davis
+ *
+ * @see OverlayPoints
  */
 class IntersectionPointBuilder {
 
-  private GeometryFactory geometryFactory;
-  private OverlayGraph graph;
-  private List<Point> points = new ArrayList<Point>();
-  
-  /**
-   * Controls whether lines created by area topology collapses
-   * to participate in the result computation.
-   * True provides the original JTS semantics.
-   */
-  private boolean isAllowCollapseLines = ! OverlayNG.STRICT_MODE_DEFAULT;
-  
-  public IntersectionPointBuilder(OverlayGraph graph,
-      GeometryFactory geomFact) {
-    this.graph = graph;
-    this.geometryFactory = geomFact;
-  }
+    private GeometryFactory geometryFactory;
 
-  public void setStrictMode(boolean isStrictMode) {
-    isAllowCollapseLines = ! isStrictMode;
-  }
-  
-  public List<Point> getPoints() {
-    addResultPoints();
-    return points;
-  }
+    private OverlayGraph graph;
 
-  private void addResultPoints() {
-    for (OverlayEdge nodeEdge : graph.getNodeEdges()) {
-      if (isResultPoint(nodeEdge)) {
-        Point pt = geometryFactory.createPoint(nodeEdge.getCoordinate().copy());
-        points.add(pt);
-      }
+    private List<Point> points = new ArrayList<Point>();
+
+    /**
+     * Controls whether lines created by area topology collapses
+     * to participate in the result computation.
+     * True provides the original JTS semantics.
+     */
+    private boolean isAllowCollapseLines = !OverlayNG.STRICT_MODE_DEFAULT;
+
+    public IntersectionPointBuilder(OverlayGraph graph, GeometryFactory geomFact) {
+        this.graph = graph;
+        this.geometryFactory = geomFact;
     }
-  }
 
-  /**
-   * Tests if a node is a result point.
-   * This is the case if the node is incident on edges from both
-   * inputs, and none of the edges are themselves in the result.
-   * 
-   * @param nodeEdge an edge originating at the node
-   * @return true if this node is a result point
-   */
-  private boolean isResultPoint(OverlayEdge nodeEdge) {
-    boolean isEdgeOfA = false;
-    boolean isEdgeOfB = false;
-    
-    OverlayEdge edge = nodeEdge;
-    do {
-      if (edge.isInResult()) return false;
-      OverlayLabel label = edge.getLabel();
-      isEdgeOfA |= isEdgeOf(label, 0);
-      isEdgeOfB |= isEdgeOf(label, 1);
-      edge = (OverlayEdge) edge.oNext();
-    } while (edge != nodeEdge);
-    boolean isNodeInBoth = isEdgeOfA && isEdgeOfB;
-    return isNodeInBoth;
-  }
+    public void setStrictMode(boolean isStrictMode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private boolean isEdgeOf(OverlayLabel label, int i) {
-    if (! isAllowCollapseLines && label.isBoundaryCollapse())
-      return false;
-    return label.isBoundary(i) || label.isLine(i);
-  }
+    public List<Point> getPoints() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private void addResultPoints() {
+        for (OverlayEdge nodeEdge : graph.getNodeEdges()) {
+            if (isResultPoint(nodeEdge)) {
+                Point pt = geometryFactory.createPoint(nodeEdge.getCoordinate().copy());
+                points.add(pt);
+            }
+        }
+    }
+
+    /**
+     * Tests if a node is a result point.
+     * This is the case if the node is incident on edges from both
+     * inputs, and none of the edges are themselves in the result.
+     *
+     * @param nodeEdge an edge originating at the node
+     * @return true if this node is a result point
+     */
+    private boolean isResultPoint(OverlayEdge nodeEdge) {
+        boolean isEdgeOfA = false;
+        boolean isEdgeOfB = false;
+        OverlayEdge edge = nodeEdge;
+        do {
+            if (edge.isInResult())
+                return false;
+            OverlayLabel label = edge.getLabel();
+            isEdgeOfA |= isEdgeOf(label, 0);
+            isEdgeOfB |= isEdgeOf(label, 1);
+            edge = (OverlayEdge) edge.oNext();
+        } while (edge != nodeEdge);
+        boolean isNodeInBoth = isEdgeOfA && isEdgeOfB;
+        return isNodeInBoth;
+    }
+
+    private boolean isEdgeOf(OverlayLabel label, int i) {
+        if (!isAllowCollapseLines && label.isBoundaryCollapse())
+            return false;
+        return label.isBoundary(i) || label.isLine(i);
+    }
 }

@@ -13,7 +13,6 @@ package org.locationtech.jts.operation.overlay;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geomgraph.DirectedEdge;
 import org.locationtech.jts.geomgraph.DirectedEdgeStar;
@@ -38,49 +37,25 @@ import org.locationtech.jts.geomgraph.Node;
  * @version 1.7
  * @see org.locationtech.jts.operation.overlay.MinimalEdgeRing
  */
-public class MaximalEdgeRing
-  extends EdgeRing
-{
+public class MaximalEdgeRing extends EdgeRing {
 
-  public MaximalEdgeRing(DirectedEdge start, GeometryFactory geometryFactory) {
-    super(start, geometryFactory);
-  }
+    public MaximalEdgeRing(DirectedEdge start, GeometryFactory geometryFactory) {
+        super(start, geometryFactory);
+    }
 
-  public DirectedEdge getNext(DirectedEdge de)
-  {
-    return de.getNext();
-  }
-  public void setEdgeRing(DirectedEdge de, EdgeRing er)
-  {
-    de.setEdgeRing(er);
-  }
+    public DirectedEdge getNext(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * For all nodes in this EdgeRing,
-   * link the DirectedEdges at the node to form minimalEdgeRings
-   */
-  public void linkDirectedEdgesForMinimalEdgeRings()
-  {
-    DirectedEdge de = startDe;
-    do {
-      Node node = de.getNode();
-      ((DirectedEdgeStar) node.getEdges()).linkMinimalDirectedEdges(this);
-      de = de.getNext();
-    } while (de != startDe);
-  }
+    public void setEdgeRing(DirectedEdge de, EdgeRing er) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public List buildMinimalRings()
-  {
-    List minEdgeRings = new ArrayList();
-    DirectedEdge de = startDe;
-    do {
-      if (de.getMinEdgeRing() == null) {
-        EdgeRing minEr = new MinimalEdgeRing(de, geometryFactory);
-        minEdgeRings.add(minEr);
-      }
-      de = de.getNext();
-    } while (de != startDe);
-    return minEdgeRings;
-  }
+    public void linkDirectedEdgesForMinimalEdgeRings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public List buildMinimalRings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

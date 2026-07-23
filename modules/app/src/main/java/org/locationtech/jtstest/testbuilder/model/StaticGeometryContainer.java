@@ -9,31 +9,28 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.model;
 
 import org.locationtech.jts.geom.Geometry;
 
 public class StaticGeometryContainer implements GeometryContainer {
 
-	private Geometry geometry;
-	
-	public StaticGeometryContainer(Geometry geometry)
-	{
-		this.geometry = geometry;
-	}
-	
-  public Geometry getGeometry() {
-    return geometry;
-  }
-  
-  public void setGeometry(Geometry geom) {
-    geometry = geom;;
-  }
+    private Geometry geometry;
 
-  @Override
-  public void clear() {
-    geometry = null;
-  }
+    public StaticGeometryContainer(Geometry geometry) {
+        this.geometry = geometry;
+    }
 
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setGeometry(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

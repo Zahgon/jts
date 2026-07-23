@@ -14,128 +14,85 @@ package org.locationtech.jts.geom;
 import org.locationtech.jts.operation.BoundaryOp;
 
 /**
- * Models a collection of {@link LineString}s.
- * <p>
- * Any collection of LineStrings is a valid MultiLineString.
+ *  Models a collection of {@link LineString}s.
+ *  <p>
+ *  Any collection of LineStrings is a valid MultiLineString.
  *
- *@version 1.7
+ * @version 1.7
  */
-public class MultiLineString
-	extends GeometryCollection
-	implements Lineal
-	{
-  private static final long serialVersionUID = 8166665132445433741L;
-  /**
-   *  Constructs a <code>MultiLineString</code>.
-   *
-   *@param  lineStrings     the <code>LineString</code>s for this <code>MultiLineString</code>
-   *      , or <code>null</code> or an empty array to create the empty geometry.
-   *      Elements may be empty <code>LineString</code>s, but not <code>null</code>
-   *      s.
-   *@param  precisionModel  the specification of the grid of allowable points
-   *      for this <code>MultiLineString</code>
-   *@param  SRID            the ID of the Spatial Reference System used by this
-   *      <code>MultiLineString</code>
-   * @deprecated Use GeometryFactory instead
-   */
-  public MultiLineString(LineString[] lineStrings, PrecisionModel precisionModel, int SRID) {
-    super(lineStrings, new GeometryFactory(precisionModel, SRID));
-  }
+public class MultiLineString extends GeometryCollection implements Lineal {
 
+    private static final long serialVersionUID = 8166665132445433741L;
 
-
-  /**
-   * @param lineStrings
-   *            the <code>LineString</code>s for this <code>MultiLineString</code>,
-   *            or <code>null</code> or an empty array to create the empty
-   *            geometry. Elements may be empty <code>LineString</code>s,
-   *            but not <code>null</code>s.
-   */
-  public MultiLineString(LineString[] lineStrings, GeometryFactory factory) {
-    super(lineStrings, factory);
-  }
-
-  public int getDimension() {
-    return 1;
-  }
-
-  public boolean hasDimension(int dim) {
-    return dim == 1;
-  }
-  
-  public int getBoundaryDimension() {
-    if (isClosed()) {
-      return Dimension.FALSE;
+    /**
+     *   Constructs a <code>MultiLineString</code>.
+     *
+     * @param  lineStrings     the <code>LineString</code>s for this <code>MultiLineString</code>
+     *       , or <code>null</code> or an empty array to create the empty geometry.
+     *       Elements may be empty <code>LineString</code>s, but not <code>null</code>
+     *       s.
+     * @param  precisionModel  the specification of the grid of allowable points
+     *       for this <code>MultiLineString</code>
+     * @param  SRID            the ID of the Spatial Reference System used by this
+     *       <code>MultiLineString</code>
+     *  @deprecated Use GeometryFactory instead
+     */
+    public MultiLineString(LineString[] lineStrings, PrecisionModel precisionModel, int SRID) {
+        super(lineStrings, new GeometryFactory(precisionModel, SRID));
     }
-    return 0;
-  }
 
-  public String getGeometryType() {
-    return Geometry.TYPENAME_MULTILINESTRING;
-  }
-
-  public boolean isClosed() {
-    if (isEmpty()) {
-      return false;
+    /**
+     * @param lineStrings
+     *            the <code>LineString</code>s for this <code>MultiLineString</code>,
+     *            or <code>null</code> or an empty array to create the empty
+     *            geometry. Elements may be empty <code>LineString</code>s,
+     *            but not <code>null</code>s.
+     */
+    public MultiLineString(LineString[] lineStrings, GeometryFactory factory) {
+        super(lineStrings, factory);
     }
-    for (int i = 0; i < geometries.length; i++) {
-      if (!((LineString) geometries[i]).isClosed()) {
-        return false;
-      }
+
+    public int getDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return true;
-  }
 
-  /**
-   * Gets the boundary of this geometry.
-   * The boundary of a lineal geometry is always a zero-dimensional geometry (which may be empty).
-   *
-   * @return the boundary geometry
-   * @see Geometry#getBoundary
-   */
-  public Geometry getBoundary()
-  {
-    return (new BoundaryOp(this)).getBoundary();
-  }
-
-  /**
-   * Creates a {@link MultiLineString} in the reverse
-   * order to this object.
-   * Both the order of the component LineStrings
-   * and the order of their coordinate sequences
-   * are reversed.
-   *
-   * @return a {@link MultiLineString} in the reverse order
-   */
-  public MultiLineString reverse() {
-    return (MultiLineString) super.reverse();
-  }
-
-  protected MultiLineString reverseInternal() {
-    LineString[] lineStrings = new LineString[this.geometries.length];
-    for (int i = 0; i < lineStrings.length; i++) {
-      lineStrings[i] = (LineString) this.geometries[i].reverse();
+    public boolean hasDimension(int dim) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return new MultiLineString(lineStrings, factory);
-  }
-  
-  protected MultiLineString copyInternal() {
-    LineString[] lineStrings = new LineString[this.geometries.length];
-    for (int i = 0; i < lineStrings.length; i++) {
-      lineStrings[i] = (LineString) this.geometries[i].copy();
-    }
-    return new MultiLineString(lineStrings, factory);
-  }
 
-  public boolean equalsExact(Geometry other, double tolerance) {
-    if (!isEquivalentClass(other)) {
-      return false;
+    public int getBoundaryDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return super.equalsExact(other, tolerance);
-  }
 
-  protected int getTypeCode() {
-    return Geometry.TYPECODE_MULTILINESTRING;
-  }
+    public String getGeometryType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isClosed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Geometry getBoundary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public MultiLineString reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected MultiLineString reverseInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected MultiLineString copyInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean equalsExact(Geometry other, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int getTypeCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

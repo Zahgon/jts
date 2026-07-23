@@ -13,7 +13,6 @@ package org.locationtech.jts.geom.util;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateArrays;
 import org.locationtech.jts.geom.Geometry;
@@ -76,358 +75,298 @@ import org.locationtech.jts.operation.overlayng.OverlayNGRobust;
  */
 public class GeometryFixer {
 
-  private static final boolean DEFAULT_KEEP_MULTI = true;
+    private static final boolean DEFAULT_KEEP_MULTI = true;
 
-  /**
-   * Fixes a geometry to be valid.
-   *
-   * @param geom the geometry to be fixed
-   * @return the valid fixed geometry
-   */
-  public static Geometry fix(Geometry geom) {
-    return fix(geom, DEFAULT_KEEP_MULTI);
-  }
+    public static Geometry fix(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Fixes a geometry to be valid, allowing to set a flag controlling how
-   * single item results from fixed {@code MULTI} geometries should be
-   * returned.
-   *
-   * @param geom the geometry to be fixed
-   * @param isKeepMulti a flag indicating if {@code MULTI} geometries should not be converted to single instance types
-   *                    if they consist of only one item.
-   * @return the valid fixed geometry
-   */
-  public static Geometry fix(Geometry geom, boolean isKeepMulti) {
-    GeometryFixer fix = new GeometryFixer(geom);
-    fix.setKeepMulti(isKeepMulti);
-    return fix.getResult();
-  }
+    public static Geometry fix(Geometry geom, boolean isKeepMulti) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private Geometry geom;
-  private GeometryFactory factory;
-  private boolean isKeepCollapsed = false;
-  private boolean isKeepMulti = DEFAULT_KEEP_MULTI;
+    private Geometry geom;
 
-  /**
-   * Creates a new instance to fix a given geometry.
-   *
-   * @param geom the geometry to be fixed
-   */
-  public GeometryFixer(Geometry geom) {
-    this.geom = geom;
-    this.factory = geom.getFactory();
-  }
+    private GeometryFactory factory;
 
-  /**
-   * Sets whether collapsed geometries are converted to empty,
-   * (which will be removed from collections),
-   * or to a valid geometry of lower dimension.
-   * The default is to convert collapses to empty geometries.
-   *
-   * @param isKeepCollapsed whether collapses should be converted to a lower dimension geometry
-   */
-  public void setKeepCollapsed(boolean isKeepCollapsed) {
-    this.isKeepCollapsed  = isKeepCollapsed;
-  }
+    private boolean isKeepCollapsed = false;
 
-  /**
-   * Sets whether fixed {@code MULTI} geometries that consist of
-   * only one item should still be returned as {@code MULTI} geometries.
-   *
-   * The default is to keep {@code MULTI} geometries.
-   *
-   * @param isKeepMulti flag whether to keep {@code MULTI} geometries.
-   */
-  public void setKeepMulti(boolean isKeepMulti) {
-    this.isKeepMulti  = isKeepMulti;
-  }
+    private boolean isKeepMulti = DEFAULT_KEEP_MULTI;
 
-  /**
-   * Gets the fixed geometry.
-   *
-   * @return the fixed geometry
-   */
-  public Geometry getResult() {
-    /*
-     *  Truly empty geometries are simply copied.
-     *  Geometry collections with elements are evaluated on a per-element basis.
+    /**
+     * Creates a new instance to fix a given geometry.
+     *
+     * @param geom the geometry to be fixed
      */
-    if (geom.getNumGeometries() == 0) {
-      return geom.copy();
+    public GeometryFixer(Geometry geom) {
+        this.geom = geom;
+        this.factory = geom.getFactory();
     }
 
-    if (geom instanceof Point)              return fixPoint((Point) geom);
-    //  LinearRing must come before LineString
-    if (geom instanceof LinearRing)         return fixLinearRing((LinearRing) geom);
-    if (geom instanceof LineString)         return fixLineString((LineString) geom);
-    if (geom instanceof Polygon)            return fixPolygon((Polygon) geom);
-    if (geom instanceof MultiPoint)         return fixMultiPoint((MultiPoint) geom);
-    if (geom instanceof MultiLineString)    return fixMultiLineString((MultiLineString) geom);
-    if (geom instanceof MultiPolygon)       return fixMultiPolygon((MultiPolygon) geom);
-    if (geom instanceof GeometryCollection) return fixCollection((GeometryCollection) geom);
-    throw new UnsupportedOperationException(geom.getClass().getName());
-  }
-
-  private Point fixPoint(Point geom) {
-    Geometry pt = fixPointElement(geom);
-    if (pt == null)
-      return factory.createPoint();
-    return (Point) pt;
-  }
-
-  private Point fixPointElement(Point geom) {
-    if (geom.isEmpty() || ! isValidPoint(geom)) {
-      return null;
-    }
-    return (Point) geom.copy();
-  }
-
-  private static boolean isValidPoint(Point pt) {
-    Coordinate p = pt.getCoordinate();
-    return p.isValid();
-  }
-
-  private Geometry fixMultiPoint(MultiPoint geom) {
-    List<Point> pts = new ArrayList<Point>();
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      Point pt = (Point) geom.getGeometryN(i);
-      if (pt.isEmpty()) continue;
-      Point fixPt = fixPointElement(pt);
-      if (fixPt != null) {
-        pts.add(fixPt);
-      }
+    public void setKeepCollapsed(boolean isKeepCollapsed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    if (!this.isKeepMulti && pts.size() == 1)
-      return pts.get(0);
+    public void setKeepMulti(boolean isKeepMulti) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return factory.createMultiPoint(GeometryFactory.toPointArray(pts));
-  }
+    public Geometry getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private Geometry fixLinearRing(LinearRing geom) {
-    Geometry fix = fixLinearRingElement(geom);
-    if (fix == null)
-      return factory.createLinearRing();
-    return fix;
-  }
+    private Point fixPoint(Point geom) {
+        Geometry pt = fixPointElement(geom);
+        if (pt == null)
+            return factory.createPoint();
+        return (Point) pt;
+    }
 
-  private Geometry fixLinearRingElement(LinearRing geom) {
-    if (geom.isEmpty()) return null;
-    Coordinate[] pts = geom.getCoordinates();
-    Coordinate[] ptsFix = fixCoordinates(pts);
-    if (this.isKeepCollapsed) {
-      if (ptsFix.length == 1) {
-        return factory.createPoint(ptsFix[0]);
-      }
-      if (ptsFix.length > 1 && ptsFix.length <= 3) {
+    private Point fixPointElement(Point geom) {
+        if (geom.isEmpty() || !isValidPoint(geom)) {
+            return null;
+        }
+        return (Point) geom.copy();
+    }
+
+    private static boolean isValidPoint(Point pt) {
+        Coordinate p = pt.getCoordinate();
+        return p.isValid();
+    }
+
+    private Geometry fixMultiPoint(MultiPoint geom) {
+        List<Point> pts = new ArrayList<Point>();
+        for (int i = 0; i < geom.getNumGeometries(); i++) {
+            Point pt = (Point) geom.getGeometryN(i);
+            if (pt.isEmpty())
+                continue;
+            Point fixPt = fixPointElement(pt);
+            if (fixPt != null) {
+                pts.add(fixPt);
+            }
+        }
+        if (!this.isKeepMulti && pts.size() == 1)
+            return pts.get(0);
+        return factory.createMultiPoint(GeometryFactory.toPointArray(pts));
+    }
+
+    private Geometry fixLinearRing(LinearRing geom) {
+        Geometry fix = fixLinearRingElement(geom);
+        if (fix == null)
+            return factory.createLinearRing();
+        return fix;
+    }
+
+    private Geometry fixLinearRingElement(LinearRing geom) {
+        if (geom.isEmpty())
+            return null;
+        Coordinate[] pts = geom.getCoordinates();
+        Coordinate[] ptsFix = fixCoordinates(pts);
+        if (this.isKeepCollapsed) {
+            if (ptsFix.length == 1) {
+                return factory.createPoint(ptsFix[0]);
+            }
+            if (ptsFix.length > 1 && ptsFix.length <= 3) {
+                return factory.createLineString(ptsFix);
+            }
+        }
+        //--- too short to be a valid ring
+        if (ptsFix.length <= 3) {
+            return null;
+        }
+        LinearRing ring = factory.createLinearRing(ptsFix);
+        //--- convert invalid ring to LineString
+        if (!ring.isValid()) {
+            return factory.createLineString(ptsFix);
+        }
+        return ring;
+    }
+
+    private Geometry fixLineString(LineString geom) {
+        Geometry fix = fixLineStringElement(geom);
+        if (fix == null)
+            return factory.createLineString();
+        return fix;
+    }
+
+    private Geometry fixLineStringElement(LineString geom) {
+        if (geom.isEmpty())
+            return null;
+        Coordinate[] pts = geom.getCoordinates();
+        Coordinate[] ptsFix = fixCoordinates(pts);
+        if (this.isKeepCollapsed && ptsFix.length == 1) {
+            return factory.createPoint(ptsFix[0]);
+        }
+        if (ptsFix.length <= 1) {
+            return null;
+        }
         return factory.createLineString(ptsFix);
-      }
-    }
-    //--- too short to be a valid ring
-    if (ptsFix.length <= 3) {
-      return null;
     }
 
-    LinearRing ring = factory.createLinearRing(ptsFix);
-    //--- convert invalid ring to LineString
-    if (! ring.isValid()) {
-      return factory.createLineString(ptsFix);
-    }
-    return ring;
-  }
-
-  private Geometry fixLineString(LineString geom) {
-    Geometry fix = fixLineStringElement(geom);
-    if (fix == null)
-      return factory.createLineString();
-    return fix;
-  }
-
-  private Geometry fixLineStringElement(LineString geom) {
-    if (geom.isEmpty()) return null;
-    Coordinate[] pts = geom.getCoordinates();
-    Coordinate[] ptsFix = fixCoordinates(pts);
-    if (this.isKeepCollapsed && ptsFix.length == 1) {
-      return factory.createPoint(ptsFix[0]);
-    }
-    if (ptsFix.length <= 1) {
-      return null;
-    }
-    return factory.createLineString(ptsFix);
-  }
-
-  /**
-   * Returns a clean copy of the input coordinate array.
-   *
-   * @param pts coordinates to clean
-   * @return an array of clean coordinates
-   */
-  private static Coordinate[] fixCoordinates(Coordinate[] pts) {
-    Coordinate[] ptsClean = CoordinateArrays.removeRepeatedOrInvalidPoints(pts);
-    return CoordinateArrays.copyDeep(ptsClean);
-  }
-
-  private Geometry fixMultiLineString(MultiLineString geom) {
-    List<Geometry> fixed = new ArrayList<Geometry>();
-    boolean isMixed = false;
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      LineString line = (LineString) geom.getGeometryN(i);
-      if (line.isEmpty()) continue;
-
-      Geometry fix = fixLineStringElement(line);
-      if (fix == null) continue;
-
-      if (! (fix instanceof LineString)) {
-        isMixed = true;
-      }
-      fixed.add(fix);
+    /**
+     * Returns a clean copy of the input coordinate array.
+     *
+     * @param pts coordinates to clean
+     * @return an array of clean coordinates
+     */
+    private static Coordinate[] fixCoordinates(Coordinate[] pts) {
+        Coordinate[] ptsClean = CoordinateArrays.removeRepeatedOrInvalidPoints(pts);
+        return CoordinateArrays.copyDeep(ptsClean);
     }
 
-    if (fixed.size() == 1) {
-      if (!this.isKeepMulti || !(fixed.get(0) instanceof LineString))
-        return fixed.get(0);
+    private Geometry fixMultiLineString(MultiLineString geom) {
+        List<Geometry> fixed = new ArrayList<Geometry>();
+        boolean isMixed = false;
+        for (int i = 0; i < geom.getNumGeometries(); i++) {
+            LineString line = (LineString) geom.getGeometryN(i);
+            if (line.isEmpty())
+                continue;
+            Geometry fix = fixLineStringElement(line);
+            if (fix == null)
+                continue;
+            if (!(fix instanceof LineString)) {
+                isMixed = true;
+            }
+            fixed.add(fix);
+        }
+        if (fixed.size() == 1) {
+            if (!this.isKeepMulti || !(fixed.get(0) instanceof LineString))
+                return fixed.get(0);
+        }
+        if (isMixed) {
+            return factory.createGeometryCollection(GeometryFactory.toGeometryArray(fixed));
+        }
+        return factory.createMultiLineString(GeometryFactory.toLineStringArray(fixed));
     }
 
-    if (isMixed) {
-      return factory.createGeometryCollection(GeometryFactory.toGeometryArray(fixed));
+    private Geometry fixPolygon(Polygon geom) {
+        Geometry fix = fixPolygonElement(geom);
+        if (fix == null)
+            return factory.createPolygon();
+        return fix;
     }
 
-    return factory.createMultiLineString(GeometryFactory.toLineStringArray(fixed));
-  }
-
-  private Geometry fixPolygon(Polygon geom) {
-    Geometry fix = fixPolygonElement(geom);
-    if (fix == null)
-      return factory.createPolygon();
-    return fix;
-  }
-
-  private Geometry fixPolygonElement(Polygon geom) {
-    LinearRing shell = geom.getExteriorRing();
-    Geometry fixShell = fixRing(shell);
-    if (fixShell.isEmpty()) {
-      if (this.isKeepCollapsed) {
-        return fixLineString(shell);
-      }
-      //--- if not allowing collapses then return empty polygon
-      return null;
-    }
-    //--- if no holes then done
-    if (geom.getNumInteriorRing() == 0) {
-      return fixShell;
-    }
-
-    //--- fix holes, classify, and construct shell-true holes
-    List<Geometry> holesFixed = fixHoles(geom);
-    List<Geometry> holes = new ArrayList<Geometry>();
-    List<Geometry> shells = new ArrayList<Geometry>();
-    classifyHoles(fixShell, holesFixed, holes, shells);
-    Geometry polyWithHoles = difference(fixShell, holes);
-    if (shells.size() == 0) {
-      return polyWithHoles;
+    private Geometry fixPolygonElement(Polygon geom) {
+        LinearRing shell = geom.getExteriorRing();
+        Geometry fixShell = fixRing(shell);
+        if (fixShell.isEmpty()) {
+            if (this.isKeepCollapsed) {
+                return fixLineString(shell);
+            }
+            //--- if not allowing collapses then return empty polygon
+            return null;
+        }
+        //--- if no holes then done
+        if (geom.getNumInteriorRing() == 0) {
+            return fixShell;
+        }
+        //--- fix holes, classify, and construct shell-true holes
+        List<Geometry> holesFixed = fixHoles(geom);
+        List<Geometry> holes = new ArrayList<Geometry>();
+        List<Geometry> shells = new ArrayList<Geometry>();
+        classifyHoles(fixShell, holesFixed, holes, shells);
+        Geometry polyWithHoles = difference(fixShell, holes);
+        if (shells.size() == 0) {
+            return polyWithHoles;
+        }
+        //--- if some holes converted to shells, union all shells
+        shells.add(polyWithHoles);
+        Geometry result = union(shells);
+        return result;
     }
 
-    //--- if some holes converted to shells, union all shells
-    shells.add(polyWithHoles);
-    Geometry result = union(shells);
-    return result;
-  }
-
-  private List<Geometry> fixHoles(Polygon geom) {
-    List<Geometry> holes = new ArrayList<Geometry>();
-    for (int i = 0; i < geom.getNumInteriorRing(); i++) {
-      Geometry holeRep = fixRing(geom.getInteriorRingN(i));
-      if (holeRep != null) {
-        holes.add(holeRep);
-      }
+    private List<Geometry> fixHoles(Polygon geom) {
+        List<Geometry> holes = new ArrayList<Geometry>();
+        for (int i = 0; i < geom.getNumInteriorRing(); i++) {
+            Geometry holeRep = fixRing(geom.getInteriorRingN(i));
+            if (holeRep != null) {
+                holes.add(holeRep);
+            }
+        }
+        return holes;
     }
-    return holes;
-  }
 
-  private void classifyHoles(Geometry shell, List<Geometry> holesFixed, List<Geometry> holes, List<Geometry> shells) {
-    PreparedGeometry shellPrep = PreparedGeometryFactory.prepare(shell);
-    for (Geometry hole : holesFixed) {
-      if (shellPrep.intersects(hole)) {
-        holes.add(hole);
-      }
-      else {
-        shells.add(hole);
-      }
+    private void classifyHoles(Geometry shell, List<Geometry> holesFixed, List<Geometry> holes, List<Geometry> shells) {
+        PreparedGeometry shellPrep = PreparedGeometryFactory.prepare(shell);
+        for (Geometry hole : holesFixed) {
+            if (shellPrep.intersects(hole)) {
+                holes.add(hole);
+            } else {
+                shells.add(hole);
+            }
+        }
     }
-  }
 
-  /**
-   * Subtracts a list of polygonal geometries from a polygonal geometry.
-   *
-   * @param shell polygonal geometry for shell
-   * @param holes polygonal geometries to subtract
-   * @return the result geometry
-   */
-  private Geometry difference(Geometry shell, List<Geometry> holes) {
-    if (holes == null || holes.size() == 0)
-      return shell;
-    Geometry holesUnion = union(holes);
-    return OverlayNGRobust.overlay(shell, holesUnion, OverlayNG.DIFFERENCE);
-  }
-
-  /**
-   * Unions a list of polygonal geometries.
-   * Optimizes case of zero or one input geometries.
-   * Requires that the inputs are net new objects.
-   *
-   * @param polys the polygonal geometries to union
-   * @return the union of the inputs
-   */
-  private Geometry union(List<Geometry> polys) {
-    if (polys.size() == 0) return factory.createPolygon();
-    if (polys.size() == 1) {
-      return polys.get(0);
+    /**
+     * Subtracts a list of polygonal geometries from a polygonal geometry.
+     *
+     * @param shell polygonal geometry for shell
+     * @param holes polygonal geometries to subtract
+     * @return the result geometry
+     */
+    private Geometry difference(Geometry shell, List<Geometry> holes) {
+        if (holes == null || holes.size() == 0)
+            return shell;
+        Geometry holesUnion = union(holes);
+        return OverlayNGRobust.overlay(shell, holesUnion, OverlayNG.DIFFERENCE);
     }
-    // TODO: replace with holes.union() once OverlayNG is the default
-    return OverlayNGRobust.union(polys);
-  }
 
-  private Geometry fixRing(LinearRing ring) {
-    //-- always execute fix, since it may remove repeated/invalid coords etc
-    // TODO: would it be faster to check ring validity first?
-    Geometry poly = factory.createPolygon(ring);
-    return BufferOp.bufferByZero(poly, true);
-  }
-
-  private Geometry fixMultiPolygon(MultiPolygon geom) {
-    List<Geometry> polys = new ArrayList<Geometry>();
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      Polygon poly = (Polygon) geom.getGeometryN(i);
-      Geometry polyFix = fixPolygonElement(poly);
-      if (polyFix != null && ! polyFix.isEmpty()) {
-        polys.add(polyFix);
-      }
+    /**
+     * Unions a list of polygonal geometries.
+     * Optimizes case of zero or one input geometries.
+     * Requires that the inputs are net new objects.
+     *
+     * @param polys the polygonal geometries to union
+     * @return the union of the inputs
+     */
+    private Geometry union(List<Geometry> polys) {
+        if (polys.size() == 0)
+            return factory.createPolygon();
+        if (polys.size() == 1) {
+            return polys.get(0);
+        }
+        // TODO: replace with holes.union() once OverlayNG is the default
+        return OverlayNGRobust.union(polys);
     }
-    if (polys.size() == 0) {
-      return factory.createMultiPolygon();
+
+    private Geometry fixRing(LinearRing ring) {
+        //-- always execute fix, since it may remove repeated/invalid coords etc
+        // TODO: would it be faster to check ring validity first?
+        Geometry poly = factory.createPolygon(ring);
+        return BufferOp.bufferByZero(poly, true);
     }
-    // TODO: replace with polys.union() once OverlayNG is the default
-    Geometry result = union(polys);
 
-    if (this.isKeepMulti && result instanceof Polygon)
-      result = factory.createMultiPolygon(new Polygon[]{(Polygon) result});
-
-    return result;
-  }
-
-  private Geometry fixCollection(GeometryCollection geom) {
-    Geometry[] geomRep = new Geometry[geom.getNumGeometries()];
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      geomRep[i] = fix(geom.getGeometryN(i), this.isKeepCollapsed, this.isKeepMulti);
+    private Geometry fixMultiPolygon(MultiPolygon geom) {
+        List<Geometry> polys = new ArrayList<Geometry>();
+        for (int i = 0; i < geom.getNumGeometries(); i++) {
+            Polygon poly = (Polygon) geom.getGeometryN(i);
+            Geometry polyFix = fixPolygonElement(poly);
+            if (polyFix != null && !polyFix.isEmpty()) {
+                polys.add(polyFix);
+            }
+        }
+        if (polys.size() == 0) {
+            return factory.createMultiPolygon();
+        }
+        // TODO: replace with polys.union() once OverlayNG is the default
+        Geometry result = union(polys);
+        if (this.isKeepMulti && result instanceof Polygon)
+            result = factory.createMultiPolygon(new Polygon[] { (Polygon) result });
+        return result;
     }
-    return factory.createGeometryCollection(geomRep);
-  }
 
-  private static Geometry fix(Geometry geom, boolean isKeepCollapsed, boolean isKeepMulti) {
-    GeometryFixer fix = new GeometryFixer(geom);
-    fix.setKeepCollapsed(isKeepCollapsed);
-    fix.setKeepMulti(isKeepMulti);
-    return fix.getResult();
-  }
+    private Geometry fixCollection(GeometryCollection geom) {
+        Geometry[] geomRep = new Geometry[geom.getNumGeometries()];
+        for (int i = 0; i < geom.getNumGeometries(); i++) {
+            geomRep[i] = fix(geom.getGeometryN(i), this.isKeepCollapsed, this.isKeepMulti);
+        }
+        return factory.createGeometryCollection(geomRep);
+    }
+
+    private static Geometry fix(Geometry geom, boolean isKeepCollapsed, boolean isKeepMulti) {
+        GeometryFixer fix = new GeometryFixer(geom);
+        fix.setKeepCollapsed(isKeepCollapsed);
+        fix.setKeepMulti(isKeepMulti);
+        return fix.getResult();
+    }
 }

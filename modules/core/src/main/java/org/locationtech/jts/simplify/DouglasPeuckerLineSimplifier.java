@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.simplify;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -23,103 +22,75 @@ import org.locationtech.jts.geom.LineSegment;
  *
  * @version 1.7
  */
-class DouglasPeuckerLineSimplifier
-{
-  public static Coordinate[] simplify(Coordinate[] pts, double distanceTolerance, boolean isPreserveEndpoint)
-  {
-    DouglasPeuckerLineSimplifier simp = new DouglasPeuckerLineSimplifier(pts);
-    simp.setDistanceTolerance(distanceTolerance);
-    simp.setPreserveEndpoint(isPreserveEndpoint);
-    return simp.simplify();
-  }
+class DouglasPeuckerLineSimplifier {
 
-  private Coordinate[] pts;
-  private boolean[] usePt;
-  private double distanceTolerance;
-  private boolean isPreserveEndpoint = false;
-
-  public DouglasPeuckerLineSimplifier(Coordinate[] pts)
-  {
-    this.pts = pts;
-  }
-  /**
-   * Sets the distance tolerance for the simplification.
-   * All vertices in the simplified linestring will be within this
-   * distance of the original linestring.
-   *
-   * @param distanceTolerance the approximation tolerance to use
-   */
-  public void setDistanceTolerance(double distanceTolerance) {
-    this.distanceTolerance = distanceTolerance;
-  }
-
-  private void setPreserveEndpoint(boolean isPreserveEndpoint) {
-    this.isPreserveEndpoint  = isPreserveEndpoint;
-  }
-  
-  public Coordinate[] simplify()
-  {
-    usePt = new boolean[pts.length];
-    for (int i = 0; i < pts.length; i++) {
-      usePt[i] = true;
-    }
-    simplifySection(0, pts.length - 1);
-    
-    CoordinateList coordList = new CoordinateList();
-    for (int i = 0; i < pts.length; i++) {
-      if (usePt[i])
-        coordList.add(new Coordinate(pts[i]));
-    }
-    
-    if (! isPreserveEndpoint && CoordinateArrays.isRing(pts)) {
-      simplifyRingEndpoint(coordList);
+    public static Coordinate[] simplify(Coordinate[] pts, double distanceTolerance, boolean isPreserveEndpoint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-   return coordList.toCoordinateArray();
-  }
+    private Coordinate[] pts;
 
-  private void simplifyRingEndpoint(CoordinateList pts) {
-    //-- avoid collapsing triangles
-    if (pts.size() < 4)
-      return;
-    //-- base segment for endpoint
-    seg.p0 = pts.get(1);
-    seg.p1 = pts.get(pts.size() - 2); 
-    double distance = seg.distance(pts.get(0));
-    if (distance <= distanceTolerance) {
-      pts.remove(0);
-      pts.remove(pts.size() - 1);
-      pts.closeRing();
-    }
-  }
+    private boolean[] usePt;
 
-  private LineSegment seg = new LineSegment();
+    private double distanceTolerance;
 
-  private void simplifySection(int i, int j)
-  {
-    if((i+1) == j) {
-      return;
-    }
-    seg.p0 = pts[i];
-    seg.p1 = pts[j];
-    double maxDistance = -1.0;
-    int maxIndex = i;
-    for (int k = i + 1; k < j; k++) {
-      double distance = seg.distance(pts[k]);
-      if (distance > maxDistance) {
-        maxDistance = distance;
-        maxIndex = k;
-      }
-    }
-    if (maxDistance <= distanceTolerance) {
-      for(int k = i + 1; k < j; k++) {
-        usePt[k] = false;
-      }
-    }
-    else {
-      simplifySection(i, maxIndex);
-      simplifySection(maxIndex, j);
-    }
-  }
+    private boolean isPreserveEndpoint = false;
 
+    public DouglasPeuckerLineSimplifier(Coordinate[] pts) {
+        this.pts = pts;
+    }
+
+    public void setDistanceTolerance(double distanceTolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void setPreserveEndpoint(boolean isPreserveEndpoint) {
+        this.isPreserveEndpoint = isPreserveEndpoint;
+    }
+
+    public Coordinate[] simplify() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void simplifyRingEndpoint(CoordinateList pts) {
+        //-- avoid collapsing triangles
+        if (pts.size() < 4)
+            return;
+        //-- base segment for endpoint
+        seg.p0 = pts.get(1);
+        seg.p1 = pts.get(pts.size() - 2);
+        double distance = seg.distance(pts.get(0));
+        if (distance <= distanceTolerance) {
+            pts.remove(0);
+            pts.remove(pts.size() - 1);
+            pts.closeRing();
+        }
+    }
+
+    private LineSegment seg = new LineSegment();
+
+    private void simplifySection(int i, int j) {
+        if ((i + 1) == j) {
+            return;
+        }
+        seg.p0 = pts[i];
+        seg.p1 = pts[j];
+        double maxDistance = -1.0;
+        int maxIndex = i;
+        for (int k = i + 1; k < j; k++) {
+            double distance = seg.distance(pts[k]);
+            if (distance > maxDistance) {
+                maxDistance = distance;
+                maxIndex = k;
+            }
+        }
+        if (maxDistance <= distanceTolerance) {
+            for (int k = i + 1; k < j; k++) {
+                usePt[k] = false;
+            }
+        } else {
+            simplifySection(i, maxIndex);
+            simplifySection(maxIndex, j);
+        }
+    }
 }

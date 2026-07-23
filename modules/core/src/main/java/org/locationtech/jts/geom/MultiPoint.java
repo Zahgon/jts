@@ -12,113 +12,82 @@
 package org.locationtech.jts.geom;
 
 /**
- * Models a collection of {@link Point}s.
- * <p>
- * Any collection of Points is a valid MultiPoint.
+ *  Models a collection of {@link Point}s.
+ *  <p>
+ *  Any collection of Points is a valid MultiPoint.
  *
- *@version 1.7
+ * @version 1.7
  */
-public class MultiPoint
-  extends GeometryCollection
-  implements Puntal
-{
+public class MultiPoint extends GeometryCollection implements Puntal {
 
-  private static final long serialVersionUID = -8048474874175355449L;
+    private static final long serialVersionUID = -8048474874175355449L;
 
-  /**
-   *  Constructs a <code>MultiPoint</code>.
-   *
-   *@param  points          the <code>Point</code>s for this <code>MultiPoint</code>
-   *      , or <code>null</code> or an empty array to create the empty geometry.
-   *      Elements may be empty <code>Point</code>s, but not <code>null</code>s.
-   *@param  precisionModel  the specification of the grid of allowable points
-   *      for this <code>MultiPoint</code>
-   *@param  SRID            the ID of the Spatial Reference System used by this
-   *      <code>MultiPoint</code>
-   * @deprecated Use GeometryFactory instead
-   */
-  public MultiPoint(Point[] points, PrecisionModel precisionModel, int SRID) {
-    super(points, new GeometryFactory(precisionModel, SRID));
-  }
-
-  /**
-   *@param  points          the <code>Point</code>s for this <code>MultiPoint</code>
-   *      , or <code>null</code> or an empty array to create the empty geometry.
-   *      Elements may be empty <code>Point</code>s, but not <code>null</code>s.
-   */
-  public MultiPoint(Point[] points, GeometryFactory factory) {
-    super(points, factory);
-  }
-
-  public int getDimension() {
-    return 0;
-  }
-
-  public boolean hasDimension(int dim) {
-    return dim == 0;
-  }
-  
-  public int getBoundaryDimension() {
-    return Dimension.FALSE;
-  }
-
-  public String getGeometryType() {
-    return Geometry.TYPENAME_MULTIPOINT;
-  }
-
-  /**
-   * Gets the boundary of this geometry.
-   * Zero-dimensional geometries have no boundary by definition,
-   * so an empty GeometryCollection is returned.
-   *
-   * @return an empty GeometryCollection
-   * @see Geometry#getBoundary
-   */
-  public Geometry getBoundary() {
-    return getFactory().createGeometryCollection();
-  }
-
-  public MultiPoint reverse() {
-    return (MultiPoint) super.reverse();
-  }
-  
-  protected MultiPoint reverseInternal() {
-    Point[] points = new Point[this.geometries.length];
-    for (int i = 0; i < points.length; i++) {
-      points[i] = (Point) this.geometries[i].copy();
+    /**
+     *   Constructs a <code>MultiPoint</code>.
+     *
+     * @param  points          the <code>Point</code>s for this <code>MultiPoint</code>
+     *       , or <code>null</code> or an empty array to create the empty geometry.
+     *       Elements may be empty <code>Point</code>s, but not <code>null</code>s.
+     * @param  precisionModel  the specification of the grid of allowable points
+     *       for this <code>MultiPoint</code>
+     * @param  SRID            the ID of the Spatial Reference System used by this
+     *       <code>MultiPoint</code>
+     *  @deprecated Use GeometryFactory instead
+     */
+    public MultiPoint(Point[] points, PrecisionModel precisionModel, int SRID) {
+        super(points, new GeometryFactory(precisionModel, SRID));
     }
-    return new MultiPoint(points, factory);
-  }
 
-  public boolean equalsExact(Geometry other, double tolerance) {
-    if (!isEquivalentClass(other)) {
-      return false;
+    /**
+     * @param  points          the <code>Point</code>s for this <code>MultiPoint</code>
+     *       , or <code>null</code> or an empty array to create the empty geometry.
+     *       Elements may be empty <code>Point</code>s, but not <code>null</code>s.
+     */
+    public MultiPoint(Point[] points, GeometryFactory factory) {
+        super(points, factory);
     }
-    return super.equalsExact(other, tolerance);
-  }
 
-  /**
-   *  Returns the <code>Coordinate</code> at the given position.
-   *
-   *@param  n  the index of the <code>Coordinate</code> to retrieve, beginning
-   *      at 0
-   *@return    the <code>n</code>th <code>Coordinate</code>
-   */
-  protected Coordinate getCoordinate(int n) {
-    return ((Point) geometries[n]).getCoordinate();
-  }
-  
-  protected MultiPoint copyInternal() {
-    Point[] points = new Point[this.geometries.length];
-    for (int i = 0; i < points.length; i++) {
-      points[i] = (Point) this.geometries[i].copy();
+    public int getDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return new MultiPoint(points, factory);
-  }
-  
-  protected int getTypeCode() {
-    return Geometry.TYPECODE_MULTIPOINT;
-  }
 
+    public boolean hasDimension(int dim) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getBoundaryDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getGeometryType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Geometry getBoundary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public MultiPoint reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected MultiPoint reverseInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean equalsExact(Geometry other, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected Coordinate getCoordinate(int n) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected MultiPoint copyInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected int getTypeCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

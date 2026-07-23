@@ -19,23 +19,19 @@ import org.locationtech.jts.geom.Geometry;
 /**
  * Locates points on a linear geometry,
  * using a spatial index to provide good performance.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 class IndexedPointOnLineLocator implements PointOnGeometryLocator {
 
-  private Geometry inputGeom;
+    private Geometry inputGeom;
 
-  public IndexedPointOnLineLocator(Geometry geomLinear) {
-    this.inputGeom = geomLinear;
-  }
+    public IndexedPointOnLineLocator(Geometry geomLinear) {
+        this.inputGeom = geomLinear;
+    }
 
-  @Override
-  public int locate(Coordinate p) {
-    // TODO: optimize this with a segment index
-    PointLocator locator = new PointLocator();
-    return locator.locate(p, inputGeom);
-  }
-
+    @Override
+    public int locate(Coordinate p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

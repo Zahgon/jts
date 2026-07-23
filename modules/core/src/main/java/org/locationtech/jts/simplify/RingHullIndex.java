@@ -13,27 +13,18 @@ package org.locationtech.jts.simplify;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Envelope;
 
 class RingHullIndex {
 
-  //TODO: use a proper spatial index
-  List<RingHull> hulls = new ArrayList<RingHull>();
-  
-  public void add(RingHull ringHull) {
-    hulls.add(ringHull);
-  }
-  
-  public List<RingHull> query(Envelope queryEnv) {
-    List<RingHull> result = new ArrayList<RingHull>();
-    for (RingHull hull : hulls) {
-      Envelope envHull = hull.getEnvelope();
-      if (queryEnv.intersects(envHull)) {
-        result.add(hull);
-      }
+    //TODO: use a proper spatial index
+    List<RingHull> hulls = new ArrayList<RingHull>();
+
+    public void add(RingHull ringHull) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return result;
-  }
-  
+
+    public List<RingHull> query(Envelope queryEnv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

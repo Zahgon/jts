@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.index.chain.MonotoneChain;
 import org.locationtech.jts.index.chain.MonotoneChainBuilder;
@@ -25,56 +24,40 @@ import org.locationtech.jts.noding.SegmentString;
 
 class EdgeSetIntersector {
 
-  private HPRtree index = new HPRtree();
-  private Envelope envelope;
-  private List<MonotoneChain> monoChains = new ArrayList<MonotoneChain>();
-  private int idCounter = 0;
-  
-  public EdgeSetIntersector(List<RelateSegmentString> edgesA, List<RelateSegmentString> edgesB, Envelope env) {
-    this.envelope = env;
-    addEdges(edgesA);
-    addEdges(edgesB);
-    // build index to ensure thread-safety
-    index.build();
-  }
+    private HPRtree index = new HPRtree();
 
-  private void addEdges(Collection<RelateSegmentString> segStrings)
-  {
-    for (SegmentString ss : segStrings) {
-      addToIndex(ss);
+    private Envelope envelope;
+
+    private List<MonotoneChain> monoChains = new ArrayList<MonotoneChain>();
+
+    private int idCounter = 0;
+
+    public EdgeSetIntersector(List<RelateSegmentString> edgesA, List<RelateSegmentString> edgesB, Envelope env) {
+        this.envelope = env;
+        addEdges(edgesA);
+        addEdges(edgesB);
+        // build index to ensure thread-safety
+        index.build();
     }
-  }
 
-  private void addToIndex(SegmentString segStr)
-  {
-    List<MonotoneChain> segChains = MonotoneChainBuilder.getChains(segStr.getCoordinates(), segStr);
-    for (MonotoneChain mc : segChains ) {
-      if (envelope == null || envelope.intersects(mc.getEnvelope())) {
-        mc.setId(idCounter ++);
-        index.insert(mc.getEnvelope(), mc);
-        monoChains.add(mc);
-      }
+    private void addEdges(Collection<RelateSegmentString> segStrings) {
+        for (SegmentString ss : segStrings) {
+            addToIndex(ss);
+        }
     }
-  }
-  
-  public void process(EdgeSegmentIntersector intersector) {
-    MonotoneChainOverlapAction overlapAction = new EdgeSegmentOverlapAction(intersector);
 
-    for (MonotoneChain queryChain : monoChains) {
-      List<MonotoneChain> overlapChains = index.query(queryChain.getEnvelope());
-      for (MonotoneChain testChain : overlapChains) {
-         /**
-         * following test makes sure we only compare each pair of chains once
-         * and that we don't compare a chain to itself
-         */
-        if (testChain.getId() <= queryChain.getId())
-          continue;
-      
-        testChain.computeOverlaps(queryChain, overlapAction);
-        if (intersector.isDone()) 
-          return;
-      }
-    }  
-  }
+    private void addToIndex(SegmentString segStr) {
+        List<MonotoneChain> segChains = MonotoneChainBuilder.getChains(segStr.getCoordinates(), segStr);
+        for (MonotoneChain mc : segChains) {
+            if (envelope == null || envelope.intersects(mc.getEnvelope())) {
+                mc.setId(idCounter++);
+                index.insert(mc.getEnvelope(), mc);
+                monoChains.add(mc);
+            }
+        }
+    }
 
+    public void process(EdgeSegmentIntersector intersector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,27 +15,23 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateFilter;
 
 /**
- *  A {@link CoordinateFilter} that counts the total number of coordinates
- *  in a <code>Geometry</code>.
+ *   A {@link CoordinateFilter} that counts the total number of coordinates
+ *   in a <code>Geometry</code>.
  *
- *@version 1.7
+ * @version 1.7
  */
 public class CoordinateCountFilter implements CoordinateFilter {
-  private int n = 0;
 
-  public CoordinateCountFilter() { }
+    private int n = 0;
 
-  /**
-   *  Returns the result of the filtering.
-   *
-   *@return    the number of points found by this <code>CoordinateCountFilter</code>
-   */
-  public int getCount() {
-    return n;
-  }
+    public CoordinateCountFilter() {
+    }
 
-  public void filter(Coordinate coord) {
-    n++;
-  }
+    public int getCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void filter(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

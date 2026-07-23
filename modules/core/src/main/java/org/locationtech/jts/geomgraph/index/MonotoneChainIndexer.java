@@ -13,11 +13,9 @@ package org.locationtech.jts.geomgraph.index;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Quadrant;
 import org.locationtech.jts.util.IntArrayList;
-
 
 /**
  * MonotoneChains are a way of partitioning the segments of an edge to
@@ -46,69 +44,36 @@ import org.locationtech.jts.util.IntArrayList;
  */
 public class MonotoneChainIndexer {
 
-  public static int[] toIntArray(List list)
-  {
-    int[] array = new int[list.size()];
-    for (int i = 0; i < array.length; i++) {
-      array[i] = ((Integer) list.get(i)).intValue();
+    public static int[] toIntArray(List list) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return array;
-  }
 
-  public MonotoneChainIndexer() {
-  }
-
-  public int[] getChainStartIndices(Coordinate[] pts)
-  {
-    // find the startpoint (and endpoints) of all monotone chains in this edge
-    int start = 0;
-    IntArrayList startIndexList = new IntArrayList(pts.length / 2);
-    // use heuristic to size initial array
-    //startIndexList.ensureCapacity(pts.length / 4);
-    startIndexList.add(start);
-    do {
-      int last = findChainEnd(pts, start);
-      startIndexList.add(last);
-      start = last;
-    } while (start < pts.length - 1);
-    // copy list to an array of ints, for efficiency
-    return startIndexList.toArray();
-  }  
-  
-  public int[] OLDgetChainStartIndices(Coordinate[] pts)
-  {
-    // find the startpoint (and endpoints) of all monotone chains in this edge
-    int start = 0;
-    List startIndexList = new ArrayList();
-    startIndexList.add(start);
-    do {
-      int last = findChainEnd(pts, start);
-      startIndexList.add(last);
-      start = last;
-    } while (start < pts.length - 1);
-    // copy list to an array of ints, for efficiency
-    int[] startIndex = toIntArray(startIndexList);
-    return startIndex;
-  }
-
-  /**
-   * @return the index of the last point in the monotone chain
-   */
-  private int findChainEnd(Coordinate[] pts, int start)
-  {
-    // determine quadrant for chain
-    int chainQuad = Quadrant.quadrant(pts[start], pts[start + 1]);
-    int last = start + 1;
-    while (last < pts.length ) {
-      //if (last - start > 100) break;
-      // compute quadrant for next possible segment in chain
-      int quad = Quadrant.quadrant(pts[last - 1], pts[last]);
-      if (quad != chainQuad) break;
-      last++;
+    public MonotoneChainIndexer() {
     }
-    return last - 1;
-  }
 
+    public int[] getChainStartIndices(Coordinate[] pts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int[] OLDgetChainStartIndices(Coordinate[] pts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * @return the index of the last point in the monotone chain
+     */
+    private int findChainEnd(Coordinate[] pts, int start) {
+        // determine quadrant for chain
+        int chainQuad = Quadrant.quadrant(pts[start], pts[start + 1]);
+        int last = start + 1;
+        while (last < pts.length) {
+            //if (last - start > 100) break;
+            // compute quadrant for next possible segment in chain
+            int quad = Quadrant.quadrant(pts[last - 1], pts[last]);
+            if (quad != chainQuad)
+                break;
+            last++;
+        }
+        return last - 1;
+    }
 }

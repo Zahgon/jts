@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts;
 
 /**
@@ -23,76 +22,51 @@ package org.locationtech.jts;
  */
 public class JTSVersion {
 
-  /**
-   * The current version number of the JTS API.
-   */
-  public static final JTSVersion CURRENT_VERSION = new JTSVersion();
+    /**
+     * The current version number of the JTS API.
+     */
+    public static final JTSVersion CURRENT_VERSION = new JTSVersion();
 
-  /**
-   * The major version number.
-   */
-  public static final int MAJOR = 1;
+    /**
+     * The major version number.
+     */
+    public static final int MAJOR = 1;
 
-  /**
-   * The minor version number.
-   */
-  public static final int MINOR = 20;
+    /**
+     * The minor version number.
+     */
+    public static final int MINOR = 20;
 
-  /**
-   * The patch version number.
-   */
-  public static final int PATCH = 0;
+    /**
+     * The patch version number.
+     */
+    public static final int PATCH = 0;
 
-  /**
-   * An optional string providing further release info (such as "alpha 1");
-   */
-  private static final String RELEASE_INFO = "";
+    /**
+     * An optional string providing further release info (such as "alpha 1");
+     */
+    private static final String RELEASE_INFO = "";
 
-  /**
-   * Prints the current JTS version to stdout.
-   *
-   * @param args the command-line arguments (none are required).
-   */
-  public static void main(String[] args)
-  {
-    System.out.println(CURRENT_VERSION);
-  }
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private JTSVersion() {
-  }
+    private JTSVersion() {
+    }
 
-  /**
-   * Gets the major number of the release version.
-   *
-   * @return the major number of the release version.
-   */
-  public int getMajor() { return MAJOR; }
+    public int getMajor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the minor number of the release version.
-   *
-   * @return the minor number of the release version.
-   */
-  public int getMinor() { return MINOR; }
+    public int getMinor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the patch number of the release version.
-   *
-   * @return the patch number of the release version.
-   */
-  public int getPatch() { return PATCH; }
+    public int getPatch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the full version number, suitable for display.
-   *
-   * @return the full version number, suitable for display.
-   */
-  public String toString()
-  {
-    String ver = MAJOR + "." + MINOR + "." + PATCH;
-    if (RELEASE_INFO != null && RELEASE_INFO.length() > 0)
-      return ver + " " + RELEASE_INFO;
-    return ver;
-  }
-
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

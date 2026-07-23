@@ -12,7 +12,6 @@
 package org.locationtech.jts.operation.valid;
 
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.LinearRing;
@@ -29,73 +28,40 @@ import org.locationtech.jts.index.strtree.STRtree;
  * (so they are properly nested, and there are no duplicate holes).
  * <p>
  * The situation where every vertex of a hole touches another hole
- * is invalid because either the hole is nested, 
+ * is invalid because either the hole is nested,
  * or else it disconnects the polygon interior.
  * This class detects the nested situation.
- * The disconnected interior situation must be checked elsewhere. 
+ * The disconnected interior situation must be checked elsewhere.
  *
  * @version 1.7
  */
-class IndexedNestedHoleTester
-{
-  private Polygon polygon;
-  private SpatialIndex index;
-  private Coordinate nestedPt;
+class IndexedNestedHoleTester {
 
-  public IndexedNestedHoleTester(Polygon poly)
-  {
-    this.polygon = poly;
-    loadIndex();
-  }
+    private Polygon polygon;
 
-  private void loadIndex()
-  {
-    index = new STRtree();
+    private SpatialIndex index;
 
-    for (int i = 0; i < polygon.getNumInteriorRing(); i++) {
-      LinearRing hole = (LinearRing) polygon.getInteriorRingN(i);
-      Envelope env = hole.getEnvelopeInternal();
-      index.insert(env, hole);
+    private Coordinate nestedPt;
+
+    public IndexedNestedHoleTester(Polygon poly) {
+        this.polygon = poly;
+        loadIndex();
     }
-  }
 
-  /**
-   * Gets a point on a nested hole, if one exists.
-   * 
-   * @return a point on a nested hole, or null if none are nested
-   */
-  public Coordinate getNestedPoint() { return nestedPt; }
-
-  /**
-   * Tests if any hole is nested (contained) within another hole.
-   * This is invalid.
-   * The nested point will be set to reflect this.
-   * @return true if some hole is nested
-   */
-  public boolean isNested()
-  {
-    for (int i = 0; i < polygon.getNumInteriorRing(); i++) {
-      LinearRing hole = (LinearRing) polygon.getInteriorRingN(i);
-
-      List<LinearRing> results = index.query(hole.getEnvelopeInternal());
-      for (LinearRing testHole : results) {
-        if (hole == testHole)
-          continue;
-
-        /**
-         * Hole is not fully covered by test hole, so cannot be nested
-         */
-        if (! testHole.getEnvelopeInternal().covers( hole.getEnvelopeInternal()) )
-          continue;
-
-        if (PolygonTopologyAnalyzer.isRingNested(hole, testHole)) {
-          //TODO: find a hole point known to be inside
-          nestedPt = hole.getCoordinateN(0);
-          return true;  
+    private void loadIndex() {
+        index = new STRtree();
+        for (int i = 0; i < polygon.getNumInteriorRing(); i++) {
+            LinearRing hole = (LinearRing) polygon.getInteriorRingN(i);
+            Envelope env = hole.getEnvelopeInternal();
+            index.insert(env, hole);
         }
-      }
     }
-    return false;
-  }
 
+    public Coordinate getNestedPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isNested() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

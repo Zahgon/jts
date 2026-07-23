@@ -9,139 +9,123 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.simplify;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.LineSegment;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.LinearRing;
 
 /**
- * Represents a {@link LineString} which can be modified to a simplified shape.  
+ * Represents a {@link LineString} which can be modified to a simplified shape.
  * This class provides an attribute which specifies the minimum allowable length
  * for the modified result.
- * 
+ *
  * @version 1.7
  */
-class TaggedLineString
-{
+class TaggedLineString {
 
-  private LineString parentLine;
-  private TaggedLineSegment[] segs;
-  private List<LineSegment> resultSegs = new ArrayList<LineSegment>();
-  private int minimumSize;
-  private boolean isRing = true;
+    private LineString parentLine;
 
-  public TaggedLineString(LineString parentLine, int minimumSize, boolean isRing) {
-    this.parentLine = parentLine;
-    this.minimumSize = minimumSize;
-    this.isRing = isRing;
-    init();
-  }
+    private TaggedLineSegment[] segs;
 
-  public boolean isRing() {
-    return isRing;
-  }
-  
-  public int getMinimumSize()  {    return minimumSize;  }
-  public LineString getParent() { return parentLine; }
-  public Coordinate[] getParentCoordinates() { return parentLine.getCoordinates(); }
-  public Coordinate[] getResultCoordinates() { return extractCoordinates(resultSegs); }
+    private List<LineSegment> resultSegs = new ArrayList<LineSegment>();
 
-  public Coordinate getCoordinate(int i) {
-    return parentLine.getCoordinateN(i);
-  }
+    private int minimumSize;
 
-  public int size() {
-    return parentLine.getNumPoints();
-  }
-  
-  public Coordinate getComponentPoint() {
-    return getParentCoordinates()[1];
-  }
-  
-  public int getResultSize()
-  {
-    int resultSegsSize = resultSegs.size();
-    return resultSegsSize == 0 ? 0 : resultSegsSize + 1;
-  }
+    private boolean isRing = true;
 
-  public TaggedLineSegment getSegment(int i) { return segs[i]; }
-
-  /**
-   * Gets a segment of the result list.
-   * Negative indexes can be used to retrieve from the end of the list.
-   * @param i the segment index to retrieve
-   * @return the result segment
-   */
-  public LineSegment getResultSegment(int i) { 
-    int index = i;
-    if (i < 0) {
-      index = resultSegs.size() + i;
+    public TaggedLineString(LineString parentLine, int minimumSize, boolean isRing) {
+        this.parentLine = parentLine;
+        this.minimumSize = minimumSize;
+        this.isRing = isRing;
+        init();
     }
-    return (LineSegment) resultSegs.get(index);
-  }
 
-  private void init()
-  {
-    Coordinate[] pts = parentLine.getCoordinates();
-    segs = new TaggedLineSegment[pts.length - 1];
-    for (int i = 0; i < pts.length - 1; i++) {
-      TaggedLineSegment seg
-               = new TaggedLineSegment(pts[i], pts[i + 1], parentLine, i);
-      segs[i] = seg;
+    public boolean isRing() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public TaggedLineSegment[] getSegments() { return segs; }
-
-  /**
-   * Add a simplified segment to the result.
-   * This assumes simplified segments are computed in the order
-   * they occur in the line.
-   * 
-   * @param seg the result segment to add
-   */
-  public void addToResult(LineSegment seg)
-  {
-    resultSegs.add(seg);
-  }
-
-  public LineString asLineString()
-  {
-    return parentLine.getFactory().createLineString(extractCoordinates(resultSegs));
-  }
-
-  public LinearRing asLinearRing() {
-    return parentLine.getFactory().createLinearRing(extractCoordinates(resultSegs));
-  }
-
-  private static Coordinate[] extractCoordinates(List<LineSegment> segs)
-  {
-    Coordinate[] pts = new Coordinate[segs.size() + 1];
-    LineSegment seg = null;
-    for (int i = 0; i < segs.size(); i++) {
-      seg = (LineSegment) segs.get(i);
-      pts[i] = seg.p0;
+    public int getMinimumSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // add last point
-    pts[pts.length - 1] = seg.p1;
-    return pts;
-  }
 
-  LineSegment removeRingEndpoint()
-  {
-    LineSegment firstSeg = (LineSegment) resultSegs.get(0);
-    LineSegment lastSeg = (LineSegment) resultSegs.get(resultSegs.size() - 1);
+    public LineString getParent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    firstSeg.p0 = lastSeg.p0;
-    resultSegs.remove(resultSegs.size() - 1);
-    return firstSeg;
-  }
+    public Coordinate[] getParentCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public Coordinate[] getResultCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public Coordinate getCoordinate(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getComponentPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getResultSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public TaggedLineSegment getSegment(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LineSegment getResultSegment(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void init() {
+        Coordinate[] pts = parentLine.getCoordinates();
+        segs = new TaggedLineSegment[pts.length - 1];
+        for (int i = 0; i < pts.length - 1; i++) {
+            TaggedLineSegment seg = new TaggedLineSegment(pts[i], pts[i + 1], parentLine, i);
+            segs[i] = seg;
+        }
+    }
+
+    public TaggedLineSegment[] getSegments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addToResult(LineSegment seg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LineString asLineString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LinearRing asLinearRing() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Coordinate[] extractCoordinates(List<LineSegment> segs) {
+        Coordinate[] pts = new Coordinate[segs.size() + 1];
+        LineSegment seg = null;
+        for (int i = 0; i < segs.size(); i++) {
+            seg = (LineSegment) segs.get(i);
+            pts[i] = seg.p0;
+        }
+        // add last point
+        pts[pts.length - 1] = seg.p1;
+        return pts;
+    }
+
+    LineSegment removeRingEndpoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

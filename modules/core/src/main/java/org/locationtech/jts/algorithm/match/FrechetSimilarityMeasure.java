@@ -34,33 +34,17 @@ import org.locationtech.jts.geom.MultiPoint;
  * important.
  *
  * @author Felix Obermaier
- *
  */
 public class FrechetSimilarityMeasure implements SimilarityMeasure {
 
-  /**
-   * Creates an instance of this class.
-   */
-  public FrechetSimilarityMeasure()
-  { }
+    /**
+     * Creates an instance of this class.
+     */
+    public FrechetSimilarityMeasure() {
+    }
 
-  @Override
-  public double measure(Geometry g1, Geometry g2) {
-
-    // Check if input is of same type
-    if (!g1.getGeometryType().equals(g2.getGeometryType()))
-      throw new IllegalArgumentException("g1 and g2 are of different type");
-
-    // Compute the distance
-    double frechetDistance = DiscreteFrechetDistance.distance(g1, g2);
-    if (frechetDistance == 0d) return 1;
-
-    // Compute envelope diagonal size
-    Envelope env = new Envelope(g1.getEnvelopeInternal());
-    env.expandToInclude(g2.getEnvelopeInternal());
-    double envDiagSize = HausdorffSimilarityMeasure.diagonalSize(env);
-
-    // normalize so that more similarity produces a measure closer to 1
-    return 1 - frechetDistance / envDiagSize;
-  }
+    @Override
+    public double measure(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

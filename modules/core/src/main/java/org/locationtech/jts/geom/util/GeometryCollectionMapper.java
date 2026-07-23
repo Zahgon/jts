@@ -9,12 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.geom.util;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -24,33 +22,22 @@ import org.locationtech.jts.geom.util.GeometryMapper.MapOp;
  * Maps the members of a {@link GeometryCollection}
  * into another <tt>GeometryCollection</tt> via a defined
  * mapping function.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
-public class GeometryCollectionMapper 
-{
-  public static GeometryCollection map(GeometryCollection gc, MapOp op)
-  {
-    GeometryCollectionMapper mapper = new GeometryCollectionMapper(op);
-    return mapper.map(gc);
-  }
-  
-  private MapOp mapOp = null;
-  
-  public GeometryCollectionMapper(MapOp mapOp) {
-    this.mapOp = mapOp;
-  }
+public class GeometryCollectionMapper {
 
-  public GeometryCollection map(GeometryCollection gc)
-  {
-    List mapped = new ArrayList();
-    for (int i = 0; i < gc.getNumGeometries(); i++) {
-      Geometry g = mapOp.map(gc.getGeometryN(i));
-      if (!g.isEmpty())
-        mapped.add(g);
+    public static GeometryCollection map(GeometryCollection gc, MapOp op) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return gc.getFactory().createGeometryCollection(
-        GeometryFactory.toGeometryArray(mapped));
-  }
+
+    private MapOp mapOp = null;
+
+    public GeometryCollectionMapper(MapOp mapOp) {
+        this.mapOp = mapOp;
+    }
+
+    public GeometryCollection map(GeometryCollection gc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

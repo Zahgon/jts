@@ -24,45 +24,20 @@ import org.locationtech.jts.geom.Puntal;
  * In the future, the factory may accept hints that indicate
  * special optimizations which can be performed.
  * <p>
- * Instances of this class are thread-safe. 
- * 
- * @author Martin Davis
+ * Instances of this class are thread-safe.
  *
+ * @author Martin Davis
  */
-public class PreparedGeometryFactory 
-{
-  /**
-   * Creates a new {@link PreparedGeometry} appropriate for the argument {@link Geometry}.
-   * 
-   * @param geom the geometry to prepare
-   * @return the prepared geometry
-   */
-	public static PreparedGeometry prepare(Geometry geom)
-	{
-		return (new PreparedGeometryFactory()).create(geom); 
-	}
+public class PreparedGeometryFactory {
 
-  public PreparedGeometryFactory() {
-  }
+    public static PreparedGeometry prepare(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new {@link PreparedGeometry} appropriate for the argument {@link Geometry}.
-   * 
-   * @param geom the geometry to prepare
-   * @return the prepared geometry
-   */
-  public PreparedGeometry create(Geometry geom)
-  {
-    if (geom instanceof Polygonal) 
-      return new PreparedPolygon((Polygonal) geom);
-    if (geom instanceof Lineal) 
-      return new PreparedLineString((Lineal) geom);
-    if (geom instanceof Puntal) 
-      return new PreparedPoint((Puntal) geom);
-    
-    /**
-     * Default representation.
-     */
-    return new BasicPreparedGeometry(geom);
-  }
+    public PreparedGeometryFactory() {
+    }
+
+    public PreparedGeometry create(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

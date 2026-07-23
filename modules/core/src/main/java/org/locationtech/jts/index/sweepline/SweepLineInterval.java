@@ -16,23 +16,29 @@ package org.locationtech.jts.index.sweepline;
  */
 public class SweepLineInterval {
 
-  private double min, max;
-  private Object item;
+    private double min, max;
 
-  public SweepLineInterval(double min, double max)
-  {
-    this(min, max, null);
-  }
+    private Object item;
 
-  public SweepLineInterval(double min, double max, Object item)
-  {
-    this.min = min < max ? min : max;
-    this.max = max > min ? max : min;
-    this.item = item;
-  }
+    public SweepLineInterval(double min, double max) {
+        this(min, max, null);
+    }
 
-  public double getMin() { return min;  }
-  public double getMax() { return max;  }
-  public Object getItem() { return item; }
+    public SweepLineInterval(double min, double max, Object item) {
+        this.min = min < max ? min : max;
+        this.max = max > min ? max : min;
+        this.item = item;
+    }
 
+    public double getMin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getMax() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object getItem() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -12,28 +12,23 @@
 package org.locationtech.jtstest.testbuilder.ui.tools;
 
 import java.awt.event.MouseEvent;
-
 import org.locationtech.jtstest.testbuilder.JTSTestBuilder;
-
 
 /**
  * @version 1.7
  */
 public class InfoTool extends BasicTool {
-  private static InfoTool singleton = null;
 
-  public static InfoTool getInstance() {
-    if (singleton == null)
-      singleton = new InfoTool();
-    return singleton;
-  }
+    private static InfoTool singleton = null;
 
-  private InfoTool() {
-  }
+    public static InfoTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void mousePressed(MouseEvent e) 
-  {
-    JTSTestBuilder.controller().displayInfo(toModelCoordinate(e.getPoint()));
-  }
+    private InfoTool() {
+    }
 
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

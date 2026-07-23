@@ -15,7 +15,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.locationtech.jts.geom.Coordinate;
 
 /**
@@ -27,99 +26,66 @@ import org.locationtech.jts.geom.Coordinate;
  *
  * @version 1.7
  */
-public class Node
-    extends GraphComponent
-{
-  /**
-   * Returns all Edges that connect the two nodes (which are assumed to be different).
-   */
-  public static Collection getEdgesBetween(Node node0, Node node1)
-  {
-    List edges0 = DirectedEdge.toEdges(node0.getOutEdges().getEdges());
-    Set commonEdges = new HashSet(edges0);
-    List edges1 = DirectedEdge.toEdges(node1.getOutEdges().getEdges());
-    commonEdges.retainAll(edges1);
-    return commonEdges;
-  }
+public class Node extends GraphComponent {
 
-  /** The location of this Node */
-  protected Coordinate pt;
+    public static Collection getEdgesBetween(Node node0, Node node1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /** The collection of DirectedEdges that leave this Node */
-  protected DirectedEdgeStar deStar;
+    /**
+     * The location of this Node
+     */
+    protected Coordinate pt;
 
-  /**
-   * Constructs a Node with the given location.
-   */
-  public Node(Coordinate pt)
-  {
-    this(pt, new DirectedEdgeStar());
-  }
+    /**
+     * The collection of DirectedEdges that leave this Node
+     */
+    protected DirectedEdgeStar deStar;
 
-  /**
-   * Constructs a Node with the given location and collection of outgoing DirectedEdges.
-   */
-  public Node(Coordinate pt, DirectedEdgeStar deStar)
-  {
-    this.pt = pt;
-    this.deStar = deStar;
-  }
+    /**
+     * Constructs a Node with the given location.
+     */
+    public Node(Coordinate pt) {
+        this(pt, new DirectedEdgeStar());
+    }
 
-  /**
-   * Returns the location of this Node.
-   */
-  public Coordinate getCoordinate() { return pt; }
+    /**
+     * Constructs a Node with the given location and collection of outgoing DirectedEdges.
+     */
+    public Node(Coordinate pt, DirectedEdgeStar deStar) {
+        this.pt = pt;
+        this.deStar = deStar;
+    }
 
-  /**
-   * Adds an outgoing DirectedEdge to this Node.
-   */
-  public void addOutEdge(DirectedEdge de)
-  {
-    deStar.add(de);
-  }
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the collection of DirectedEdges that leave this Node.
-   */
-  public DirectedEdgeStar getOutEdges() { return deStar; }
-  /**
-   * Returns the number of edges around this Node.
-   */
-  public int getDegree() { return deStar.getDegree(); }
-  /**
-   * Returns the zero-based index of the given Edge, after sorting in ascending order
-   * by angle with the positive x-axis.
-   */
-  public int getIndex(Edge edge)
-  {
-    return deStar.getIndex(edge);
-  }
+    public void addOutEdge(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Removes a {@link DirectedEdge} incident on this node.
-   * Does not change the state of the directed edge.
-   */
-  public void remove(DirectedEdge de)
-  {
-    deStar.remove(de);
-  }
+    public DirectedEdgeStar getOutEdges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Removes this node from its containing graph.
-   */
-  void remove() {
-    pt = null;
-  }
+    public int getDegree() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int getIndex(Edge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Tests whether this node has been removed from its containing graph
-   *
-   * @return <code>true</code> if this node is removed
-   */
-  public boolean isRemoved()
-  {
-    return pt == null;
-  }
+    public void remove(DirectedEdge de) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    void remove() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isRemoved() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

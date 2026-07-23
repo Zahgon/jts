@@ -26,33 +26,51 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import org.locationtech.jts.JTSVersion;
-
 
 /**
  * @version 1.7
  */
 public class JTSTestBuilder_AboutBox extends JDialog implements ActionListener {
+
     JPanel panel1 = new JPanel();
+
     JPanel panel2 = new JPanel();
+
     JPanel insetsPanel1 = new JPanel();
+
     JPanel insetsPanel2 = new JPanel();
+
     JPanel insetsPanel3 = new JPanel();
+
     JButton button1 = new JButton();
+
     JLabel imageLabel = new JLabel();
+
     JLabel label1 = new JLabel();
+
     JLabel label2 = new JLabel();
+
     JLabel label3 = new JLabel();
+
     JLabel label4 = new JLabel();
+
     JLabel labelJTS = new JLabel();
+
     BorderLayout borderLayout1 = new BorderLayout();
+
     BorderLayout borderLayout2 = new BorderLayout();
+
     FlowLayout flowLayout1 = new FlowLayout();
+
     GridLayout gridLayout1 = new GridLayout();
+
     String product = "";
+
     String version = "JTS Version " + JTSVersion.CURRENT_VERSION.toString();
+
     String copyright = "";
+
     String comments = "";
 
     public JTSTestBuilder_AboutBox(Frame parent) {
@@ -66,7 +84,9 @@ public class JTSTestBuilder_AboutBox extends JDialog implements ActionListener {
         pack();
     }
 
-    /**Component initialization*/
+    /**
+     * Component initialization
+     */
     private void jbInit() throws Exception {
         //imageLabel.setIcon(new ImageIcon(JTSTestFrame_AboutBox.class.getResource("[Your Image]")));
         this.setTitle("About");
@@ -78,15 +98,12 @@ public class JTSTestBuilder_AboutBox extends JDialog implements ActionListener {
         insetsPanel2.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         gridLayout1.setRows(5);
         gridLayout1.setColumns(1);
-        
         labelJTS.setFont(new java.awt.Font("Dialog", 1, 16));
         labelJTS.setForeground(Color.blue);
         labelJTS.setText("JTS Topology Suite");
-        
         label1.setFont(new java.awt.Font("Dialog", 1, 20));
         label1.setForeground(SystemColor.desktop);
         label1.setText("Test Builder");
-        
         label2.setText(version);
         label3.setText(copyright);
         label4.setFont(new java.awt.Font("Dialog", 1, 12));
@@ -110,23 +127,15 @@ public class JTSTestBuilder_AboutBox extends JDialog implements ActionListener {
         panel1.add(panel2, BorderLayout.NORTH);
     }
 
-    /**Overridden so we can exit when window is closed*/
     protected void processWindowEvent(WindowEvent e) {
-        if (e.getID() == WindowEvent.WINDOW_CLOSING) {
-            cancel();
-        }
-        super.processWindowEvent(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**Close the dialog*/
     void cancel() {
-        dispose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**Close the dialog on a button event*/
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == button1) {
-            cancel();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

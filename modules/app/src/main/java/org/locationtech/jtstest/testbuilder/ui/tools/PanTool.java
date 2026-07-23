@@ -14,51 +14,42 @@ package org.locationtech.jtstest.testbuilder.ui.tools;
 import java.awt.Cursor;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
-
 import org.locationtech.jtstest.testbuilder.AppCursors;
 import org.locationtech.jtstest.testbuilder.GeometryEditPanel;
-
 
 /**
  * @version 1.7
  */
 public class PanTool extends BasicTool {
-  private static PanTool singleton = null;
 
-  public static PanTool getInstance() {
-    if (singleton == null)
-      singleton = new PanTool();
-    return singleton;
-  }
+    private static PanTool singleton = null;
 
-  private Point2D source;
+    public static PanTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private PanTool() {
-  }
+    private Point2D source;
 
-  public Cursor getCursor() {
-    return AppCursors.HAND;
-  }
+    private PanTool() {
+    }
 
-  public void activate() {
-    source = null;
-  }
+    public Cursor getCursor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void mousePressed(MouseEvent e) {
-    source = toModel(e.getPoint());
-  }
-  
-  public void mouseReleased(MouseEvent e) {
-    if (source == null)
-      return;
-    Point2D destination = toModel(e.getPoint());
-    pan(panel(), source, destination);
-  }
+    public void activate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static void pan(GeometryEditPanel panel, Point2D source, Point2D destination ) {
-    double xDisplacement = destination.getX() - source.getX();
-    double yDisplacement = destination.getY() - source.getY();
-    panel.zoomPan(xDisplacement, yDisplacement);
-  }
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void mouseReleased(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static void pan(GeometryEditPanel panel, Point2D source, Point2D destination) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

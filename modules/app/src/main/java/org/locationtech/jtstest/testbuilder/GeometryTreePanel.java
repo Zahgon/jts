@@ -31,152 +31,114 @@ import javax.swing.tree.DefaultTreeModel;
 import javax.swing.tree.ExpandVetoException;
 import javax.swing.tree.TreePath;
 import javax.swing.tree.TreeSelectionModel;
-
 import org.locationtech.jts.geom.Geometry;
-
 
 /**
  * @version 1.7
  */
-public class GeometryTreePanel extends JPanel implements TreeWillExpandListener 
-{
-  JScrollPane jScrollPane = new JScrollPane();
-	JTree tree = new JTree();
-	BorderLayout borderLayout = new BorderLayout();
-	Border border1;
+public class GeometryTreePanel extends JPanel implements TreeWillExpandListener {
 
-	private class GeometryTreeCellRenderer extends DefaultTreeCellRenderer {
-		public GeometryTreeCellRenderer() {
-		}
+    JScrollPane jScrollPane = new JScrollPane();
 
-		public Component getTreeCellRendererComponent(JTree tree, Object value,
-				boolean sel, boolean expanded, boolean leaf, int row, boolean hasFocus) {
+    JTree tree = new JTree();
 
-			super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row,
-					hasFocus);
-			if (! (value instanceof GeometricObjectNode))
-				return this;
-			
-			GeometricObjectNode o = (GeometricObjectNode) value;
-			setText(o.getText());
-			setIcon(o.getIcon());
-			setToolTipText("geometry"); 
-			return this;
-		}
-	}
+    BorderLayout borderLayout = new BorderLayout();
 
-	public GeometryTreePanel() {
-	  // default empty model
-	  tree.setModel(new DefaultTreeModel(new DefaultMutableTreeNode("No geometry shown")));
-	  //((DefaultMutableTreeNode)  (tree.getRoot())).removeAllChildren();
-		try {
-			initUI();
-		} catch (Exception ex) {
-			ex.printStackTrace();
-		}
-	}
+    Border border1;
 
-	private void initUI() throws Exception {
-		setSize(200, 250);
-		border1 = BorderFactory.createEmptyBorder(4, 4, 4, 4);
-		setLayout(borderLayout);
-		setBorder(border1);
-		add(jScrollPane, BorderLayout.CENTER);
-		jScrollPane.getViewport().add(tree, null);
+    private class GeometryTreeCellRenderer extends DefaultTreeCellRenderer {
 
-		tree.setRootVisible(true);
-		tree.setShowsRootHandles(true);
-		tree.setCellRenderer(new GeometryTreeCellRenderer());
-		tree.getSelectionModel().setSelectionMode(
-				TreeSelectionModel.SINGLE_TREE_SELECTION);
-		// stop expansion with double-click
-		tree.setToggleClickCount(0);
-
-
-		tree.addMouseListener(new MouseAdapter() {
-			public void mouseClicked(MouseEvent e) {
-			  Geometry geom = getSelectedGeometry();
-			  if (geom == null) return;
-			  
-        if (e.getClickCount() == 2) {
-          JTSTestBuilderFrame.getGeometryEditPanel().zoom(geom.getEnvelopeInternal());
+        public GeometryTreeCellRenderer() {
         }
-        // would be nice to flash as well as zoom, but zooming drawing is too slow
-        if (e.getClickCount() == 1) {
-          JTSTestBuilder.controller().flash(geom);
+
+        public Component getTreeCellRendererComponent(JTree tree, Object value, boolean sel, boolean expanded, boolean leaf, int row, boolean hasFocus) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-			}
-		});
-		tree.addTreeSelectionListener(new TreeSelectionListener() {
-			public void valueChanged(TreeSelectionEvent e) {
-				//GeometryFunction fun = getFunction();
-				//if (fun != null)
-					//fireFunctionSelected(new GeometryFunctionEvent(fun));
-			}
-		});
-	}
-	/**
-	 * Gets currently selected geometry, if any.
-	 * 
-	 * @return selected geometry, or null if none selected
-	 */
-  public Geometry getSelectedGeometry() {
-    return getGeometryFromNode(tree.getLastSelectedPathComponent());
-  }
-  public void moveToNextNode(int direction) {
-    direction = (int) Math.signum(direction);
-    TreePath path = tree.getSelectionPath();
-    if (path == null)
-      return;
-    
-    TreePath nextPath2 = nextPath(path, 2 * direction);
-    tree.scrollPathToVisible(nextPath2);
-    
-    TreePath nextPath = nextPath(path, direction);
-    tree.setSelectionPath(nextPath);
-  }
-
-  private TreePath nextPath(TreePath path, int offset) {
-    GeometricObjectNode node = (GeometricObjectNode) path.getLastPathComponent();
-    TreePath parentPath = path.getParentPath();
-    GeometricObjectNode parent = (GeometricObjectNode) parentPath.getLastPathComponent();
-    int index = parent.getIndexOfChild(node);
-    int nextIndex = index + offset;
-    if (nextIndex < 0) {
-      nextIndex = 0;
     }
-    else if (nextIndex >= parent.getChildCount() ) {
-      nextIndex = parent.getChildCount() - 1;
+
+    public GeometryTreePanel() {
+        // default empty model
+        tree.setModel(new DefaultTreeModel(new DefaultMutableTreeNode("No geometry shown")));
+        //((DefaultMutableTreeNode)  (tree.getRoot())).removeAllChildren();
+        try {
+            initUI();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-    GeometricObjectNode nextNode = parent.getChildAt(nextIndex);
-    TreePath nextPath = parentPath.pathByAddingChild(nextNode);
-    return nextPath;
-  }
 
-  private static Geometry getGeometryFromNode(Object value) {
-    if (value == null) 
-      return null;
-    return ((GeometricObjectNode) value).getGeometry();
-  }
+    private void initUI() throws Exception {
+        setSize(200, 250);
+        border1 = BorderFactory.createEmptyBorder(4, 4, 4, 4);
+        setLayout(borderLayout);
+        setBorder(border1);
+        add(jScrollPane, BorderLayout.CENTER);
+        jScrollPane.getViewport().add(tree, null);
+        tree.setRootVisible(true);
+        tree.setShowsRootHandles(true);
+        tree.setCellRenderer(new GeometryTreeCellRenderer());
+        tree.getSelectionModel().setSelectionMode(TreeSelectionModel.SINGLE_TREE_SELECTION);
+        // stop expansion with double-click
+        tree.setToggleClickCount(0);
+        tree.addMouseListener(new MouseAdapter() {
 
-  public void populate(Geometry geom, int source) {
-    tree.setModel(new GeometryTreeModel(geom, source, null));
-  }
+            public void mouseClicked(MouseEvent e) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+        tree.addTreeSelectionListener(new TreeSelectionListener() {
 
-  public void populate(Geometry geom, int source, Comparator comp) {
-    tree.setModel(new GeometryTreeModel(geom, source, comp));
-  }
+            public void valueChanged(TreeSelectionEvent e) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+    }
 
-  //Required by TreeWillExpandListener interface.
-  public void treeWillExpand(TreeExpansionEvent e) 
-              throws ExpandVetoException {
-  	TreePath path = e.getPath();
-  	Object lastComp = path.getLastPathComponent(); 
-  }
+    public Geometry getSelectedGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  //Required by TreeWillExpandListener interface.
-  public void treeWillCollapse(TreeExpansionEvent e) {
-    // take no action
-  }
+    public void moveToNextNode(int direction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private TreePath nextPath(TreePath path, int offset) {
+        GeometricObjectNode node = (GeometricObjectNode) path.getLastPathComponent();
+        TreePath parentPath = path.getParentPath();
+        GeometricObjectNode parent = (GeometricObjectNode) parentPath.getLastPathComponent();
+        int index = parent.getIndexOfChild(node);
+        int nextIndex = index + offset;
+        if (nextIndex < 0) {
+            nextIndex = 0;
+        } else if (nextIndex >= parent.getChildCount()) {
+            nextIndex = parent.getChildCount() - 1;
+        }
+        GeometricObjectNode nextNode = parent.getChildAt(nextIndex);
+        TreePath nextPath = parentPath.pathByAddingChild(nextNode);
+        return nextPath;
+    }
+
+    private static Geometry getGeometryFromNode(Object value) {
+        if (value == null)
+            return null;
+        return ((GeometricObjectNode) value).getGeometry();
+    }
+
+    public void populate(Geometry geom, int source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void populate(Geometry geom, int source, Comparator comp) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    //Required by TreeWillExpandListener interface.
+    public void treeWillExpand(TreeExpansionEvent e) throws ExpandVetoException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    //Required by TreeWillExpandListener interface.
+    public void treeWillCollapse(TreeExpansionEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

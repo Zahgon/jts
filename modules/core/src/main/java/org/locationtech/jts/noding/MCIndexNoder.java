@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.index.SpatialIndex;
 import org.locationtech.jts.index.chain.MonotoneChain;
@@ -36,111 +35,100 @@ import org.locationtech.jts.index.hprtree.HPRtree;
  *
  * @version 1.7
  */
-public class MCIndexNoder
-    extends SinglePassNoder
-{
-  private List monoChains = new ArrayList();
-  private SpatialIndex index= new HPRtree();
-  private int idCounter = 0;
-  private Collection nodedSegStrings;
-  // statistics
-  private int nOverlaps = 0;
-  private double overlapTolerance = 0;
+public class MCIndexNoder extends SinglePassNoder {
 
-  public MCIndexNoder()
-  {
-  }
-  
-  public MCIndexNoder(SegmentIntersector si)
-  {
-    super(si);
-  }
+    private List monoChains = new ArrayList();
 
-  /**
-   * Creates a new noder with a given {@link SegmentIntersector}
-   * and an overlap tolerance distance to expand intersection tests with.
-   * 
-   * @param si the segment intersector
-   * @param overlapTolerance the expansion distance for overlap tests
-   */
-  public MCIndexNoder(SegmentIntersector si, double overlapTolerance)
-  {
-    super(si);
-    this.overlapTolerance = overlapTolerance;
-  }
+    private SpatialIndex index = new HPRtree();
 
-  public List getMonotoneChains() { return monoChains; }
+    private int idCounter = 0;
 
-  public SpatialIndex getIndex() { return index; }
+    private Collection nodedSegStrings;
 
-  public Collection getNodedSubstrings()
-  {
-    return  NodedSegmentString.getNodedSubstrings(nodedSegStrings);
-  }
+    // statistics
+    private int nOverlaps = 0;
 
-  public void computeNodes(Collection inputSegStrings)
-  {
-    this.nodedSegStrings = inputSegStrings;
-    for (Iterator i = inputSegStrings.iterator(); i.hasNext(); ) {
-      add((SegmentString) i.next());
+    private double overlapTolerance = 0;
+
+    public MCIndexNoder() {
     }
-    intersectChains();
-//System.out.println("MCIndexNoder: # chain overlaps = " + nOverlaps);
-  }
 
-  private void intersectChains()
-  {
-    MonotoneChainOverlapAction overlapAction = new SegmentOverlapAction(segInt);
+    public MCIndexNoder(SegmentIntersector si) {
+        super(si);
+    }
 
-    for (Iterator i = monoChains.iterator(); i.hasNext(); ) {
-      MonotoneChain queryChain = (MonotoneChain) i.next();
-      Envelope queryEnv = queryChain.getEnvelope(overlapTolerance);
-      List overlapChains = index.query(queryEnv);
-      for (Iterator j = overlapChains.iterator(); j.hasNext(); ) {
-        MonotoneChain testChain = (MonotoneChain) j.next();
-        /**
-         * following test makes sure we only compare each pair of chains once
-         * and that we don't compare a chain to itself
-         */
-        if (testChain.getId() > queryChain.getId()) {
-          queryChain.computeOverlaps(testChain, overlapTolerance, overlapAction);
-          nOverlaps++;
+    /**
+     * Creates a new noder with a given {@link SegmentIntersector}
+     * and an overlap tolerance distance to expand intersection tests with.
+     *
+     * @param si the segment intersector
+     * @param overlapTolerance the expansion distance for overlap tests
+     */
+    public MCIndexNoder(SegmentIntersector si, double overlapTolerance) {
+        super(si);
+        this.overlapTolerance = overlapTolerance;
+    }
+
+    public List getMonotoneChains() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public SpatialIndex getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Collection getNodedSubstrings() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void computeNodes(Collection inputSegStrings) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void intersectChains() {
+        MonotoneChainOverlapAction overlapAction = new SegmentOverlapAction(segInt);
+        for (Iterator i = monoChains.iterator(); i.hasNext(); ) {
+            MonotoneChain queryChain = (MonotoneChain) i.next();
+            Envelope queryEnv = queryChain.getEnvelope(overlapTolerance);
+            List overlapChains = index.query(queryEnv);
+            for (Iterator j = overlapChains.iterator(); j.hasNext(); ) {
+                MonotoneChain testChain = (MonotoneChain) j.next();
+                /**
+                 * following test makes sure we only compare each pair of chains once
+                 * and that we don't compare a chain to itself
+                 */
+                if (testChain.getId() > queryChain.getId()) {
+                    queryChain.computeOverlaps(testChain, overlapTolerance, overlapAction);
+                    nOverlaps++;
+                }
+                // short-circuit if possible
+                if (segInt.isDone())
+                    return;
+            }
         }
-        // short-circuit if possible
-        if (segInt.isDone())
-        	return;
-      }
-    }
-  }
-
-  private void add(SegmentString segStr)
-  {
-    List segChains = MonotoneChainBuilder.getChains(segStr.getCoordinates(), segStr);
-    for (Iterator i = segChains.iterator(); i.hasNext(); ) {
-      MonotoneChain mc = (MonotoneChain) i.next();
-      mc.setId(idCounter++);
-      //mc.setOverlapDistance(overlapDistance);
-      index.insert(mc.getEnvelope(overlapTolerance), mc);
-      monoChains.add(mc);
-    }
-  }
-
-  public static class SegmentOverlapAction
-      extends MonotoneChainOverlapAction
-  {
-    private SegmentIntersector si = null;
-
-    public SegmentOverlapAction(SegmentIntersector si)
-    {
-      this.si = si;
     }
 
-    public void overlap(MonotoneChain mc1, int start1, MonotoneChain mc2, int start2)
-    {
-      SegmentString ss1 = (SegmentString) mc1.getContext();
-      SegmentString ss2 = (SegmentString) mc2.getContext();
-      si.processIntersections(ss1, start1, ss2, start2);
+    private void add(SegmentString segStr) {
+        List segChains = MonotoneChainBuilder.getChains(segStr.getCoordinates(), segStr);
+        for (Iterator i = segChains.iterator(); i.hasNext(); ) {
+            MonotoneChain mc = (MonotoneChain) i.next();
+            mc.setId(idCounter++);
+            //mc.setOverlapDistance(overlapDistance);
+            index.insert(mc.getEnvelope(overlapTolerance), mc);
+            monoChains.add(mc);
+        }
     }
 
-  }
+    public static class SegmentOverlapAction extends MonotoneChainOverlapAction {
+
+        private SegmentIntersector si = null;
+
+        public SegmentOverlapAction(SegmentIntersector si) {
+            this.si = si;
+        }
+
+        public void overlap(MonotoneChain mc1, int start1, MonotoneChain mc2, int start2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

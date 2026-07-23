@@ -17,18 +17,15 @@ import java.io.InputStream;
 /**
  * An adapter to allow an {@link InputStream} to be used as an {@link InStream}
  */
-public class InputStreamInStream
-	implements InStream
-{
-  private InputStream is;
+public class InputStreamInStream implements InStream {
 
-  public InputStreamInStream(InputStream is)
-  {
-    this.is = is;
-  }
+    private InputStream is;
 
-  public int read(byte[] buf) throws IOException
-  {
-    return is.read(buf);
-  }
+    public InputStreamInStream(InputStream is) {
+        this.is = is;
+    }
+
+    public int read(byte[] buf) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

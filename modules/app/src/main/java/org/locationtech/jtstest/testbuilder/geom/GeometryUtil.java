@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import org.locationtech.jts.algorithm.Area;
@@ -22,71 +21,27 @@ import org.locationtech.jts.geom.Polygon;
 
 public class GeometryUtil {
 
-  public static String structureSummary(Geometry g)
-  {
-    String structure = "";
-    if (g == null) return "";
-    if (g instanceof Polygon) {
-      int nHoles = ((Polygon) g).getNumInteriorRing();
-      if (nHoles > 0) structure = nHoles + (nHoles > 1 ? " holes, " : " hole, ");
+    public static String structureSummary(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    String size = "";
-    if (g instanceof GeometryCollection)
-      size = " [ " + g.getNumGeometries() + " ]";
 
-    return
-    g.getGeometryType().toUpperCase() 
-    +  size + " - " + structure
-    + g.getNumPoints() + " pts";
-  }
-
-  public static String metricsSummary(Geometry g)
-  {
-    String metrics = "";
-    if ( hasLength(g) ) metrics += "Len: " + g.getLength(); 
-    if ( hasArea(g) ) metrics += "  Area: " + area(g);
-    return metrics;
-  }
-
-  public static boolean hasArea(Geometry geom) {
-    if (geom.getDimension() >= 2) return true;
-    if (geom instanceof LinearRing) return true;
-    return false;
-  }
-
-  public static boolean hasLength(Geometry geom) {
-    if (geom.getDimension() >= 1) return true;
-    return false;
-  }
-
-  public static double area(Geometry geom) {
-    double area = 0;
-    if (geom.getDimension() >= 2) {
-      area = geom.getArea();
+    public static String metricsSummary(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    else if (geom instanceof LinearRing) {
-      area = Area.ofRing(geom.getCoordinates());
+
+    public static boolean hasArea(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return area;
-  }
 
-  /**
-   * Gets the envelope including all holes which might lie outside a polygon.
-   * 
-   * @param geom
-   * @return
-   */
-  public static Envelope totalEnvelope(Geometry geom) {
-    Envelope env = geom.getEnvelopeInternal();
-    geom.apply(new GeometryComponentFilter() {
-  
-      @Override
-      public void filter(Geometry comp) {
-        env.expandToInclude(comp.getEnvelopeInternal());
-      }
-      
-    });
-    return env;
-  }
+    public static boolean hasLength(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static double area(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Envelope totalEnvelope(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

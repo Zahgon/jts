@@ -9,88 +9,66 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
 
-
 /**
  * Locates the components of a Geometry
  * which lie in a target area.
- * 
+ *
  * @author Martin Davis
  * @see FacetLocater
  */
 public class ComponentLocater {
 
-  public static List<GeometryLocation> getComponents(Geometry parentGeom, Coordinate queryPt, double tolerance) {
-    ComponentLocater locater = new ComponentLocater(parentGeom);
-    return locater.getComponents(queryPt, tolerance);
-  }
-
-  
-  private Geometry parentGeom;
-  private List<GeometryLocation> components = new ArrayList();
-  private Geometry aoi;
-
-  public ComponentLocater(Geometry parentGeom) {
-    this.parentGeom = parentGeom;
-  }
-  
-  /**
-   * 
-   * @param queryPt
-   * @param tolerance
-   * @return a List of the component Geometrys
-   */
-  public List<GeometryLocation> getComponents(Coordinate queryPt, double tolerance)
-  {
-    //Coordinate queryPt = queryPt;
-    //this.tolerance = tolerance;
-    aoi = createAOI(queryPt, tolerance);
-    return getComponents(aoi);
-  }
-
-  public List<GeometryLocation> getComponents(Geometry aoi)
-  {
-    //Coordinate queryPt = queryPt;
-    //this.tolerance = tolerance;
-    this.aoi = aoi;
-    findComponents(new Stack(), parentGeom, components);
-    return components;
-  }
-
-  private Geometry createAOI(Coordinate queryPt, double tolerance)
-  {
-    Envelope env = new Envelope(queryPt);
-    env.expandBy(2 * tolerance);
-    return parentGeom.getFactory().toGeometry(env);
-  }
-  
-  private void findComponents(Stack path, Geometry geom, List components)
-  {
-    if (geom instanceof GeometryCollection) {
-      for (int i = 0; i < geom.getNumGeometries(); i++ ) {
-        Geometry subGeom = geom.getGeometryN(i);
-  			path.push(i);
-        findComponents(path, subGeom, components);
-        path.pop();
-      }
-      return;
+    public static List<GeometryLocation> getComponents(Geometry parentGeom, Coordinate queryPt, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // TODO: make this robust - do not use Geometry.intersects()
-    // atomic component - check for match
-    if (aoi.intersects(geom))
-      components.add(new GeometryLocation(parentGeom, geom, 
-      		FacetLocater.toIntArray(path)));
-  }
 
+    private Geometry parentGeom;
+
+    private List<GeometryLocation> components = new ArrayList();
+
+    private Geometry aoi;
+
+    public ComponentLocater(Geometry parentGeom) {
+        this.parentGeom = parentGeom;
+    }
+
+    public List<GeometryLocation> getComponents(Coordinate queryPt, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<GeometryLocation> getComponents(Geometry aoi) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Geometry createAOI(Coordinate queryPt, double tolerance) {
+        Envelope env = new Envelope(queryPt);
+        env.expandBy(2 * tolerance);
+        return parentGeom.getFactory().toGeometry(env);
+    }
+
+    private void findComponents(Stack path, Geometry geom, List components) {
+        if (geom instanceof GeometryCollection) {
+            for (int i = 0; i < geom.getNumGeometries(); i++) {
+                Geometry subGeom = geom.getGeometryN(i);
+                path.push(i);
+                findComponents(path, subGeom, components);
+                path.pop();
+            }
+            return;
+        }
+        // TODO: make this robust - do not use Geometry.intersects()
+        // atomic component - check for match
+        if (aoi.intersects(geom))
+            components.add(new GeometryLocation(parentGeom, geom, FacetLocater.toIntArray(path)));
+    }
 }

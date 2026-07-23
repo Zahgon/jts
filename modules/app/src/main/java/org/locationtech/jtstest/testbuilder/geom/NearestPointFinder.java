@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -17,60 +16,51 @@ import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequenceFilter;
 import org.locationtech.jts.geom.Geometry;
 
-public class NearestPointFinder 
-{
-  public static Coordinate findNearestPoint(Geometry geom, Coordinate pt, double tolerance)
-  {
-    NearestPointFinder finder = new NearestPointFinder(geom);
-    return finder.getNearestPoint(pt, tolerance);
-  }
+public class NearestPointFinder {
 
-  private Geometry geom;
-  
-  public NearestPointFinder(Geometry geom) {
-    this.geom = geom;
-  }
-  
-  public Coordinate getNearestPoint(Coordinate pt, double tolerance)
-  {
-    NearestPointFilter filter = new NearestPointFilter(pt, tolerance);
-    geom.apply(filter);
-    return filter.getNearestPoint();
-  }
-  
-  static class NearestPointFilter implements CoordinateSequenceFilter
-  {
-    private double tolerance = 0.0;
-    private Coordinate basePt;
-    private Coordinate nearestPt = null;
-    private double dist = Double.MAX_VALUE;
-    
-    public NearestPointFilter(Coordinate basePt, double tolerance)
-    {
-      this.basePt = basePt;
-      this.tolerance = tolerance;
+    public static Coordinate findNearestPoint(Geometry geom, Coordinate pt, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void filter(CoordinateSequence seq, int i)
-    {
-      Coordinate p = seq.getCoordinate(i);
-      double dist = p.distance(basePt);
-      if (dist > tolerance) return;
-      
-      if (nearestPt == null || basePt.distance(p) < dist) {
-        nearestPt = p;
-        dist = basePt.distance(nearestPt);
-        return;
-      }
-    }
-    
-    public Coordinate getNearestPoint() 
-    {
-      return nearestPt;
-    }
-    public boolean isDone() { return false; }
+    private Geometry geom;
 
-    public boolean isGeometryChanged() { return false; }
-  }
+    public NearestPointFinder(Geometry geom) {
+        this.geom = geom;
+    }
 
+    public Coordinate getNearestPoint(Coordinate pt, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    static class NearestPointFilter implements CoordinateSequenceFilter {
+
+        private double tolerance = 0.0;
+
+        private Coordinate basePt;
+
+        private Coordinate nearestPt = null;
+
+        private double dist = Double.MAX_VALUE;
+
+        public NearestPointFilter(Coordinate basePt, double tolerance) {
+            this.basePt = basePt;
+            this.tolerance = tolerance;
+        }
+
+        public void filter(CoordinateSequence seq, int i) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Coordinate getNearestPoint() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isDone() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isGeometryChanged() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

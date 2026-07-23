@@ -19,14 +19,15 @@ import org.locationtech.jts.planargraph.Edge;
  *
  * @version 1.7
  */
-class PolygonizeEdge
-    extends Edge
-{
-  private LineString line;
+class PolygonizeEdge extends Edge {
 
-  public PolygonizeEdge(LineString line)
-  {
-    this.line = line;
-  }
-  public LineString getLine() { return line; }
+    private LineString line;
+
+    public PolygonizeEdge(LineString line) {
+        this.line = line;
+    }
+
+    public LineString getLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

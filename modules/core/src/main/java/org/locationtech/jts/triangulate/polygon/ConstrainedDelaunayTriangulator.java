@@ -13,7 +13,6 @@ package org.locationtech.jts.triangulate.polygon;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -25,87 +24,54 @@ import org.locationtech.jts.triangulate.tri.TriangulationBuilder;
 /**
  * Computes the Constrained Delaunay Triangulation of polygons.
  * The Constrained Delaunay Triangulation of a polygon is a set of triangles
- * covering the polygon, with the maximum total interior angle over all 
+ * covering the polygon, with the maximum total interior angle over all
  * possible triangulations.  It provides the "best quality" triangulation
  * of the polygon.
  * <p>
  * Holes are supported.
  */
 public class ConstrainedDelaunayTriangulator {
-  
-  /**
-   * Computes the Constrained Delaunay Triangulation of each polygon element in a geometry.
-   * 
-   * @param geom the input geometry
-   * @return a GeometryCollection of the computed triangle polygons
-   */
-  public static Geometry triangulate(Geometry geom) {
-    ConstrainedDelaunayTriangulator cdt = new ConstrainedDelaunayTriangulator(geom);
-    return cdt.getResult();
-  }
-  
-  private final GeometryFactory geomFact;
-  private final Geometry inputGeom;
-  private List<Tri> triList;
 
-  /**
-   * Constructs a new Constrained Delaunay triangulator.
-   * 
-   * @param inputGeom the input geometry
-   */
-  public ConstrainedDelaunayTriangulator(Geometry inputGeom) {
-    geomFact = inputGeom.getFactory();
-    this.inputGeom = inputGeom;
-  }
-
-  /**
-   * Gets the triangulation as a {@link GeometryCollection} of triangular {@link Polygon}s.
-   * 
-   * @return a collection of the result triangle polygons
-   */
-  public Geometry getResult() {
-    compute();
-    return Tri.toGeometry(triList, geomFact);
-  }
-  
-  /**
-   * Gets the triangulation as a list of {@link Tri}s.
-   * 
-   * @return the list of Tris in the triangulation
-   */
-  public List<Tri> getTriangles() {
-    compute();
-    return triList;
-  }
-  
-  private void compute() {
-    if (triList != null) return;
-    
-    List<Polygon> polys = PolygonExtracter.getPolygons(inputGeom);
-    triList = new ArrayList<Tri>();
-    for (Polygon poly : polys) {
-      List<Tri> polyTriList = triangulatePolygon(poly);
-      triList.addAll(polyTriList);
+    public static Geometry triangulate(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
- 
-  /**
-   * Computes the triangulation of a single polygon
-   * and returns it as a list of {@link Tri}s.
-   * 
-   * @param poly the input polygon
-   * @return list of Tris forming the triangulation
-   */
-  List<Tri> triangulatePolygon(Polygon poly) {
-    Coordinate[] polyShell = PolygonHoleJoiner.join(poly);
-    List<Tri> triList = PolygonEarClipper.triangulate(polyShell);
-    
-    //long start = System.currentTimeMillis();
-    TriangulationBuilder.build(triList);
-    TriDelaunayImprover.improve(triList);
-    //System.out.println("swap used: " + (System.currentTimeMillis() - start) + " milliseconds");
 
-    return triList;
-  }
+    private final GeometryFactory geomFact;
 
+    private final Geometry inputGeom;
+
+    private List<Tri> triList;
+
+    /**
+     * Constructs a new Constrained Delaunay triangulator.
+     *
+     * @param inputGeom the input geometry
+     */
+    public ConstrainedDelaunayTriangulator(Geometry inputGeom) {
+        geomFact = inputGeom.getFactory();
+        this.inputGeom = inputGeom;
+    }
+
+    public Geometry getResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Tri> getTriangles() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void compute() {
+        if (triList != null)
+            return;
+        List<Polygon> polys = PolygonExtracter.getPolygons(inputGeom);
+        triList = new ArrayList<Tri>();
+        for (Polygon poly : polys) {
+            List<Tri> polyTriList = triangulatePolygon(poly);
+            triList.addAll(polyTriList);
+        }
+    }
+
+    List<Tri> triangulatePolygon(Polygon poly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

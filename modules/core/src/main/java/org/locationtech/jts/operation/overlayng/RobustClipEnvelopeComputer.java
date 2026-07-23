@@ -22,89 +22,78 @@ import org.locationtech.jts.geom.Polygon;
 /**
  * Computes a robust clipping envelope for a pair of polygonal geometries.
  * The envelope is computed to be large enough to include the full
- * length of all geometry line segments which intersect 
+ * length of all geometry line segments which intersect
  * a given target envelope.
  * This ensures that line segments which might intersect are
  * not perturbed when clipped using {@link RingClipper}.
- *  
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
 class RobustClipEnvelopeComputer {
-  
-  public static Envelope getEnvelope(Geometry a, Geometry b, Envelope targetEnv) {
-    RobustClipEnvelopeComputer cec = new RobustClipEnvelopeComputer(targetEnv);
-    cec.add(a);
-    cec.add(b);
-    return cec.getEnvelope();
-  }
-  
-  private Envelope targetEnv;
-  private Envelope clipEnv;
 
-  public RobustClipEnvelopeComputer(Envelope targetEnv) {
-    this.targetEnv = targetEnv;
-    clipEnv = targetEnv.copy();
-  }
-
-  public Envelope getEnvelope() {
-    return clipEnv;
-  }
-  
-  public void add(Geometry g) {
-    if ( g == null || g.isEmpty() )
-      return;
-
-    if ( g instanceof Polygon )
-      addPolygon((Polygon) g);
-    else if ( g instanceof GeometryCollection )
-      addCollection((GeometryCollection) g);
-  }
-
-  private void addCollection(GeometryCollection gc) {
-    for (int i = 0; i < gc.getNumGeometries(); i++) {
-      Geometry g = gc.getGeometryN(i);
-      add(g);
+    public static Envelope getEnvelope(Geometry a, Geometry b, Envelope targetEnv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private void addPolygon(Polygon poly) {
-    LinearRing shell = poly.getExteriorRing();
-    addPolygonRing(shell);
+    private Envelope targetEnv;
 
-    for (int i = 0; i < poly.getNumInteriorRing(); i++) {
-      LinearRing hole = poly.getInteriorRingN(i);
-      addPolygonRing(hole);
+    private Envelope clipEnv;
+
+    public RobustClipEnvelopeComputer(Envelope targetEnv) {
+        this.targetEnv = targetEnv;
+        clipEnv = targetEnv.copy();
     }
-  }
 
-  /**
-   * Adds a polygon ring to the graph. Empty rings are ignored.
-   */
-  private void addPolygonRing(LinearRing ring) {
-    // don't add empty lines
-    if ( ring.isEmpty() )
-      return;
-
-    CoordinateSequence seq = ring.getCoordinateSequence();
-    for (int i = 1; i < seq.size(); i++) {
-      addSegment(seq.getCoordinate(i - 1), seq.getCoordinate(i));
+    public Envelope getEnvelope() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private void addSegment(Coordinate p1, Coordinate p2) {
-    if (intersectsSegment(targetEnv, p1, p2)) {
-      clipEnv.expandToInclude(p1);
-      clipEnv.expandToInclude(p2);
+    public void add(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private static boolean intersectsSegment(Envelope env, Coordinate p1, Coordinate p2) {
+    private void addCollection(GeometryCollection gc) {
+        for (int i = 0; i < gc.getNumGeometries(); i++) {
+            Geometry g = gc.getGeometryN(i);
+            add(g);
+        }
+    }
+
+    private void addPolygon(Polygon poly) {
+        LinearRing shell = poly.getExteriorRing();
+        addPolygonRing(shell);
+        for (int i = 0; i < poly.getNumInteriorRing(); i++) {
+            LinearRing hole = poly.getInteriorRingN(i);
+            addPolygonRing(hole);
+        }
+    }
+
     /**
-     * This is a crude test of whether segment intersects envelope.
-     * It could be refined by checking exact intersection.
-     * This could be based on the algorithm in the HotPixel.intersectsScaled method.
+     * Adds a polygon ring to the graph. Empty rings are ignored.
      */
-    return env.intersects(p1, p2);
-  }
+    private void addPolygonRing(LinearRing ring) {
+        // don't add empty lines
+        if (ring.isEmpty())
+            return;
+        CoordinateSequence seq = ring.getCoordinateSequence();
+        for (int i = 1; i < seq.size(); i++) {
+            addSegment(seq.getCoordinate(i - 1), seq.getCoordinate(i));
+        }
+    }
+
+    private void addSegment(Coordinate p1, Coordinate p2) {
+        if (intersectsSegment(targetEnv, p1, p2)) {
+            clipEnv.expandToInclude(p1);
+            clipEnv.expandToInclude(p2);
+        }
+    }
+
+    private static boolean intersectsSegment(Envelope env, Coordinate p1, Coordinate p2) {
+        /**
+         * This is a crude test of whether segment intersects envelope.
+         * It could be refined by checking exact intersection.
+         * This could be based on the algorithm in the HotPixel.intersectsScaled method.
+         */
+        return env.intersects(p1, p2);
+    }
 }

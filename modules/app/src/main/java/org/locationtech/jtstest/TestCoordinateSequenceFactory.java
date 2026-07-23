@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest;
 
 import org.locationtech.jts.geom.CoordinateSequenceFactory;
@@ -20,13 +19,10 @@ import org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory;
  */
 public class TestCoordinateSequenceFactory {
 
-  public static CoordinateSequenceFactory instance()
-  {
-    return CoordinateArraySequenceFactory.instance();
-//    return new PackedCoordinateSequenceFactory();
-//    return new PackedCoordinateSequenceFactory(PackedCoordinateSequenceFactory.FLOAT, 2);
-  }
+    public static CoordinateSequenceFactory instance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private TestCoordinateSequenceFactory() {
-  }
+    private TestCoordinateSequenceFactory() {
+    }
 }

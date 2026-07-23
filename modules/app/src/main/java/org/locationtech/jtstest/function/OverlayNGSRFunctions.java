@@ -15,9 +15,7 @@ import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.SYMDIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
-
 import java.util.List;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.PrecisionModel;
 import org.locationtech.jts.geom.util.LineStringExtracter;
@@ -29,84 +27,37 @@ import org.locationtech.jtstest.geomfunction.Metadata;
 
 public class OverlayNGSRFunctions {
 
-  public static Geometry intersection(Geometry a, Geometry b, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return OverlayNG.overlay(a, b, INTERSECTION, new PrecisionModel(scaleFactor));
-  }
-  
-  public static Geometry union(Geometry a, Geometry b, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return OverlayNG.overlay(a, b, UNION, new PrecisionModel(scaleFactor));
-  }
-  
-  public static Geometry difference(Geometry a, Geometry b, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return OverlayNG.overlay(a, b, DIFFERENCE, new PrecisionModel(scaleFactor));
-  }
-
-  public static Geometry differenceBA(Geometry a, Geometry b, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return OverlayNG.overlay(b, a, DIFFERENCE, new PrecisionModel(scaleFactor));
-  }
-
-  public static Geometry symDifference(Geometry a, Geometry b, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return OverlayNG.overlay(a, b, SYMDIFFERENCE, new PrecisionModel(scaleFactor));
-  }
-  
-  @Metadata(description="Unary union a collection of geometries")
-  public static Geometry unaryUnion(Geometry a, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    return UnaryUnionNG.union(a, new PrecisionModel(scaleFactor));
-  }
-  
-  @Metadata(description="Reduce precision of a geometry")
-  public static Geometry reducePrecision(Geometry a, 
-      @Metadata(title="Grid Scale") double scaleFactor) {
-    
-    /**
-     * This ONLY works if the input GeometryCollection 
-     * is a non-overlapping polygonal coverage!
-     */
-    Geometry homoGeom = extractHomo(a);
-    Geometry reduced = PrecisionReducer.reducePrecision(homoGeom, new PrecisionModel(scaleFactor));
-    return reduced;
-    /*
-    // Not sure why this is needed? 
-    // Should be part of precision reducer, or Overlay (strict mode)
-    List components = null;
-    switch (a.getDimension()) {
-      case 2: 
-        components = PolygonExtracter.getPolygons(union);
-        break;
-      case 1:
-        components = LineStringExtracter.getLines(union);
-        break;
+    public static Geometry intersection(Geometry a, Geometry b, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Geometry result = a.getFactory().buildGeometry(components);
-    return result;
-    */
-  }
-  
-  /**
-   * Extracts homogeneous components with largest dimension.
-   * 
-   * @param geom
-   * @return a homogeneous collection
-   */
-  static Geometry extractHomo(Geometry geom) {
-    int resultDimension = geom.getDimension();
-    List components = null;
-    switch (resultDimension) {
-    case 2: 
-      components = PolygonExtracter.getPolygons(geom);
-      break;
-    case 1:
-      components = LineStringExtracter.getLines(geom);
-      break;
+
+    public static Geometry union(Geometry a, Geometry b, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Geometry result = geom.getFactory().buildGeometry(components);
-    return result;
-  }
-  
+
+    public static Geometry difference(Geometry a, Geometry b, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry differenceBA(Geometry a, Geometry b, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry symDifference(Geometry a, Geometry b, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Metadata(description = "Unary union a collection of geometries")
+    public static Geometry unaryUnion(Geometry a, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Metadata(description = "Reduce precision of a geometry")
+    public static Geometry reducePrecision(Geometry a, @Metadata(title = "Grid Scale") double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    static Geometry extractHomo(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

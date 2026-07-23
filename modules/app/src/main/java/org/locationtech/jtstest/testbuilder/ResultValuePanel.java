@@ -11,7 +11,6 @@
  */
 package org.locationtech.jtstest.testbuilder;
 
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import javax.swing.BorderFactory;
@@ -19,91 +18,55 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-
 import org.locationtech.jtstest.testbuilder.model.TestBuilderModel;
 import org.locationtech.jtstest.util.ExceptionFormatter;
-
 
 /**
  * @version 1.7
  */
-public class ResultValuePanel 
-extends JPanel 
-{
-	TestBuilderModel tbModel = null;
-  Object currResult = null;
- 
-  
-  JPanel labelPanel = new JPanel();
-  JLabel resultLabel = new JLabel();
-  BorderLayout labelPanelLayout = new BorderLayout();
-  
-	JScrollPane jScrollPane1 = new JScrollPane();
-	JTextArea txtResult = new JTextArea();
-  BorderLayout tabPanelLayout = new BorderLayout();
-	
-	public ResultValuePanel() {
-		try {
-			jbInit();
-		} catch (Exception ex) {
-			ex.printStackTrace();
-		}
-	}
-	
-  void jbInit() throws Exception {
-    
-    this.setLayout(tabPanelLayout);
+public class ResultValuePanel extends JPanel {
 
-    txtResult.setWrapStyleWord(true);
-    txtResult.setLineWrap(true);
-    txtResult.setBackground(AppColors.BACKGROUND);
+    TestBuilderModel tbModel = null;
 
-    labelPanel.setLayout(labelPanelLayout);
-    labelPanel.setBorder(BorderFactory.createEmptyBorder(0,4,2,2));
-    labelPanel.add(resultLabel);
-    resultLabel.setText("Value");
+    Object currResult = null;
 
-    this.add(jScrollPane1, BorderLayout.CENTER);
-    this.add(labelPanel, BorderLayout.NORTH);
-    
-    jScrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
-    jScrollPane1.getViewport().add(txtResult, null);
-  }
-  
-	public void setModel(TestBuilderModel tbModel)
-	{
-		this.tbModel = tbModel;
-	}
-	
-  public void setResult(String opName, String execTime, Object o)
-  {
-    currResult = o;
-    resultLabel.setText("Value of: " + opName
-        + "    ( " + execTime + " )");
-    
-    if (o == null) {
-      setString("");
+    JPanel labelPanel = new JPanel();
+
+    JLabel resultLabel = new JLabel();
+
+    BorderLayout labelPanelLayout = new BorderLayout();
+
+    JScrollPane jScrollPane1 = new JScrollPane();
+
+    JTextArea txtResult = new JTextArea();
+
+    BorderLayout tabPanelLayout = new BorderLayout();
+
+    public ResultValuePanel() {
+        try {
+            jbInit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-    else if (o instanceof Throwable) {
-      setError((Throwable) o);
-    }
-    else {
-      setString(o.toString());
-    }
-  }
 
-  public void setString(String s)
-  {
-    txtResult.setText(s);
-    txtResult.setBackground(AppColors.BACKGROUND);
-  }
-  
-  public void setError(Throwable ex)
-  {
-    String exStr = ExceptionFormatter.getFullString(ex);
-    txtResult.setText(exStr);
-    txtResult.setBackground(Color.pink);
-  }
+    void jbInit() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  
+    public void setModel(TestBuilderModel tbModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setResult(String opName, String execTime, Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setString(String s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setError(Throwable ex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.ui;
 
 import java.awt.Toolkit;
@@ -20,35 +19,25 @@ import java.awt.datatransfer.UnsupportedFlavorException;
 
 public class ClipImage implements Transferable, ClipboardOwner {
 
-	private byte[] image;
+    private byte[] image;
 
-	public ClipImage(byte[] im)
-	{
-		image = im;
-	}
+    public ClipImage(byte[] im) {
+        image = im;
+    }
 
-	public DataFlavor[] getTransferDataFlavors()
-	{
-		return new DataFlavor[] { DataFlavor.imageFlavor };
-	}
+    public DataFlavor[] getTransferDataFlavors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isDataFlavorSupported(DataFlavor flavor)
-	{
-		return DataFlavor.imageFlavor.equals(flavor);
-	}
+    public boolean isDataFlavorSupported(DataFlavor flavor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Object getTransferData(DataFlavor flavor) throws
-	UnsupportedFlavorException
-	{
-		if (!isDataFlavorSupported(flavor))
-			throw new UnsupportedFlavorException(flavor);
-		return Toolkit.getDefaultToolkit().createImage(image);
-	}
+    public Object getTransferData(DataFlavor flavor) throws UnsupportedFlavorException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void lostOwnership(java.awt.datatransfer.Clipboard clip,
-	java.awt.datatransfer.Transferable tr)
-
-	{
-		return;
-	}
+    public void lostOwnership(java.awt.datatransfer.Clipboard clip, java.awt.datatransfer.Transferable tr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

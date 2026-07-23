@@ -24,3 +24,7 @@ hs_err_pid*
 
 # maven ignores
 pom.xml.versionsBackup
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

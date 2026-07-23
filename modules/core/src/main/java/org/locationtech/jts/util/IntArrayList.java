@@ -15,85 +15,48 @@ import java.util.Arrays;
 
 /**
  * An extendable array of primitive <code>int</code> values.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
 public class IntArrayList {
-  private int[] data;
-  private int size = 0;
 
-  /**
-   * Constructs an empty list.
-   */
-  public IntArrayList() {
-    this(10);
-  }
+    private int[] data;
 
-  /**
-   * Constructs an empty list with the specified initial capacity
-   * 
-   * @param initialCapacity the initial capacity of the list
-   */
-  public IntArrayList(int initialCapacity) {
-    data = new int[initialCapacity];
-  }
+    private int size = 0;
 
-  /**
-   * Returns the number of values in this list.
-   * 
-   * @return the number of values in the list
-   */
-  public int size() {
-    return size;
-  }
+    /**
+     * Constructs an empty list.
+     */
+    public IntArrayList() {
+        this(10);
+    }
 
-  /**
-   * Increases the capacity of this list instance, if necessary, 
-   * to ensure that it can hold at least the number of elements 
-   * specified by the capacity argument.
-   * 
-   * @param capacity the desired capacity
-   */
-  public void ensureCapacity(final int capacity) {
-    if (capacity <= data.length) return;
-    int newLength  = Math.max(capacity, data.length * 2);
-    //System.out.println("IntArrayList: copying " + size + " ints to new array of length " + capacity);
-    data = Arrays.copyOf(data, newLength);
-  }
-  /**
-   * Adds a value to the end of this list.
-   * 
-   * @param value the value to add
-   */
-  public void add(final int value) {
-    ensureCapacity(size + 1);
-    data[size] = value;
-    ++size;
-  }
-  
-  /**
-   * Adds all values in an array to the end of this list.
-   * 
-   * @param values an array of values
-   */
-  public void addAll(final int[] values) {
-    if (values == null) return;
-    if (values.length == 0) return;
-    ensureCapacity(size + values.length);
-    System.arraycopy(values, 0, data, size, values.length);
-    size += values.length;
-   }
-  
-  /**
-   * Returns a int array containing a copy of
-   * the values in this list.
-   * 
-   * @return an array containing the values in this list
-   */
-  public int[] toArray() {
-    int[] array = new int[size];
-    System.arraycopy(data, 0, array, 0, size);
-    return array;
-  }
+    /**
+     * Constructs an empty list with the specified initial capacity
+     *
+     * @param initialCapacity the initial capacity of the list
+     */
+    public IntArrayList(int initialCapacity) {
+        data = new int[initialCapacity];
+    }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void ensureCapacity(final int capacity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void add(final int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addAll(final int[] values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int[] toArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

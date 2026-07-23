@@ -9,39 +9,19 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.triangulate.quadedge;
 
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * Utilities for working with {@link QuadEdge}s.
- * 
+ *
  * @author mbdavis
- * 
  */
-public class QuadEdgeUtil 
-{
-	/**
-	 * Gets all edges which are incident on the origin of the given edge.
-	 * 
-	 * @param start
-	 *          the edge to start at
-	 * @return a List of edges which have their origin at the origin of the given
-	 *         edge
-	 */
-	public static List findEdgesIncidentOnOrigin(QuadEdge start) {
-		List incEdge = new ArrayList();
+public class QuadEdgeUtil {
 
-		QuadEdge qe = start;
-		do {
-			incEdge.add(qe);
-			qe = qe.oNext();
-		} while (qe != start);
-
-		return incEdge;
-	}
-
+    public static List findEdgesIncidentOnOrigin(QuadEdge start) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

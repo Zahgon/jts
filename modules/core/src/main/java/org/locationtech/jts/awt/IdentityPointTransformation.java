@@ -12,20 +12,16 @@
 package org.locationtech.jts.awt;
 
 import java.awt.geom.Point2D;
-
 import org.locationtech.jts.geom.Coordinate;
 
 /**
  * Copies point ordinates with no transformation.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
-public class IdentityPointTransformation
-implements PointTransformation
-{
-	public void transform(Coordinate model, Point2D view)
-	{
-		view.setLocation(model.x, model.y);
-	}
+public class IdentityPointTransformation implements PointTransformation {
+
+    public void transform(Coordinate model, Point2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

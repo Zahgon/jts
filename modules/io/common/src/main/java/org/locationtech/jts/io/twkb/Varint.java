@@ -13,8 +13,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- * 
- * 
+ *
  * Original file: https://svn.apache.org/repos/asf/mahout/branches/mahout-0.8/core/src/main/java/org/apache/mahout/math/Varint.java
  */
 package org.locationtech.jts.io.twkb;
@@ -42,172 +41,50 @@ final class Varint {
     }
 
     public static int zigZagEncode(int value) {
-        return (value << 1) ^ (value >> 31);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int zigzagDecode(int input) {
-        // This undoes the trick in zigZagEncode()
-        int temp = (((input << 31) >> 31) ^ input) >> 1;
-        // This extra step lets us deal with the largest signed values by treating
-        // negative results from read unsigned methods as like unsigned values.
-        // Must re-flip the top bit if the original read value had it set.
-        return temp ^ (input & (1 << 31));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long zigZagEncode(long value) {
-        return (value << 1) ^ (value >> 63);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes a value using the variable-length encoding from
-     * <a href="http://code.google.com/apis/protocolbuffers/docs/encoding.html"> Google Protocol
-     * Buffers</a>. It uses zig-zag encoding to efficiently encode signed values. If values are
-     * known to be nonnegative, {@link #writeUnsignedVarLong(long, DataOutput)} should be used.
-     *
-     * @param value value to encode
-     * @param out to write bytes to
-     * @throws IOException if {@link DataOutput} throws {@link IOException}
-     */
     public static void writeSignedVarLong(long value, DataOutput out) throws IOException {
-        // Great trick from http://code.google.com/apis/protocolbuffers/docs/encoding.html#types
-        writeUnsignedVarLong(zigZagEncode(value), out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes a value using the variable-length encoding from
-     * <a href="http://code.google.com/apis/protocolbuffers/docs/encoding.html"> Google Protocol
-     * Buffers</a>. Zig-zag is not used, so input must not be negative. If values can be negative,
-     * use {@link #writeSignedVarLong(long, DataOutput)} instead. This method treats negative input
-     * as like a large unsigned value.
-     *
-     * @param value value to encode
-     * @param out to write bytes to
-     * @throws IOException if {@link DataOutput} throws {@link IOException}
-     */
     public static void writeUnsignedVarLong(long value, DataOutput out) throws IOException {
-        while ((value & 0xFFFFFFFFFFFFFF80L) != 0L) {
-            out.writeByte(((int) value & 0x7F) | 0x80);
-            value >>>= 7;
-        }
-        out.writeByte((int) value & 0x7F);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #writeSignedVarLong(long, DataOutput)
-     */
     public static void writeSignedVarInt(int value, DataOutput out) throws IOException {
-        // Great trick from http://code.google.com/apis/protocolbuffers/docs/encoding.html#types
-        writeUnsignedVarInt(zigZagEncode(value), out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return how many bytes have been written
-     * @see #writeUnsignedVarLong(long, DataOutput)
-     */
     public static void writeUnsignedVarInt(int value, DataOutput out) throws IOException {
-        while ((value & 0xFFFFFF80) != 0L) {
-            out.writeByte((value & 0x7F) | 0x80);
-            value >>>= 7;
-        }
-        out.writeByte(value & 0x7F);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param in to read bytes from
-     * @return decode value
-     * @throws IOException if {@link DataInput} throws {@link IOException}
-     * @throws IllegalArgumentException if variable-length value does not terminate after 9 bytes
-     *         have been read
-     * @see #writeSignedVarLong(long, DataOutput)
-     */
     public static long readSignedVarLong(DataInput in) throws IOException {
-        long raw = readUnsignedVarLong(in);
-        // This undoes the trick in writeSignedVarLong()
-        long temp = (((raw << 63) >> 63) ^ raw) >> 1;
-        // This extra step lets us deal with the largest signed values by treating
-        // negative results from read unsigned methods as like unsigned values
-        // Must re-flip the top bit if the original read value had it set.
-        return temp ^ (raw & (1L << 63));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param in to read bytes from
-     * @return decode value
-     * @throws IOException if {@link DataInput} throws {@link IOException}
-     * @throws IllegalArgumentException if variable-length value does not terminate after 9 bytes
-     *         have been read
-     * @see #writeUnsignedVarLong(long, DataOutput)
-     */
     public static long readUnsignedVarLong(DataInput in) throws IOException {
-        long value = 0L;
-        int i = 0;
-        long b;
-        while (((b = in.readByte()) & 0x80L) != 0) {
-            value |= (b & 0x7F) << i;
-            i += 7;
-            if (i > 63) {
-                throw new IllegalArgumentException(
-                        "Variable length quantity is too long (must be <= 63)");
-            }
-        }
-        return value | (b << i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @throws IllegalArgumentException if variable-length value does not terminate after 5 bytes
-     *         have been read
-     * @throws IOException if {@link DataInput} throws {@link IOException}
-     * @see #readSignedVarLong(DataInput)
-     */
     public static int readSignedVarInt(DataInput in) throws IOException {
-        int raw = readUnsignedVarInt(in);
-        // This undoes the trick in writeSignedVarInt()
-        int temp = (((raw << 31) >> 31) ^ raw) >> 1;
-        // This extra step lets us deal with the largest signed values by treating
-        // negative results from read unsigned methods as like unsigned values.
-        // Must re-flip the top bit if the original read value had it set.
-        return temp ^ (raw & (1 << 31));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @throws IllegalArgumentException if variable-length value does not terminate after 5 bytes
-     *         have been read
-     * @throws IOException if {@link DataInput} throws {@link IOException}
-     * @see #readUnsignedVarLong(DataInput)
-     */
     public static int readUnsignedVarInt(DataInput in) throws IOException {
-        int value = 0;
-        int i = 0;
-        int b;
-        while (((b = in.readByte()) & 0x80) != 0) {
-            value |= (b & 0x7F) << i;
-            i += 7;
-            if (i > 35) {
-                throw new IllegalArgumentException(
-                        "Variable length quantity is too long (must be <= 35)");
-            }
-        }
-        return value | (b << i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int readUnsignedVarInt(byte[] from) throws IOException {
-        if (from.length < 5) {
-            throw new IllegalArgumentException(
-                    "buff should have at least 5 free slots to fit the biggest possible value representation");
-        }
-        int value = 0;
-        int i = 0;
-        int b;
-        int cnt = 0;
-        while (((b = from[cnt]) & 0x80) != 0) {
-            value |= (b & 0x7F) << i;
-            i += 7;
-            if (i > 35) {
-                throw new IllegalArgumentException(
-                        "Variable length quantity is too long (must be <= 35)");
-            }
-            cnt++;
-        }
-        return value | (b << i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

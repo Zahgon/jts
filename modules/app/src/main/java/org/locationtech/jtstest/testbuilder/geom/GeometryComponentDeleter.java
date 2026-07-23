@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import org.locationtech.jts.geom.Geometry;
@@ -18,45 +17,31 @@ import org.locationtech.jts.geom.util.GeometryEditor;
 
 /**
  * Deletes a component from a geometry.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
-public class GeometryComponentDeleter 
-{
+public class GeometryComponentDeleter {
 
-  public static Geometry deleteComponent(Geometry geom, Geometry component)
-  {
-    GeometryEditor editor = new GeometryEditor();
-    DeleteComponentOperation compOp = new DeleteComponentOperation(component);
-    Geometry compEditGeom = editor.edit(geom, compOp);
-    if (compOp.isEdited()) return compEditGeom;
-    return geom;
-  }
-  
-  private static class DeleteComponentOperation
-    implements GeometryEditor.GeometryEditorOperation
-  {
-    private Geometry component;
-    private boolean isEdited = false;
-    
-    public DeleteComponentOperation(Geometry component)
-    {
-      this.component = component;
+    public static Geometry deleteComponent(Geometry geom, Geometry component) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public boolean isEdited() { return isEdited; }
 
-    public Geometry edit(Geometry geometry, GeometryFactory factory)
-    {               
-      if (geometry == component) {
-          isEdited = true;
-          return null;
-      }
-      return geometry;
+    private static class DeleteComponentOperation implements GeometryEditor.GeometryEditorOperation {
+
+        private Geometry component;
+
+        private boolean isEdited = false;
+
+        public DeleteComponentOperation(Geometry component) {
+            this.component = component;
+        }
+
+        public boolean isEdited() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Geometry edit(Geometry geometry, GeometryFactory factory) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-    
-  }
-  
-  
 }

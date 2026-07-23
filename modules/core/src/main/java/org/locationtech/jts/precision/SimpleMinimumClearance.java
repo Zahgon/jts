@@ -21,144 +21,121 @@ import org.locationtech.jts.geom.LineSegment;
 import org.locationtech.jts.geom.LineString;
 
 /**
- * Computes the minimum clearance of a geometry or 
+ * Computes the minimum clearance of a geometry or
  * set of geometries.
  * <p>
  * The <b>Minimum Clearance</b> is a measure of
  * what magnitude of perturbation of its vertices can be tolerated
  * by a geometry before it becomes topologically invalid.
  * <p>
- * This class uses an inefficient O(N^2) scan.  
+ * This class uses an inefficient O(N^2) scan.
  * It is primarily for testing purposes.
- * 
- * 
+ *
  * @see MinimumClearance
  * @author Martin Davis
- *
  */
-public class SimpleMinimumClearance 
-{
-  public static double getDistance(Geometry g)
-  {
-    SimpleMinimumClearance rp = new SimpleMinimumClearance(g);
-    return rp.getDistance();
-  }
-  
-  public static Geometry getLine(Geometry g)
-  {
-    SimpleMinimumClearance rp = new SimpleMinimumClearance(g);
-    return rp.getLine();
-  }
-  
-  private Geometry inputGeom;
-  private double minClearance;
-  private Coordinate[] minClearancePts;
-  
-  public SimpleMinimumClearance(Geometry geom)
-  {
-    inputGeom = geom;
-  }
-  
-  public double getDistance()
-  {
-    compute();
-    return minClearance;
-  }
-  
-  public LineString getLine()
-  {
-    compute();
-    return inputGeom.getFactory().createLineString(minClearancePts);
-  }
-  
-  private void compute()
-  {
-    if (minClearancePts != null) return;
-    minClearancePts = new Coordinate[2];
-    minClearance = Double.MAX_VALUE;
-    inputGeom.apply(new VertexCoordinateFilter(this));
-  }
-  
-  private void updateClearance(double candidateValue, Coordinate p0, Coordinate p1)
-  {
-    if (candidateValue < minClearance) {
-      minClearance = candidateValue;
-      minClearancePts[0] = new Coordinate(p0);
-      minClearancePts[1] = new Coordinate(p1);
+public class SimpleMinimumClearance {
+
+    public static double getDistance(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  
-  private void updateClearance(double candidateValue, Coordinate p, 
-      Coordinate seg0, Coordinate seg1)
-  {
-    if (candidateValue < minClearance) {
-      minClearance = candidateValue;
-      minClearancePts[0] = new Coordinate(p);
-      LineSegment seg = new LineSegment(seg0, seg1);
-      minClearancePts[1] = new Coordinate(seg.closestPoint(p));
+
+    public static Geometry getLine(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  
-  private static class VertexCoordinateFilter 
-  implements CoordinateFilter
-  {
-    SimpleMinimumClearance smc;
-    
-    public VertexCoordinateFilter(SimpleMinimumClearance smc)
-    {
-      this.smc = smc;
+
+    private Geometry inputGeom;
+
+    private double minClearance;
+
+    private Coordinate[] minClearancePts;
+
+    public SimpleMinimumClearance(Geometry geom) {
+        inputGeom = geom;
     }
-    
-    public void filter(Coordinate coord) {
-      smc.inputGeom.apply(new ComputeMCCoordinateSequenceFilter(smc, coord));
+
+    public double getDistance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  
-  private static class ComputeMCCoordinateSequenceFilter 
-  implements CoordinateSequenceFilter 
-  {
-    SimpleMinimumClearance smc;
-    private Coordinate queryPt;
-    
-    public ComputeMCCoordinateSequenceFilter(SimpleMinimumClearance smc, Coordinate queryPt)
-    {
-      this.smc = smc;
-      this.queryPt = queryPt;
+
+    public LineString getLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    public void filter(CoordinateSequence seq, int i) {
-      // compare to vertex
-      checkVertexDistance(seq.getCoordinate(i));
-      
-      // compare to segment, if this is one
-      if (i > 0) {
-        checkSegmentDistance(seq.getCoordinate(i - 1), seq.getCoordinate(i));
-      }
+
+    private void compute() {
+        if (minClearancePts != null)
+            return;
+        minClearancePts = new Coordinate[2];
+        minClearance = Double.MAX_VALUE;
+        inputGeom.apply(new VertexCoordinateFilter(this));
     }
-    
-    private void checkVertexDistance(Coordinate vertex)
-    {
-      double vertexDist = vertex.distance(queryPt);
-      if (vertexDist > 0) {
-        smc.updateClearance(vertexDist, queryPt, vertex);
-      }
+
+    private void updateClearance(double candidateValue, Coordinate p0, Coordinate p1) {
+        if (candidateValue < minClearance) {
+            minClearance = candidateValue;
+            minClearancePts[0] = new Coordinate(p0);
+            minClearancePts[1] = new Coordinate(p1);
+        }
     }
-    
-    private void checkSegmentDistance(Coordinate seg0, Coordinate seg1)
-    {
-        if (queryPt.equals2D(seg0) || queryPt.equals2D(seg1))
-          return;
-        double segDist = Distance.pointToSegment(queryPt, seg1, seg0);
-        if (segDist > 0) 
-          smc.updateClearance(segDist, queryPt, seg1, seg0);
+
+    private void updateClearance(double candidateValue, Coordinate p, Coordinate seg0, Coordinate seg1) {
+        if (candidateValue < minClearance) {
+            minClearance = candidateValue;
+            minClearancePts[0] = new Coordinate(p);
+            LineSegment seg = new LineSegment(seg0, seg1);
+            minClearancePts[1] = new Coordinate(seg.closestPoint(p));
+        }
     }
-    
-    public boolean isDone() {
-      return false;
+
+    private static class VertexCoordinateFilter implements CoordinateFilter {
+
+        SimpleMinimumClearance smc;
+
+        public VertexCoordinateFilter(SimpleMinimumClearance smc) {
+            this.smc = smc;
+        }
+
+        public void filter(Coordinate coord) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-    
-    public boolean isGeometryChanged() {
-      return false;
+
+    private static class ComputeMCCoordinateSequenceFilter implements CoordinateSequenceFilter {
+
+        SimpleMinimumClearance smc;
+
+        private Coordinate queryPt;
+
+        public ComputeMCCoordinateSequenceFilter(SimpleMinimumClearance smc, Coordinate queryPt) {
+            this.smc = smc;
+            this.queryPt = queryPt;
+        }
+
+        public void filter(CoordinateSequence seq, int i) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private void checkVertexDistance(Coordinate vertex) {
+            double vertexDist = vertex.distance(queryPt);
+            if (vertexDist > 0) {
+                smc.updateClearance(vertexDist, queryPt, vertex);
+            }
+        }
+
+        private void checkSegmentDistance(Coordinate seg0, Coordinate seg1) {
+            if (queryPt.equals2D(seg0) || queryPt.equals2D(seg1))
+                return;
+            double segDist = Distance.pointToSegment(queryPt, seg1, seg0);
+            if (segDist > 0)
+                smc.updateClearance(segDist, queryPt, seg1, seg0);
+        }
+
+        public boolean isDone() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isGeometryChanged() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-    
-  }
 }

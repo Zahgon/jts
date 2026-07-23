@@ -12,7 +12,6 @@
 package org.locationtech.jts.algorithm.construct;
 
 import java.util.List;
-
 import org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocator;
 import org.locationtech.jts.algorithm.locate.PointOnGeometryLocator;
 import org.locationtech.jts.geom.Coordinate;
@@ -25,41 +24,32 @@ import org.locationtech.jts.index.strtree.STRtree;
 /**
  * Determines the location of a point in the polygonal elements of a geometry.
  * Uses spatial indexing to provide efficient performance.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 class IndexedPointInPolygonsLocator implements PointOnGeometryLocator {
 
-  private Geometry geom;
-  private STRtree index;
+    private Geometry geom;
 
-  public IndexedPointInPolygonsLocator(Geometry geom) {
-    this.geom = geom;
-  }
-  
-  private void init() {
-    if (index != null)
-      return;
-    List<Geometry> polys = PolygonalExtracter.getPolygonals(geom);
-    index = new STRtree();
-    for (int i = 0; i < polys.size(); i++) {
-      Geometry poly = polys.get(i);
-      index.insert(poly.getEnvelopeInternal(), new IndexedPointInAreaLocator(poly));
+    private STRtree index;
+
+    public IndexedPointInPolygonsLocator(Geometry geom) {
+        this.geom = geom;
     }
-  }
-  
-  @Override
-  public int locate(Coordinate p) {
-    init();
 
-    List<IndexedPointInAreaLocator> results = index.query(new Envelope(p));
-    for (IndexedPointInAreaLocator ptLocater : results) {
-      int loc = ptLocater.locate(p);
-      if (loc != Location.EXTERIOR)
-        return loc;
+    private void init() {
+        if (index != null)
+            return;
+        List<Geometry> polys = PolygonalExtracter.getPolygonals(geom);
+        index = new STRtree();
+        for (int i = 0; i < polys.size(); i++) {
+            Geometry poly = polys.get(i);
+            index.insert(poly.getEnvelopeInternal(), new IndexedPointInAreaLocator(poly));
+        }
     }
-    return Location.EXTERIOR;
-  }
 
+    @Override
+    public int locate(Coordinate p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

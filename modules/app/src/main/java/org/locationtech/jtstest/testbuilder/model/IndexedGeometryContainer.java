@@ -9,26 +9,22 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.model;
 
 import org.locationtech.jts.geom.Geometry;
 
+public class IndexedGeometryContainer implements GeometryContainer {
 
-public class IndexedGeometryContainer
-implements GeometryContainer
-{
-  private GeometryEditModel geomModel;
-  private int index;
-  
-  public IndexedGeometryContainer(GeometryEditModel geomModel, int index) {
-    this.geomModel = geomModel;
-    this.index = index;
-  }
+    private GeometryEditModel geomModel;
 
-  public Geometry getGeometry()
-  {
-    return geomModel.getGeometry(index);
-  }
+    private int index;
 
+    public IndexedGeometryContainer(GeometryEditModel geomModel, int index) {
+        this.geomModel = geomModel;
+        this.index = index;
+    }
+
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

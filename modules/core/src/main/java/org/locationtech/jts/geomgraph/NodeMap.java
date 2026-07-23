@@ -11,14 +11,12 @@
  */
 package org.locationtech.jts.geomgraph;
 
-
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Location;
 
@@ -26,99 +24,55 @@ import org.locationtech.jts.geom.Location;
  * A map of nodes, indexed by the coordinate of the node
  * @version 1.7
  */
-public class NodeMap
+public class NodeMap {
 
-{
-  //Map nodeMap = new HashMap();
-  Map nodeMap = new TreeMap();
-  NodeFactory nodeFact;
+    //Map nodeMap = new HashMap();
+    Map nodeMap = new TreeMap();
 
-  public NodeMap(NodeFactory nodeFact) {
-    this.nodeFact = nodeFact;
-  }
+    NodeFactory nodeFact;
 
-  /**
-   * Factory function - subclasses can override to create their own types of nodes
-   */
-   /*
+    public NodeMap(NodeFactory nodeFact) {
+        this.nodeFact = nodeFact;
+    }
+
+    /**
+     * Factory function - subclasses can override to create their own types of nodes
+     */
+    /*
   protected Node createNode(Coordinate coord)
   {
     return new Node(coord);
   }
   */
-  /**
-   * This method expects that a node has a coordinate value.
-   * @param coord Coordinate
-   * @return node for the provided coord
-   */
-  public Node addNode(Coordinate coord)
-  {
-    Node node = (Node) nodeMap.get(coord);
-    if (node == null) {
-      node = nodeFact.createNode(coord);
-      nodeMap.put(coord, node);
+    public Node addNode(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return node;
-  }
 
-  public Node addNode(Node n)
-  {
-    Node node = (Node) nodeMap.get(n.getCoordinate());
-    if (node == null) {
-      nodeMap.put(n.getCoordinate(), n);
-      return n;
+    public Node addNode(Node n) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    node.mergeLabel(n);
-    return node;
-  }
 
-  /**
-   * Adds a node for the start point of this EdgeEnd
-   * (if one does not already exist in this map).
-   * Adds the EdgeEnd to the (possibly new) node.
-   *
-   * @param e EdgeEnd
-   */
-  public void add(EdgeEnd e)
-  {
-    Coordinate p = e.getCoordinate();
-    Node n = addNode(p);
-    n.add(e);
-  }
-  /**
-   * Find coordinate.
-   *
-   * @param coord Coordinate to find
-   * @return the node if found; null otherwise
-   */
-  public Node find(Coordinate coord)  {    return (Node) nodeMap.get(coord);  }
-
-  public Iterator iterator()
-  {
-    return nodeMap.values().iterator();
-  }
-  public Collection values()
-  {
-    return nodeMap.values();
-  }
-
-  public Collection getBoundaryNodes(int geomIndex)
-  {
-    Collection bdyNodes = new ArrayList();
-    for (Iterator i = iterator(); i.hasNext(); ) {
-      Node node = (Node) i.next();
-      if (node.getLabel().getLocation(geomIndex) == Location.BOUNDARY)
-        bdyNodes.add(node);
+    public void add(EdgeEnd e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return bdyNodes;
-  }
 
-  public void print(PrintStream out)
-  {
-    for (Iterator it = iterator(); it.hasNext(); )
-    {
-      Node n = (Node) it.next();
-      n.print(out);
+    public Node find(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    public Iterator iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Collection values() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Collection getBoundaryNodes(int geomIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void print(PrintStream out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

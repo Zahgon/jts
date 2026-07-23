@@ -13,7 +13,6 @@ package org.locationtech.jtstest.function;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -24,110 +23,84 @@ import org.locationtech.jts.geom.MultiLineString;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Polygon;
 
-
 /**
  * Implementations for various geometry functions.
- * 
+ *
  * @author Martin Davis
- * 
  */
-public class GeometryFunctions 
-{
-	public static String lengthDescription = "Computes the length of perimeter of a Geometry";
-	public static double length(Geometry g)				{		return g.getLength();	}
-  public static double area(Geometry g)         {   return g.getArea(); }
-  public static double SRID(Geometry g)         {   return g.getSRID(); }
-  
-  public static boolean isEmpty(Geometry g)    {   return g.isEmpty();  }
-  public static boolean isSimple(Geometry g)    {   return g.isSimple();  }
-	public static boolean isValid(Geometry g)			{		return g.isValid();	}
-	public static boolean isRectangle(Geometry g)	{		return g.isRectangle();	}
-	public static boolean isClosed(Geometry g)	{
-		if (g instanceof LineString) return ((LineString) g).isClosed();
-		if (g instanceof MultiLineString) return ((MultiLineString) g).isClosed();
-		// other geometry types are defined to be closed
-		return true;	
-		}
-	
-  public static Geometry copy(Geometry g)       { return g.copy(); }
-  public static Geometry envelope(Geometry g) 	{ return g.getEnvelope();  }
-  public static Geometry reverse(Geometry g)    { return g.reverse();  }
-  public static Geometry normalize(Geometry g) 
-  {      
-  	Geometry gNorm = g.copy();
-  	gNorm.normalize();
-    return gNorm;
-  }
+public class GeometryFunctions {
 
-	public static Geometry getGeometryN(Geometry g, int i)
-	{
-		return g.getGeometryN(i);
-	}
+    public static String lengthDescription = "Computes the length of perimeter of a Geometry";
 
-  public static Geometry getPolygonShell(Geometry g)
-  {
-    if (g instanceof Polygon) {
-      LinearRing shell = ((Polygon) g).getExteriorRing();
-      return g.getFactory().createPolygon(shell, null);
+    public static double length(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (g instanceof MultiPolygon) {
-      Polygon[] poly = new Polygon[g.getNumGeometries()];
-      for (int i = 0; i < g.getNumGeometries(); i++) {
-        LinearRing shell = ((Polygon) g.getGeometryN(i)).getExteriorRing();
-        poly[i] = g.getFactory().createPolygon(shell, null);
-      }
-      return g.getFactory().createMultiPolygon(poly);
+
+    public static double area(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  public static Geometry getPolygonHoles(Geometry geom)
-  {
-    final List holePolys = new ArrayList();
-    geom.apply(new GeometryFilter() {
-
-      public void filter(Geometry geom) {
-        if (geom instanceof Polygon) {
-          Polygon poly = (Polygon) geom;
-          for (int i = 0; i < poly.getNumInteriorRing(); i++) {
-            Polygon hole = geom.getFactory().createPolygon(poly.getInteriorRingN(i), null);
-            holePolys.add(hole);
-          }
-        }
-      }      
-    });
-    return geom.getFactory().buildGeometry(holePolys);
-  }
-
-	public static Geometry getPolygonHoleN(Geometry g, int i)
-	{
-		if (g instanceof Polygon) {
-			LinearRing ring = ((Polygon) g).getInteriorRingN(i);
-			return ring;
-		}
-		return null;
-	}
-
-	public static Geometry getCoordinates(Geometry g)
-	{
-		Coordinate[] pts = g.getCoordinates();
-		return g.getFactory().createMultiPointFromCoords(pts);
-	}
-	
-	public static Geometry addHoles(Geometry g, Geometry holeGeom) {
-	  //TODO: support adding to MultiPolygon
-	  Polygon poly = (Polygon) g;
-	  LinearRing shell = poly.getExteriorRing();
-	  List<LinearRing> holes = new ArrayList<LinearRing>();
-	  
-    for (int i = 0; i < poly.getNumInteriorRing(); i++) {
-      holes.add(poly.getInteriorRingN(i));
+    public static double SRID(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    for (int i = 0; i < holeGeom.getNumGeometries(); i++) {
-      Polygon holePoly = (Polygon) holeGeom.getGeometryN(i);
-      holes.add(holePoly.getExteriorRing());
+
+    public static boolean isEmpty(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-	  
-    return g.getFactory().createPolygon(shell, GeometryFactory.toLinearRingArray(holes));
-	}
+
+    public static boolean isSimple(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static boolean isValid(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static boolean isRectangle(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static boolean isClosed(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry copy(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry envelope(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry reverse(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry normalize(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry getGeometryN(Geometry g, int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry getPolygonShell(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry getPolygonHoles(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry getPolygonHoleN(Geometry g, int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry getCoordinates(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry addHoles(Geometry g, Geometry holeGeom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -22,60 +22,37 @@ import org.locationtech.jts.operation.distance.IndexedFacetDistance;
  * (which may be a collection containing any type of geometry).
  * Also computes the pair of points containing the input
  * point and the nearest point on the geometry.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 class IndexedDistanceToPoint {
-  
-  private Geometry targetGeometry;
-  private IndexedFacetDistance facetDistance;
-  private IndexedPointInPolygonsLocator ptLocater;
 
-  public IndexedDistanceToPoint(Geometry geom) {
-    this.targetGeometry = geom;
-  }
-  
-  private void init() {
-    if (facetDistance != null)
-      return;
-    facetDistance = new IndexedFacetDistance(targetGeometry);
-    ptLocater = new IndexedPointInPolygonsLocator(targetGeometry);
-  }
-  
-  /**
-   * Computes the distance from a point to the geometry.
-   * 
-   * @param pt the input point
-   * @return the distance to the geometry
-   */
-  public double distance(Point pt) {
-    init();
-    //-- distance is 0 if point is inside a target polygon
-    if (isInArea(pt)) {
-      return 0;
+    private Geometry targetGeometry;
+
+    private IndexedFacetDistance facetDistance;
+
+    private IndexedPointInPolygonsLocator ptLocater;
+
+    public IndexedDistanceToPoint(Geometry geom) {
+        this.targetGeometry = geom;
     }
-    return facetDistance.distance(pt);
-  }
-  
-  private boolean isInArea(Point pt) {
-    return Location.EXTERIOR != ptLocater.locate(pt.getCoordinate());
-  }
-  
-  /**
-   * Gets the nearest locations between the geometry and a point.
-   * The first location lies on the geometry, 
-   * and the second location is the provided point.
-   * 
-   * @param pt the point to compute the nearest location for
-   * @return a pair of locations
-   */
-  public Coordinate[] nearestPoints(Point pt) {
-    init();
-    if (isInArea(pt)) {
-      Coordinate p = pt.getCoordinate();
-      return new Coordinate[] { p.copy(), p.copy() };
+
+    private void init() {
+        if (facetDistance != null)
+            return;
+        facetDistance = new IndexedFacetDistance(targetGeometry);
+        ptLocater = new IndexedPointInPolygonsLocator(targetGeometry);
     }
-    return facetDistance.nearestPoints(pt);
-  }
+
+    public double distance(Point pt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private boolean isInArea(Point pt) {
+        return Location.EXTERIOR != ptLocater.locate(pt.getCoordinate());
+    }
+
+    public Coordinate[] nearestPoints(Point pt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

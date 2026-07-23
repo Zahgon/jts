@@ -11,93 +11,68 @@
  */
 package org.locationtech.jtstest.testbuilder;
 
-
 import java.awt.BorderLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jtstest.testbuilder.geom.GeometryUtil;
 import org.locationtech.jtstest.testbuilder.model.Layer;
 import org.locationtech.jtstest.testbuilder.model.LayerList;
 import org.locationtech.jtstest.testbuilder.model.TestBuilderModel;
 
-
 /**
  * @version 1.7
  */
-public class StatsPanel 
-extends JPanel 
-{
-	TestBuilderModel tbModel = null;
-	
-	JScrollPane jScrollPane1 = new JScrollPane();
-	JTextArea txtStats = new JTextArea();
-  BorderLayout tabPanelLayout = new BorderLayout();
-	
-	public StatsPanel() {
-		try {
-			jbInit();
-		} catch (Exception ex) {
-			ex.printStackTrace();
-		}
-	}
-	
-  void jbInit() throws Exception {
-    
-    this.setLayout(tabPanelLayout);
+public class StatsPanel extends JPanel {
 
-    txtStats.setWrapStyleWord(true);
-    txtStats.setLineWrap(true);
-    txtStats.setBackground(AppColors.BACKGROUND);
+    TestBuilderModel tbModel = null;
 
-    this.add(jScrollPane1, BorderLayout.CENTER);
-    
-    jScrollPane1.setBorder(BorderFactory.createLoweredBevelBorder());
-    jScrollPane1.getViewport().add(txtStats, null);
-  }
-  
-	public void setModel(TestBuilderModel tbModel)
-	{
-		this.tbModel = tbModel;
-	}
-	
-  public void refresh()
-  {
-    StringBuffer buf = new StringBuffer();
+    JScrollPane jScrollPane1 = new JScrollPane();
 
-    writeGeomStats(JTSTestBuilder.model().getLayers(), buf);
-    buf.append("\n-------------\n\n");
-    writeGeomStats(JTSTestBuilder.model().getLayersTop(), buf);
-    writeGeomStats(JTSTestBuilder.model().getLayersBase(), buf);
+    JTextArea txtStats = new JTextArea();
 
-    setString(buf.toString());
-  }
-  
-  private void writeGeomStats(LayerList lyrList, StringBuffer buf) {
-    for (int i = 0; i < lyrList.size(); i++) {
-      Layer lyr = lyrList.getLayer(i);
-      writeGeomStats(lyr.getName(), lyr.getGeometry(), buf);
+    BorderLayout tabPanelLayout = new BorderLayout();
+
+    public StatsPanel() {
+        try {
+            jbInit();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-  }
 
-  private void writeGeomStats(String label,
-      Geometry g, StringBuffer buf)
-  {
-    if (g == null) return;
-    buf.append(label + " : ");
-    buf.append(GeometryUtil.structureSummary(g));
-    buf.append("\n");
-    buf.append("    " + GeometryUtil.metricsSummary(g));
-    buf.append("\n");
-  }
-  
-  private void setString(String s)
-  {
-    txtStats.setText(s);
-  }
+    void jbInit() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  
+    public void setModel(TestBuilderModel tbModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void refresh() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void writeGeomStats(LayerList lyrList, StringBuffer buf) {
+        for (int i = 0; i < lyrList.size(); i++) {
+            Layer lyr = lyrList.getLayer(i);
+            writeGeomStats(lyr.getName(), lyr.getGeometry(), buf);
+        }
+    }
+
+    private void writeGeomStats(String label, Geometry g, StringBuffer buf) {
+        if (g == null)
+            return;
+        buf.append(label + " : ");
+        buf.append(GeometryUtil.structureSummary(g));
+        buf.append("\n");
+        buf.append("    " + GeometryUtil.metricsSummary(g));
+        buf.append("\n");
+    }
+
+    private void setString(String s) {
+        txtStats.setText(s);
+    }
 }

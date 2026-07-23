@@ -15,86 +15,75 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateList;
 
 class LinkedRing {
-  
-  private static final int NO_COORD_INDEX = -1;
 
-  private final Coordinate[] coord;
-  private int[] next = null;
-  private int[] prev = null;
-  private int size;
-  
-  public LinkedRing(Coordinate[] pts) {
-    coord = pts;
-    size = pts.length - 1;
-    next = createNextLinks(size);
-    prev = createPrevLinks(size);
-  }
+    private static final int NO_COORD_INDEX = -1;
 
-  private static int[] createNextLinks(int size) {
-    int[] next = new int[size];
-    for (int i = 0; i < size; i++) {
-      next[i] = i + 1;
+    private final Coordinate[] coord;
+
+    private int[] next = null;
+
+    private int[] prev = null;
+
+    private int size;
+
+    public LinkedRing(Coordinate[] pts) {
+        coord = pts;
+        size = pts.length - 1;
+        next = createNextLinks(size);
+        prev = createPrevLinks(size);
     }
-    next[size - 1] = 0;
-    return next;
-  }
-  
-  private static int[] createPrevLinks(int size) {
-    int[] prev = new int[size];
-    for (int i = 0; i < size; i++) {
-      prev[i] = i - 1;
+
+    private static int[] createNextLinks(int size) {
+        int[] next = new int[size];
+        for (int i = 0; i < size; i++) {
+            next[i] = i + 1;
+        }
+        next[size - 1] = 0;
+        return next;
     }
-    prev[0] = size - 1;
-    return prev;
-  }
-  
-  public int size() {
-    return size;
-  }
 
-  public int next(int i) {
-    return next[i];
-  }
-
-  public int prev(int i) {
-    return prev[i];
-  }
-  
-  public Coordinate getCoordinate(int index) {
-    return coord[index];
-  }
-
-  public Coordinate prevCoordinate(int index) {
-    return coord[prev(index)];
-  }
-
-  public Coordinate nextCoordinate(int index) {
-    return coord[next(index)];
-  }  
-  
-  public boolean hasCoordinate(int index) {
-    return index >= 0 && index < prev.length 
-        && prev[index] != NO_COORD_INDEX;
-  }
-  
-  public void remove(int index) {
-    int iprev = prev[index];
-    int inext = next[index];
-    next[iprev] = inext;
-    prev[inext] = iprev;
-    prev[index] = NO_COORD_INDEX;
-    next[index] = NO_COORD_INDEX;
-    size--;
-  }
-  
-  public Coordinate[] getCoordinates() {
-    CoordinateList coords = new CoordinateList();
-    for (int i = 0; i < coord.length - 1; i++) {
-      if (prev[i] != NO_COORD_INDEX) {
-        coords.add(coord[i].copy(), false);
-      }
+    private static int[] createPrevLinks(int size) {
+        int[] prev = new int[size];
+        for (int i = 0; i < size; i++) {
+            prev[i] = i - 1;
+        }
+        prev[0] = size - 1;
+        return prev;
     }
-    coords.closeRing();
-    return coords.toCoordinateArray();
-  }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int next(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int prev(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinate(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate prevCoordinate(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate nextCoordinate(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean hasCoordinate(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void remove(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate[] getCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

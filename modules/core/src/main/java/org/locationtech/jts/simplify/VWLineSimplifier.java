@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.simplify;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -17,158 +16,104 @@ import org.locationtech.jts.geom.CoordinateList;
 import org.locationtech.jts.geom.Triangle;
 
 /**
- * Simplifies a linestring (sequence of points) using the 
+ * Simplifies a linestring (sequence of points) using the
  * Visvalingam-Whyatt algorithm.
- * The Visvalingam-Whyatt algorithm simplifies geometry 
+ * The Visvalingam-Whyatt algorithm simplifies geometry
  * by removing vertices while trying to minimize the area changed.
- * 
+ *
  * @version 1.7
  */
-class VWLineSimplifier
-{
-  public static Coordinate[] simplify(Coordinate[] pts, double distanceTolerance)
-  {
-    VWLineSimplifier simp = new VWLineSimplifier(pts, distanceTolerance);
-    return simp.simplify();
-  }
+class VWLineSimplifier {
 
-  private Coordinate[] pts;
-  private double tolerance;
-
-  public VWLineSimplifier(Coordinate[] pts, double distanceTolerance)
-  {
-    this.pts = pts;
-    this.tolerance = distanceTolerance * distanceTolerance;
-  }
-
-  public Coordinate[] simplify()
-  {
-    VWLineSimplifier.VWVertex vwLine = VWVertex.buildLine(pts);
-    double minArea = tolerance;
-    do {
-      minArea = simplifyVertex(vwLine);
-    } while (minArea < tolerance);
-    Coordinate[] simp = vwLine.getCoordinates();
-    // ensure computed value is a valid line
-    if (simp.length < 2) {
-      return new Coordinate[] { simp[0], new Coordinate(simp[0]) };
+    public static Coordinate[] simplify(Coordinate[] pts, double distanceTolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return simp;
-  }
 
-  private double simplifyVertex(VWLineSimplifier.VWVertex vwLine)
-  {
-    /**
-     * Scan vertices in line and remove the one with smallest effective area.
-     */
-    // TODO: use an appropriate data structure to optimize finding the smallest area vertex
-    VWLineSimplifier.VWVertex curr = vwLine;
-    double minArea = curr.getArea();
-    VWLineSimplifier.VWVertex minVertex = null;
-    while (curr != null) {
-      double area = curr.getArea();
-      if (area < minArea) {
-        minArea = area;
-        minVertex = curr;
-      }
-      curr = curr.next;
+    private Coordinate[] pts;
+
+    private double tolerance;
+
+    public VWLineSimplifier(Coordinate[] pts, double distanceTolerance) {
+        this.pts = pts;
+        this.tolerance = distanceTolerance * distanceTolerance;
     }
-    if (minVertex != null && minArea < tolerance) {
-      minVertex.remove();
+
+    public Coordinate[] simplify() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (! vwLine.isLive()) return -1;
-    return minArea;
-  }
 
-
-  static class VWVertex
-  {
-    public static VWLineSimplifier.VWVertex buildLine(Coordinate[] pts)
-    {
-      VWLineSimplifier.VWVertex first = null;
-      VWLineSimplifier.VWVertex prev = null;
-      for (int i = 0; i < pts.length; i++) {
-        VWLineSimplifier.VWVertex v = new VWVertex(pts[i]);
-        if (first == null)
-          first = v;
-        v.setPrev(prev);
-        if (prev != null) {
-          prev.setNext(v);
-          prev.updateArea();
+    private double simplifyVertex(VWLineSimplifier.VWVertex vwLine) {
+        /**
+         * Scan vertices in line and remove the one with smallest effective area.
+         */
+        // TODO: use an appropriate data structure to optimize finding the smallest area vertex
+        VWLineSimplifier.VWVertex curr = vwLine;
+        double minArea = curr.getArea();
+        VWLineSimplifier.VWVertex minVertex = null;
+        while (curr != null) {
+            double area = curr.getArea();
+            if (area < minArea) {
+                minArea = area;
+                minVertex = curr;
+            }
+            curr = curr.next;
         }
-        prev = v;
-      }
-      return first;
-    }
-    
-    public static double MAX_AREA = Double.MAX_VALUE;
-    
-    private Coordinate pt;
-    private VWLineSimplifier.VWVertex prev;
-    private VWLineSimplifier.VWVertex next;
-    private double area = MAX_AREA;
-    private boolean isLive = true;
-
-    public VWVertex(Coordinate pt)
-    {
-      this.pt = pt;
+        if (minVertex != null && minArea < tolerance) {
+            minVertex.remove();
+        }
+        if (!vwLine.isLive())
+            return -1;
+        return minArea;
     }
 
-    public void setPrev(VWLineSimplifier.VWVertex prev)
-    {
-      this.prev = prev;
-    }
+    static class VWVertex {
 
-    public void setNext(VWLineSimplifier.VWVertex next)
-    {
-      this.next = next;
-    }
+        public static VWLineSimplifier.VWVertex buildLine(Coordinate[] pts) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-    public void updateArea()
-    {
-      if (prev == null || next == null) {
-        area = MAX_AREA;
-        return;
-      }
-      area = Math.abs(Triangle.area(prev.pt, pt, next.pt));
-    }
+        public static double MAX_AREA = Double.MAX_VALUE;
 
-    public double getArea()
-    {
-      return area;
+        private Coordinate pt;
+
+        private VWLineSimplifier.VWVertex prev;
+
+        private VWLineSimplifier.VWVertex next;
+
+        private double area = MAX_AREA;
+
+        private boolean isLive = true;
+
+        public VWVertex(Coordinate pt) {
+            this.pt = pt;
+        }
+
+        public void setPrev(VWLineSimplifier.VWVertex prev) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public void setNext(VWLineSimplifier.VWVertex next) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public void updateArea() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public double getArea() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isLive() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public VWLineSimplifier.VWVertex remove() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public Coordinate[] getCoordinates() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-    public boolean isLive()
-    {
-      return isLive;
-    }
-    public VWLineSimplifier.VWVertex remove()
-    {
-      VWLineSimplifier.VWVertex tmpPrev = prev;
-      VWLineSimplifier.VWVertex tmpNext = next;
-      VWLineSimplifier.VWVertex result = null;
-      if (prev != null) {
-        prev.setNext(tmpNext);
-        prev.updateArea();
-        result = prev;
-      }
-      if (next != null) {
-        next.setPrev(tmpPrev);
-        next.updateArea();
-        if (result == null)
-          result = next;
-      }
-      isLive = false;
-      return result;
-    }
-    public Coordinate[] getCoordinates()
-    {
-      CoordinateList coords = new CoordinateList();
-      VWLineSimplifier.VWVertex curr = this;
-      do {
-        coords.add(curr.pt, false);
-        curr = curr.next;
-      } while (curr != null);
-      return coords.toCoordinateArray();
-    }
-  }
 }

@@ -20,43 +20,34 @@ import org.locationtech.jts.geom.Polygon;
 
 class CoveragePolygon {
 
-  private Polygon polygon;
-  private Envelope polyEnv;
-  IndexedPointInAreaLocator locator;
+    private Polygon polygon;
 
-  public CoveragePolygon(Polygon poly) {
-    this.polygon = poly;
-    polyEnv = polygon.getEnvelopeInternal();
-  }
+    private Envelope polyEnv;
 
-  public boolean intersectsEnv(Envelope env) {
-    //-- test intersection explicitly to avoid expensive null check
-    return ! (env.getMinX() > polyEnv.getMaxX()
-        || env.getMaxX() < polyEnv.getMinX()
-        || env.getMinY() > polyEnv.getMaxY()
-        || env.getMaxY() < polyEnv.getMinY());
-  }
+    IndexedPointInAreaLocator locator;
 
-  private boolean intersectsEnv(Coordinate p) {
-    //-- test intersection explicitly to avoid expensive null check
-    return ! (p.x > polyEnv.getMaxX() ||
-        p.x < polyEnv.getMinX() ||
-        p.y > polyEnv.getMaxY() ||
-        p.y < polyEnv.getMinY());
-  }
-
-  public boolean contains(Coordinate p) {
-    if (! intersectsEnv(p))
-      return false;
-    PointOnGeometryLocator pia = getLocator();
-    return Location.INTERIOR == pia.locate(p);    
-  }
-  
-  private PointOnGeometryLocator getLocator() {
-    if (locator == null) {
-      locator = new IndexedPointInAreaLocator(polygon);
+    public CoveragePolygon(Polygon poly) {
+        this.polygon = poly;
+        polyEnv = polygon.getEnvelopeInternal();
     }
-    return locator;
-  }
 
+    public boolean intersectsEnv(Envelope env) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private boolean intersectsEnv(Coordinate p) {
+        //-- test intersection explicitly to avoid expensive null check
+        return !(p.x > polyEnv.getMaxX() || p.x < polyEnv.getMinX() || p.y > polyEnv.getMaxY() || p.y < polyEnv.getMinY());
+    }
+
+    public boolean contains(Coordinate p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private PointOnGeometryLocator getLocator() {
+        if (locator == null) {
+            locator = new IndexedPointInAreaLocator(polygon);
+        }
+        return locator;
+    }
 }

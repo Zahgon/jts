@@ -9,137 +9,65 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.function;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.shape.fractal.HilbertCode;
 import org.locationtech.jts.shape.fractal.MortonCode;
 
+public class SortingFunctions {
 
-public class SortingFunctions
-{
-  public static Geometry sortByLength(Geometry g) {
-    List<Geometry> geoms = components(g);
-    // annotate geometries with length
-    for (Geometry geom : geoms) {
-      geom.setUserData(geom.getLength());
+    public static Geometry sortByLength(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Collections.sort(geoms, new UserDataDoubleComparator());
-    return g.getFactory().buildGeometry(geoms);
-  }
-  
-  public static Geometry sortByArea(Geometry g)
-  {
-    List<Geometry> geoms = components(g);
-    // annotate geometries with area
-    for (Geometry geom : geoms) {
-      geom.setUserData(geom.getArea());
-    }
-    Collections.sort(geoms, new UserDataDoubleComparator());
-    return g.getFactory().buildGeometry(geoms);
-  }
-  
-  public static Geometry sortByMinX(Geometry g)
-  {
-    List<Geometry> geoms = components(g);
-    // annotate geometries with area
-    for (Geometry geom : geoms) {
-      geom.setUserData(geom.getEnvelopeInternal().getMinX());
-    }
-    Collections.sort(geoms, new UserDataDoubleComparator());
-    return g.getFactory().buildGeometry(geoms);
-  }
-  
-  public static Geometry sortByMinY(Geometry g)
-  {
-    List<Geometry> geoms = components(g);
-    // annotate geometries with area
-    for (Geometry geom : geoms) {
-      geom.setUserData(geom.getEnvelopeInternal().getMinY());
-    }
-    Collections.sort(geoms, new UserDataDoubleComparator());
-    return g.getFactory().buildGeometry(geoms);
-  }
-  
-  private static List<Geometry> components(Geometry g)
-  {
-    List<Geometry> comp = new ArrayList<Geometry>();
-    for (int i = 0; i < g.getNumGeometries(); i++) {
-      comp.add(g.getGeometryN(i));
-    }
-    return comp;
-  }
-  
-  public static Geometry sortByHilbertCode(Geometry g)
-  {
-    List<Geometry> geoms = components(g);
-    Envelope env = g.getEnvelopeInternal();
-    // use level one less than max to avoid hitting negative integers
-    int level = 15;
-    int maxOrd = HilbertCode.maxOrdinate(level);
-    
-    double strideX = env.getWidth() / maxOrd;
-    double strideY = env.getHeight() / maxOrd;
-    
-    for (Geometry geom : geoms) {
-      Coordinate centre = geom.getEnvelopeInternal().centre();
-      int x = (int) (( centre.getX() - env.getMinX() ) / strideX);
-      int y = (int) (( centre.getY() - env.getMinY() ) / strideY);
-      int code = HilbertCode.encode(level, x, y);
-      geom.setUserData(code);
-    }
-    
-    Collections.sort(geoms, new UserDataIntComparator());
-    
-    return g.getFactory().buildGeometry(geoms);
-  }
 
-  public static Geometry sortByMortonCode(Geometry g)
-  {
-    List<Geometry> geoms = components(g);
-    Envelope env = g.getEnvelopeInternal();
-    // use level one less than max to avoid hitting negative integers
-    int level = 15;
-    int maxOrd = MortonCode.maxOrdinate(level);
-    
-    double strideX = env.getWidth() / maxOrd;
-    double strideY = env.getHeight() / maxOrd;
-    
-    for (Geometry geom : geoms) {
-      Coordinate centre = geom.getEnvelopeInternal().centre();
-      int x = (int) (( centre.getX() - env.getMinX() ) / strideX);
-      int y = (int) (( centre.getY() - env.getMinY() ) / strideY);
-      int code = MortonCode.encode(x, y);
-      geom.setUserData(code);
+    public static Geometry sortByArea(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    Collections.sort(geoms, new UserDataIntComparator());
-    
-    return g.getFactory().buildGeometry(geoms);
-  }
 
-  private static class UserDataIntComparator implements Comparator<Geometry>
-  {
-    @Override
-    public int compare(Geometry g1, Geometry g2) {
-      return Integer.compare((Integer) g1.getUserData(), (Integer) g2.getUserData());
+    public static Geometry sortByMinX(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  private static class UserDataDoubleComparator implements Comparator<Geometry>
-  {
-    @Override
-    public int compare(Geometry g1, Geometry g2) {
-      return Double.compare((Double) g1.getUserData(), (Double) g2.getUserData());
-    }
-  }
 
-  
+    public static Geometry sortByMinY(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static List<Geometry> components(Geometry g) {
+        List<Geometry> comp = new ArrayList<Geometry>();
+        for (int i = 0; i < g.getNumGeometries(); i++) {
+            comp.add(g.getGeometryN(i));
+        }
+        return comp;
+    }
+
+    public static Geometry sortByHilbertCode(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry sortByMortonCode(Geometry g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static class UserDataIntComparator implements Comparator<Geometry> {
+
+        @Override
+        public int compare(Geometry g1, Geometry g2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    private static class UserDataDoubleComparator implements Comparator<Geometry> {
+
+        @Override
+        public int compare(Geometry g1, Geometry g2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

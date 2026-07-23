@@ -17,7 +17,6 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Objects;
-
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequences;
 import org.locationtech.jts.geom.Geometry;
@@ -41,8 +40,7 @@ import org.locationtech.jts.io.twkb.TWKBHeader.GeometryType;
  */
 public class TWKBReader {
 
-    private static final GeometryFactory DEFAULT_FACTORY = new GeometryFactory(
-        PackedCoordinateSequenceFactory.DOUBLE_FACTORY);
+    private static final GeometryFactory DEFAULT_FACTORY = new GeometryFactory(PackedCoordinateSequenceFactory.DOUBLE_FACTORY);
 
     private GeometryFactory geometryFactory;
 
@@ -55,30 +53,24 @@ public class TWKBReader {
     }
 
     public TWKBReader setGeometryFactory(GeometryFactory geometryFactory) {
-        this.geometryFactory = geometryFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Geometry read(byte[] bytes) throws ParseException {
-        return read(new ByteArrayInputStream(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Geometry read(InputStream in) throws ParseException {
-        return read((DataInput) new DataInputStream(in));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Geometry read(DataInput in) throws ParseException {
-        try {
-            return read(geometryFactory, in);
-        } catch (IOException ex) {
-            throw new ParseException("Unexpected IOException caught: " + ex.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Geometry read(GeometryFactory factory, DataInput in) throws IOException {
         Objects.requireNonNull(factory, "GeometryFactory is null");
         Objects.requireNonNull(in, "DataInput is null");
-
         TWKBHeader header = readHeader(in);
         return readGeometryBody(factory, header, in);
     }
@@ -95,7 +87,6 @@ public class TWKBReader {
         final boolean hasIdList = (metadata_header & 0b00000100) > 0;
         final boolean hasExtendedPrecision = (metadata_header & 0b00001000) > 0;
         final boolean isEmpty = (metadata_header & 0b00010000) > 0;
-
         boolean hasZ = false;
         boolean hasM = false;
         int zprecision = 0;
@@ -107,27 +98,14 @@ public class TWKBReader {
             zprecision = (extendedDimsHeader & 0b00011100) >> 2;
             mprecision = (extendedDimsHeader & 0b11100000) >> 5;
         }
-
         int geometryBodySize = -1;
         if (hasSize) {
             geometryBodySize = Varint.readUnsignedVarInt(in);
         }
-        return new TWKBHeader()
-            .setGeometryType(geometryType)
-            .setXyPrecision(precision)
-            .setHasZ(hasZ)
-            .setZPrecision(zprecision)
-            .setHasM(hasM)
-            .setMPrecision(mprecision)
-            .setHasIdList(hasIdList)
-            .setEmpty(isEmpty)
-            .setHasSize(hasSize)
-            .setHasBBOX(hasBBOX)
-            .setGeometryBodySize(geometryBodySize);
+        return new TWKBHeader().setGeometryType(geometryType).setXyPrecision(precision).setHasZ(hasZ).setZPrecision(zprecision).setHasM(hasM).setMPrecision(mprecision).setHasIdList(hasIdList).setEmpty(isEmpty).setHasSize(hasSize).setHasBBOX(hasBBOX).setGeometryBodySize(geometryBodySize);
     }
 
-    private static Geometry readGeometryBody(GeometryFactory factory, TWKBHeader header,
-        DataInput in) throws IOException {
+    private static Geometry readGeometryBody(GeometryFactory factory, TWKBHeader header, DataInput in) throws IOException {
         final GeometryType geometryType = header.geometryType();
         if (header.isEmpty()) {
             return geometryType.createEmpty(factory);
@@ -135,7 +113,7 @@ public class TWKBReader {
         if (header.hasBBOX()) {
             skipBbox(header, in);
         }
-        switch (geometryType) {
+        switch(geometryType) {
             case POINT:
                 return readPoint(factory, in, header);
             case LINESTRING:
@@ -155,8 +133,7 @@ public class TWKBReader {
         }
     }
 
-    private static Point readPoint(GeometryFactory factory, DataInput in, TWKBHeader header)
-        throws IOException {
+    private static Point readPoint(GeometryFactory factory, DataInput in, TWKBHeader header) throws IOException {
         CoordinateSequence seq = createCoordinateSequence(factory, 1, header);
         final int dimensions = header.getDimensions();
         for (int d = 0; d < dimensions; d++) {
@@ -168,15 +145,12 @@ public class TWKBReader {
         return factory.createPoint(seq);
     }
 
-    private static LineString readLineString(GeometryFactory factory, DataInput in,
-        TWKBHeader header, long[] prev) throws IOException {
+    private static LineString readLineString(GeometryFactory factory, DataInput in, TWKBHeader header, long[] prev) throws IOException {
         CoordinateSequence coordinates = readCoordinateSequence(factory, in, header, prev);
         return factory.createLineString(coordinates);
     }
 
-    private static LinearRing readLinearRing(GeometryFactory factory, DataInput in,
-        TWKBHeader header, long[] prev) throws IOException {
-
+    private static LinearRing readLinearRing(GeometryFactory factory, DataInput in, TWKBHeader header, long[] prev) throws IOException {
         CoordinateSequence seq = readCoordinateSequence(factory, in, header, prev);
         if (!CoordinateSequences.isRing(seq)) {
             seq = CoordinateSequences.ensureValidRing(factory.getCoordinateSequenceFactory(), seq);
@@ -184,11 +158,11 @@ public class TWKBReader {
         return factory.createLinearRing(seq);
     }
 
-    private static Polygon readPolygon(GeometryFactory factory, DataInput in, TWKBHeader header,
-        long[] prev) throws IOException {
+    private static Polygon readPolygon(GeometryFactory factory, DataInput in, TWKBHeader header, long[] prev) throws IOException {
         final int nrings = Varint.readUnsignedVarInt(in);
         if (nrings == 0) {
-            return factory.createPolygon();// unlikely, empty check already performed?
+            // unlikely, empty check already performed?
+            return factory.createPolygon();
         }
         LinearRing shell = readLinearRing(factory, in, header, prev);
         LinearRing[] holes = new LinearRing[nrings - 1];
@@ -198,19 +172,16 @@ public class TWKBReader {
         return factory.createPolygon(shell, holes);
     }
 
-    private static MultiPoint readMultiPoint(GeometryFactory factory, DataInput in,
-        TWKBHeader header) throws IOException {
+    private static MultiPoint readMultiPoint(GeometryFactory factory, DataInput in, TWKBHeader header) throws IOException {
         final int nmembers = Varint.readUnsignedVarInt(in);
         if (header.hasIdList()) {
             skipIdList(nmembers, in);
         }
-        CoordinateSequence coordinates = readCoordinateSequence(factory, in, nmembers, header,
-            new long[header.getDimensions()]);
+        CoordinateSequence coordinates = readCoordinateSequence(factory, in, nmembers, header, new long[header.getDimensions()]);
         return factory.createMultiPoint(coordinates);
     }
 
-    private static MultiLineString readMultiLineString(GeometryFactory factory, DataInput in,
-        TWKBHeader header) throws IOException {
+    private static MultiLineString readMultiLineString(GeometryFactory factory, DataInput in, TWKBHeader header) throws IOException {
         final int nmembers = Varint.readUnsignedVarInt(in);
         if (header.hasIdList()) {
             skipIdList(nmembers, in);
@@ -223,8 +194,7 @@ public class TWKBReader {
         return factory.createMultiLineString(lineStrings);
     }
 
-    private static Geometry readMultiPolygon(GeometryFactory factory, DataInput in,
-        TWKBHeader header) throws IOException {
+    private static Geometry readMultiPolygon(GeometryFactory factory, DataInput in, TWKBHeader header) throws IOException {
         final int nmembers = Varint.readUnsignedVarInt(in);
         if (header.hasIdList()) {
             skipIdList(nmembers, in);
@@ -237,9 +207,7 @@ public class TWKBReader {
         return factory.createMultiPolygon(polygons);
     }
 
-    private static Geometry readGeometryCollection(GeometryFactory factory, DataInput in,
-        TWKBHeader header) throws IOException {
-
+    private static Geometry readGeometryCollection(GeometryFactory factory, DataInput in, TWKBHeader header) throws IOException {
         final int nmembers = Varint.readUnsignedVarInt(in);
         if (header.hasIdList()) {
             skipIdList(nmembers, in);
@@ -255,8 +223,8 @@ public class TWKBReader {
         readIdList(nmembers, null, in);
     }
 
-    private static void readIdList(int nmembers, /* Nullable */long[] target, DataInput in)
-        throws IOException {
+    private static void readIdList(int nmembers, /* Nullable */
+    long[] target, DataInput in) throws IOException {
         for (int i = 0; i < nmembers; i++) {
             long id = Varint.readUnsignedVarLong(in);
             if (target != null) {
@@ -273,15 +241,12 @@ public class TWKBReader {
         }
     }
 
-    private static CoordinateSequence readCoordinateSequence(GeometryFactory factory, DataInput in,
-        TWKBHeader header, long[] prev) throws IOException {
+    private static CoordinateSequence readCoordinateSequence(GeometryFactory factory, DataInput in, TWKBHeader header, long[] prev) throws IOException {
         final int size = Varint.readUnsignedVarInt(in);
         return readCoordinateSequence(factory, in, size, header, prev);
     }
 
-    private static CoordinateSequence readCoordinateSequence(GeometryFactory factory, DataInput in,
-        int size, TWKBHeader header, long[] prev) throws IOException {
-
+    private static CoordinateSequence readCoordinateSequence(GeometryFactory factory, DataInput in, int size, TWKBHeader header, long[] prev) throws IOException {
         CoordinateSequence sequence = createCoordinateSequence(factory, size, header);
         final int dimensions = header.getDimensions();
         for (int coordIndex = 0; coordIndex < size; coordIndex++) {
@@ -298,21 +263,15 @@ public class TWKBReader {
         return sequence;
     }
 
-    private static CoordinateSequence createCoordinateSequence(GeometryFactory factory, int size,
-        final TWKBHeader header) {
-
+    private static CoordinateSequence createCoordinateSequence(GeometryFactory factory, int size, final TWKBHeader header) {
         final int dim = header.getDimensions();
         final int measures = header.hasM() ? 1 : 0;
-        CoordinateSequence sequence = factory.getCoordinateSequenceFactory().create(size, dim,
-            measures);
+        CoordinateSequence sequence = factory.getCoordinateSequenceFactory().create(size, dim, measures);
         if (sequence.getDimension() != dim) {
-            throw new IllegalStateException(
-                "Provided CoordinateSequenceFactory does not support the required dimension. Requested "
-                    + header + ", returned " + sequence.getDimension());
+            throw new IllegalStateException("Provided CoordinateSequenceFactory does not support the required dimension. Requested " + header + ", returned " + sequence.getDimension());
         }
         if (measures != sequence.getMeasures()) {
-            throw new IllegalStateException("CoordinateSequenceFactory error: requested " + measures
-                + " measures, returned " + sequence.getMeasures());
+            throw new IllegalStateException("CoordinateSequenceFactory error: requested " + measures + " measures, returned " + sequence.getMeasures());
         }
         return sequence;
     }

@@ -9,63 +9,41 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.geomfunction;
 
 import org.locationtech.jts.geom.Geometry;
 
 public class GeometryFunctionInvocation {
 
-  private GeometryFunction function;
-  private Object[] args;
-  private Geometry target;
+    private GeometryFunction function;
 
-  public GeometryFunctionInvocation(GeometryFunction function, Geometry target, Object[] args) {
-    this.function = function;
-    this.target = target;
-    this.args = args;
-  }
+    private Object[] args;
 
-  public String getSignature() {
-    if (function == null)
-      return null;
-    String funArgs = toString(target);
-    if (args.length > 0) {
-      funArgs += ", " + toString(args);
+    private Geometry target;
+
+    public GeometryFunctionInvocation(GeometryFunction function, Geometry target, Object[] args) {
+        this.function = function;
+        this.target = target;
+        this.args = args;
     }
-    return function.getCategory() 
-        + "." + function.getName()
-        + "( " + funArgs + " )";
-  }
 
-  public GeometryFunction getFunction() {
-    return function;
-  }
-
-  public Object[] getArgs() {
-    return args;
-  }
-  
-  public static String toString(Object[] param)
-  {
-    if (param == null) return "";
-    
-    StringBuffer buf = new StringBuffer();
-    for (int i = 0; i < param.length; i++) {
-      if (i > 0) buf.append(", ");
-      buf.append(toString(param[i]));
+    public String getSignature() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return buf.toString();
-  }
 
-  public static String toString(Object o)
-  {
-    if (o == null) return "null";
-    if (o instanceof Geometry) {
-      Geometry g = (Geometry) o;
-      int npts = g.getNumPoints();
-      return g.getGeometryType() + "[" + npts + "]";
+    public GeometryFunction getFunction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return o.toString();
-  }
+
+    public Object[] getArgs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String toString(Object[] param) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String toString(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

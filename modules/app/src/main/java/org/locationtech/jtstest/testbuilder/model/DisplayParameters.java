@@ -14,38 +14,38 @@ package org.locationtech.jtstest.testbuilder.model;
 import org.locationtech.jtstest.testbuilder.AppConstants;
 
 public class DisplayParameters {
-  
-  protected static boolean showingGrid = true;
-  protected static boolean showingCoordinates = true;
-  protected static boolean isMagnifyingTopology = false;
-  protected static double topologyStretchSize = AppConstants.TOPO_STRETCH_VIEW_DIST;
 
-  public static boolean isShowingGrid() {
-    return showingGrid;
-  }
+    protected static boolean showingGrid = true;
 
-  public static void setShowingGrid(boolean show) {
-    showingGrid = show;
-  }
+    protected static boolean showingCoordinates = true;
 
-  public static boolean isRevealingTopology() {
-    return isMagnifyingTopology;
-  }
+    protected static boolean isMagnifyingTopology = false;
 
-  public static void setRevealingTopology(boolean show) {
-    isMagnifyingTopology = show;
-  }
+    protected static double topologyStretchSize = AppConstants.TOPO_STRETCH_VIEW_DIST;
 
-  public static void setTopologyStretchSize(double pixels) {
-    topologyStretchSize = pixels;
-  }
+    public static boolean isShowingGrid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static double getTopologyStretchSize() {
-    return topologyStretchSize;
-  }
+    public static void setShowingGrid(boolean show) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static int MAX_DISPLAY_POINTS = 2000;
+    public static boolean isRevealingTopology() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static void setRevealingTopology(boolean show) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static void setTopologyStretchSize(double pixels) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static double getTopologyStretchSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static int MAX_DISPLAY_POINTS = 2000;
 }

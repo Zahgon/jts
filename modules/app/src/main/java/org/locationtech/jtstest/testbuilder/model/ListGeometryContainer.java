@@ -9,49 +9,42 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.model;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 
 public class ListGeometryContainer implements GeometryContainer {
 
-  private List<Geometry> geomList = new ArrayList<Geometry>();
-  private Geometry cache;
+    private List<Geometry> geomList = new ArrayList<Geometry>();
 
-  public ListGeometryContainer() {
-  }
+    private Geometry cache;
 
-  public void add(Geometry geom) {
-    geomList.add(geom);
-    cache = null;
-  }
-
-  public void clear() {
-    cache = null;
-    geomList.clear();
-  }
-
-  public Geometry getGeometry() {
-    if ( cache == null ) {
-      cache = createCache(geomList);
+    public ListGeometryContainer() {
     }
-    return cache;
-  }
 
-  private static Geometry createCache(List<Geometry> geomList) {
-    if (geomList.size() == 0)
-      return null;
-    if ( geomList.size() == 1 ) {
-      return geomList.get(0);
+    public void add(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // TODO: use common TestBuilder factory
-    GeometryFactory geomFact = new GeometryFactory();
-    return geomFact.createGeometryCollection(GeometryFactory.toGeometryArray(geomList));
-  }
 
+    public void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Geometry createCache(List<Geometry> geomList) {
+        if (geomList.size() == 0)
+            return null;
+        if (geomList.size() == 1) {
+            return geomList.get(0);
+        }
+        // TODO: use common TestBuilder factory
+        GeometryFactory geomFact = new GeometryFactory();
+        return geomFact.createGeometryCollection(GeometryFactory.toGeometryArray(geomList));
+    }
 }

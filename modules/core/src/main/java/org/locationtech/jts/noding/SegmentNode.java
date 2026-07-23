@@ -12,7 +12,6 @@
 package org.locationtech.jts.noding;
 
 import java.io.PrintStream;
-
 import org.locationtech.jts.geom.Coordinate;
 
 /**
@@ -20,72 +19,49 @@ import org.locationtech.jts.geom.Coordinate;
  *
  * @version 1.7
  */
-public class SegmentNode
-    implements Comparable
-{
-  private final NodedSegmentString segString;
-  public final Coordinate coord;   // the point of intersection
-  public final int segmentIndex;   // the index of the containing line segment in the parent edge
-  private final int segmentOctant;
-  private final boolean isInterior;
+public class SegmentNode implements Comparable {
 
-  public SegmentNode(NodedSegmentString segString, Coordinate coord, int segmentIndex, int segmentOctant) {
-    this.segString = segString;
-    this.coord = coord.copy();
-    this.segmentIndex = segmentIndex;
-    this.segmentOctant = segmentOctant;
-    isInterior = ! coord.equals2D(segString.getCoordinate(segmentIndex));
-  }
+    private final NodedSegmentString segString;
 
-  /**
-   * Gets the {@link Coordinate} giving the location of this node.
-   * 
-   * @return the coordinate of the node
-   */
-  public Coordinate getCoordinate() 
-  {
-    return coord;
-  }
-  
-  public boolean isInterior() { return isInterior; }
+    // the point of intersection
+    public final Coordinate coord;
 
-  public boolean isEndPoint(int maxSegmentIndex)
-  {
-    if (segmentIndex == 0 && ! isInterior) return true;
-    if (segmentIndex == maxSegmentIndex) return true;
-    return false;
-  }
+    // the index of the containing line segment in the parent edge
+    public final int segmentIndex;
 
-  /**
-   * @return -1 this SegmentNode is located before the argument location;
-   * 0 this SegmentNode is at the argument location;
-   * 1 this SegmentNode is located after the argument location
-   */
-  public int compareTo(Object obj)
-  {
-    SegmentNode other = (SegmentNode) obj;
+    private final int segmentOctant;
 
-    if (segmentIndex < other.segmentIndex) return -1;
-    if (segmentIndex > other.segmentIndex) return 1;
+    private final boolean isInterior;
 
-    if (coord.equals2D(other.coord)) return 0;
+    public SegmentNode(NodedSegmentString segString, Coordinate coord, int segmentIndex, int segmentOctant) {
+        this.segString = segString;
+        this.coord = coord.copy();
+        this.segmentIndex = segmentIndex;
+        this.segmentOctant = segmentOctant;
+        isInterior = !coord.equals2D(segString.getCoordinate(segmentIndex));
+    }
 
-    // an exterior node is the segment start point, so always sorts first
-    // this guards against a robustness problem where the octants are not reliable
-    if (! isInterior) return -1;
-    if (! other.isInterior) return 1;
-    
-    return SegmentPointComparator.compare(segmentOctant, coord, other.coord);
-    //return segment.compareNodePosition(this, other);
-  }
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void print(PrintStream out)
-  {
-    out.print(coord);
-    out.print(" seg # = " + segmentIndex);
-  }
-  
-  public String toString() {
-    return segmentIndex + ":" + coord.toString();
-  }
+    public boolean isInterior() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isEndPoint(int maxSegmentIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int compareTo(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void print(PrintStream out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

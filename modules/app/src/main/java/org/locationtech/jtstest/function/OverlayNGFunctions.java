@@ -15,7 +15,6 @@ import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.SYMDIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.operation.overlayng.CoverageUnion;
 import org.locationtech.jts.operation.overlayng.OverlayNG;
@@ -24,50 +23,33 @@ import org.locationtech.jts.operation.union.UnionStrategy;
 import org.locationtech.jtstest.geomfunction.Metadata;
 
 public class OverlayNGFunctions {
-  
-  public static Geometry difference(Geometry a, Geometry b) {
-    return OverlayNG.overlay(a, b, DIFFERENCE );
-  }
 
-  public static Geometry differenceBA(Geometry a, Geometry b) {
-      return OverlayNG.overlay(b, a, DIFFERENCE );
-  }
+    public static Geometry difference(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry intersection(Geometry a, Geometry b) {
-    return OverlayNG.overlay(a, b, INTERSECTION );
-  }
+    public static Geometry differenceBA(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry symDifference(Geometry a, Geometry b) {
-    return OverlayNG.overlay(a, b, SYMDIFFERENCE );
-  }
+    public static Geometry intersection(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry union(Geometry a,
-      @Metadata(isRequired=false)
-      Geometry b) {
-    return OverlayNG.overlay(a, b, UNION );
-  }
+    public static Geometry symDifference(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry unaryUnion(Geometry a) {
-    UnionStrategy unionSRFun = new UnionStrategy() {
+    public static Geometry union(Geometry a, @Metadata(isRequired = false) Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      public Geometry union(Geometry g0, Geometry g1) {
-         return OverlayNG.overlay(g0, g1, UNION );
-      }
+    public static Geometry unaryUnion(Geometry a) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public boolean isFloatingPrecision() {
-        return true;
-      }
-      
-    };
-    UnaryUnionOp op = new UnaryUnionOp(a);
-    op.setUnionFunction(unionSRFun);
-    return op.union();
-  }
-  
-  @Metadata(description="Fast Union of a fully-noded coverage (polygons or lines)")
-  public static Geometry unionCoverage(Geometry geom) {
-    Geometry cov = OverlayNGSRFunctions.extractHomo(geom);
-    return CoverageUnion.union(cov);
-  }
+    @Metadata(description = "Fast Union of a fully-noded coverage (polygons or lines)")
+    public static Geometry unionCoverage(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,68 +19,48 @@ package org.locationtech.jts.util;
  */
 public class Stopwatch {
 
-  private long startTimestamp;
-  private long totalTime = 0;
-  private boolean isRunning = false;
+    private long startTimestamp;
 
-  public Stopwatch()
-  {
-    start();
-  }
+    private long totalTime = 0;
 
-  public void start()
-  {
-    if (isRunning) return;
-    startTimestamp = System.currentTimeMillis();
-    isRunning = true;
-  }
+    private boolean isRunning = false;
 
-  public long stop()
-  {
-    if (isRunning) {
-      updateTotalTime();
-      isRunning = false;
+    public Stopwatch() {
+        start();
     }
-    return totalTime;
-  }
 
-  public void reset()
-  {
-    totalTime = 0;
-    startTimestamp = System.currentTimeMillis();
-  }
+    public void start() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public long split()
-  {
-    if (isRunning)
-      updateTotalTime();
-    return totalTime;
-  }
+    public long stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private void updateTotalTime()
-  {
-    long endTimestamp = System.currentTimeMillis();
-    long elapsedTime = endTimestamp - startTimestamp;
-    startTimestamp = endTimestamp;
-    totalTime += elapsedTime;
-  }
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public long getTime()
-  {
-    updateTotalTime();
-    return totalTime;
-  }
+    public long split() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public String getTimeString()
-  {
-    long totalTime = getTime();
-    return getTimeString(totalTime);
-  }
+    private void updateTotalTime() {
+        long endTimestamp = System.currentTimeMillis();
+        long elapsedTime = endTimestamp - startTimestamp;
+        startTimestamp = endTimestamp;
+        totalTime += elapsedTime;
+    }
 
-  public static String getTimeString(long timeMillis) {
-    String totalTimeStr = timeMillis < 10000 
-        ? timeMillis + " ms" 
-        : (double) timeMillis / 1000.0 + " s";
-    return totalTimeStr;
-  }
+    public long getTime() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getTimeString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String getTimeString(long timeMillis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

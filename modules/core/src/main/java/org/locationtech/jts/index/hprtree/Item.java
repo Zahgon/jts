@@ -15,23 +15,24 @@ import org.locationtech.jts.geom.Envelope;
 
 public class Item {
 
-  private Envelope env;
-  private Object item;
+    private Envelope env;
 
-  public Item(Envelope env, Object item) {
-    this.env = env;
-    this.item = item;
-  }
+    private Object item;
 
-  public Envelope getEnvelope() {
-    return env;
-  }
-  
-  public Object getItem() {
-    return item;
-  }
-  
-  public String toString() {
-    return "Item: " + env.toString();
-  }
+    public Item(Envelope env, Object item) {
+        this.env = env;
+        this.item = item;
+    }
+
+    public Envelope getEnvelope() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object getItem() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

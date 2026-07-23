@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder;
 
 import java.awt.Component;
@@ -17,58 +16,44 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
-
 import org.locationtech.jts.geom.Coordinate;
 
+public class GeometryPopupMenu extends JPopupMenu {
 
-public class GeometryPopupMenu extends JPopupMenu 
-{
-  Coordinate clickCoord;
-  
-  public GeometryPopupMenu(){
-    initUI();
-  }
-  
-  private void initUI()
-  {
-    JMenuItem extractComponentItem = new JMenuItem("Extract Component");
-    extractComponentItem.addActionListener(
-          new ActionListener() {
+    Coordinate clickCoord;
+
+    public GeometryPopupMenu() {
+        initUI();
+    }
+
+    private void initUI() {
+        JMenuItem extractComponentItem = new JMenuItem("Extract Component");
+        extractComponentItem.addActionListener(new ActionListener() {
+
             public void actionPerformed(ActionEvent e) {
-              JTSTestBuilder.controller().extractComponentsToTestCase(clickCoord);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-          });
-    add(extractComponentItem);
-    
-    JMenuItem copyComponentItem = new JMenuItem("Copy Component");
-    copyComponentItem.addActionListener(
-          new ActionListener() {
+        });
+        add(extractComponentItem);
+        JMenuItem copyComponentItem = new JMenuItem("Copy Component");
+        copyComponentItem.addActionListener(new ActionListener() {
+
             public void actionPerformed(ActionEvent e) {
-              JTSTestBuilder.controller().copyComponentToClipboard(clickCoord);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-          });
-    add(copyComponentItem);
-    
-    JMenuItem infoItem = new JMenuItem("Info");
-    infoItem.addActionListener(
-          new ActionListener() {
+        });
+        add(copyComponentItem);
+        JMenuItem infoItem = new JMenuItem("Info");
+        infoItem.addActionListener(new ActionListener() {
+
             public void actionPerformed(ActionEvent e) {
-              JTSTestBuilder.controller().displayInfo(clickCoord);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-          });
-    add(infoItem);
-    
-  }
-  
-  /**
-   * Record model coordinate of click point for use in menu operations
-   */
-  public void show(Component invoker, int x, int y)
-  {
-    GeometryEditPanel editPanel = (GeometryEditPanel) invoker;
-    clickCoord = editPanel.getViewport().toModelCoordinate(new java.awt.Point(x, y));
-    super.show(invoker, x, y);
-  }
-  
+        });
+        add(infoItem);
+    }
+
+    public void show(Component invoker, int x, int y) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

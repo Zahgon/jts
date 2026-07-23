@@ -12,7 +12,6 @@
 package org.locationtech.jtstest.testbuilder.ui.tools;
 
 import java.awt.Cursor;
-
 import org.locationtech.jtstest.testbuilder.JTSTestBuilder;
 
 /**
@@ -20,22 +19,18 @@ import org.locationtech.jtstest.testbuilder.JTSTestBuilder;
  * @version 1.7
  */
 public class ExtractComponentTool extends BoxBandTool {
-  private static ExtractComponentTool singleton = null;
 
-  public static ExtractComponentTool getInstance() {
-    if (singleton == null)
-      singleton = new ExtractComponentTool();
-    return singleton;
-  }
+    private static ExtractComponentTool singleton = null;
 
-  private ExtractComponentTool() {
-    super(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
-  }
+    public static ExtractComponentTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  protected void gestureFinished() 
-  {  
-    boolean isSegments = isControlKeyDown();
-    JTSTestBuilder.controller().extractComponentsToTestCase(getBox(), isSegments);
-  }
+    private ExtractComponentTool() {
+        super(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
+    }
 
+    protected void gestureFinished() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

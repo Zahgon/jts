@@ -23,48 +23,35 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class LabelComponentsPanel extends JPanel {
-  
-  private double lblWeight = 0.1;
-  private Insets cellInsets = new Insets(2, 2, 2, 2);
-  private int rowIndex = 0;
-  
-  LabelComponentsPanel() {
-    setLayout(new GridBagLayout());
-    setAlignmentX(Component.LEFT_ALIGNMENT);
-  }
-  public void setCellInsets(Insets insets) {
-    cellInsets = insets;
-  }
-  
-  public JLabel label(String name) {
-    JLabel lbl = new JLabel(name);
-    return lbl;
-  }
-  
-  public void addRowInternal(String title, JComponent comp) {
-    JLabel lbl = new JLabel(title);
-    add(lbl, gbc(0, rowIndex, GridBagConstraints.EAST, lblWeight));
-    add(comp, gbc(1, rowIndex, GridBagConstraints.WEST, 1));
-    rowIndex ++;
-  }
 
-  public void addRow(String title, Object... comp) {
-    JPanel panel = new JPanel();
-    panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
-    for (Object o : comp) {
-      panel.add(Box.createRigidArea(new Dimension(2,0)));
-      JComponent c;
-      if (o instanceof String) {
-        c = label((String) o);
-      }
-      else {
-        c = (JComponent) o;
-      }
-      panel.add(c);
+    private double lblWeight = 0.1;
+
+    private Insets cellInsets = new Insets(2, 2, 2, 2);
+
+    private int rowIndex = 0;
+
+    LabelComponentsPanel() {
+        setLayout(new GridBagLayout());
+        setAlignmentX(Component.LEFT_ALIGNMENT);
     }
-    addRowInternal(title, panel);
-  }
-  /*
+
+    public void setCellInsets(Insets insets) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public JLabel label(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addRowInternal(String title, JComponent comp) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addRow(String title, Object... comp) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /*
   public void addRow(String title, JComponent c1, JComponent c2, JComponent c3) {
     JPanel panel = new JPanel();
     panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
@@ -74,16 +61,10 @@ public class LabelComponentsPanel extends JPanel {
     addRow(title, panel);
   }
   */
-  
-  private GridBagConstraints gbc(int x, int y, int align, double weightX) {
-    // TODO Auto-generated method stub
-    return new GridBagConstraints(x, y, 
-        1, 1, 
-        weightX, 1, //weights
-        align,
-        GridBagConstraints.NONE,
-        cellInsets,
-        0,
-        0);
-  }
+    private GridBagConstraints gbc(int x, int y, int align, double weightX) {
+        // TODO Auto-generated method stub
+        return new GridBagConstraints(x, y, 1, 1, //weights
+        weightX, //weights
+        1, align, GridBagConstraints.NONE, cellInsets, 0, 0);
+    }
 }

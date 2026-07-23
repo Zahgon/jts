@@ -12,41 +12,24 @@
 package org.locationtech.jts.index.chain;
 
 import org.locationtech.jts.geom.LineSegment;
+
 /**
  * The action for the internal iterator for performing
  * envelope select queries on a MonotoneChain
  *
  * @version 1.7
  */
-public class MonotoneChainSelectAction
-{
-  // these envelopes are used during the MonotoneChain search process
-  //Envelope tempEnv1 = new Envelope();
+public class MonotoneChainSelectAction {
 
-  LineSegment selectedSegment = new LineSegment();
+    // these envelopes are used during the MonotoneChain search process
+    //Envelope tempEnv1 = new Envelope();
+    LineSegment selectedSegment = new LineSegment();
 
-  /**
-   * This method is overridden 
-   * to process a segment 
-   * in the context of the parent chain.
-   * 
-   * @param mc the parent chain
-   * @param startIndex the index of the start vertex of the segment being processed
-   */
-  public void select(MonotoneChain mc, int startIndex)
-  {
-    mc.getLineSegment(startIndex, selectedSegment);
-    // call this routine in case select(segmenet) was overridden
-    select(selectedSegment);
-  }
+    public void select(MonotoneChain mc, int startIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * This is a convenience method which can be overridden to obtain the actual
-   * line segment which is selected.
-   * 
-   * @param seg
-   */
-  public void select(LineSegment seg)
-  {
-  }
+    public void select(LineSegment seg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

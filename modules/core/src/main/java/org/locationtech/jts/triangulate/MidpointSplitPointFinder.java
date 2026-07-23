@@ -9,9 +9,7 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.triangulate;
-
 
 import org.locationtech.jts.geom.Coordinate;
 
@@ -25,17 +23,12 @@ import org.locationtech.jts.geom.Coordinate;
  * <li>The point on the segment which is the same distance from an endpoint as the encroaching
  * point
  * </ul>
- * 
+ *
  * @author Martin Davis
  */
 public class MidpointSplitPointFinder implements ConstraintSplitPointFinder {
-    /**
-     * Gets the midpoint of the split segment
-     */
-    public Coordinate findSplitPoint(Segment seg, Coordinate encroachPt) {
-        Coordinate p0 = seg.getStart();
-        Coordinate p1 = seg.getEnd();
-        return new Coordinate((p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
-    }
 
+    public Coordinate findSplitPoint(Segment seg, Coordinate encroachPt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

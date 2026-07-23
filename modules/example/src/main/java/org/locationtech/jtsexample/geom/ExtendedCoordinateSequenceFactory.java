@@ -21,48 +21,31 @@ import org.locationtech.jts.geom.CoordinateSequenceFactory;
  *
  * @version 1.7
  */
-public class ExtendedCoordinateSequenceFactory
-    implements CoordinateSequenceFactory
-{
+public class ExtendedCoordinateSequenceFactory implements CoordinateSequenceFactory {
+
     private static ExtendedCoordinateSequenceFactory instance = new ExtendedCoordinateSequenceFactory();
 
     private ExtendedCoordinateSequenceFactory() {
     }
 
-    /**
-     * Returns the singleton instance of ExtendedCoordinateSequenceFactory
-     */
     public static ExtendedCoordinateSequenceFactory instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an ExtendedCoordinateSequence based on the given array -- the array is used
-     * directly if it is an instance of ExtendedCoordinate[]; otherwise it is
-     * copied.
-     */
     public CoordinateSequence create(Coordinate[] coordinates) {
-      return coordinates instanceof ExtendedCoordinate[]
-          ? new ExtendedCoordinateSequence((ExtendedCoordinate[]) coordinates)
-          : new ExtendedCoordinateSequence(coordinates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoordinateSequence create(CoordinateSequence coordSeq) {
-      return coordSeq instanceof ExtendedCoordinateSequence
-          ? new ExtendedCoordinateSequence((ExtendedCoordinateSequence) coordSeq)
-          : new ExtendedCoordinateSequence(coordSeq);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see org.locationtech.jts.geom.CoordinateSequenceFactory#create(int, int)
-     */
     public CoordinateSequence create(int size, int dimension) {
-      return new ExtendedCoordinateSequence(size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CoordinateSequence create(int size, int dimension, int measures)
-    {
-      return new ExtendedCoordinateSequence(size);
+    public CoordinateSequence create(int size, int dimension, int measures) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

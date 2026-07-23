@@ -29,118 +29,94 @@ package org.locationtech.jts.geom;
  *
  * @version 1.7
  */
-public class LinearRing extends LineString
-{
-  /**
-   * The minimum number of vertices allowed in a valid non-empty ring.
-   * Empty rings with 0 vertices are also valid.
-   */
-  public static final int MINIMUM_VALID_SIZE = 3;
+public class LinearRing extends LineString {
 
-  private static final long serialVersionUID = -4261142084085851829L;
+    /**
+     * The minimum number of vertices allowed in a valid non-empty ring.
+     * Empty rings with 0 vertices are also valid.
+     */
+    public static final int MINIMUM_VALID_SIZE = 3;
 
-  /**
-   * Constructs a <code>LinearRing</code> with the given points.
-   *
-   *@param  points          points forming a closed and simple linestring, or
-   *      <code>null</code> or an empty array to create the empty geometry.
-   *      This array must not contain <code>null</code> elements.
-   *
-   *@param  precisionModel  the specification of the grid of allowable points
-   *      for this <code>LinearRing</code>
-   *@param  SRID            the ID of the Spatial Reference System used by this
-   *      <code>LinearRing</code>
-   * @throws IllegalArgumentException if the ring is not closed, or has too few points
-   *
-   * @deprecated Use GeometryFactory instead
-   */
-  public LinearRing(Coordinate points[], PrecisionModel precisionModel,
-                    int SRID) {
-    this(points, new GeometryFactory(precisionModel, SRID));
-    validateConstruction();
-  }
+    private static final long serialVersionUID = -4261142084085851829L;
 
-  /**
-   * This method is ONLY used to avoid deprecation warnings.
-   * @param points
-   * @param factory
-   * @throws IllegalArgumentException if the ring is not closed, or has too few points
-   */
-  private LinearRing(Coordinate points[], GeometryFactory factory) {
-    this(factory.getCoordinateSequenceFactory().create(points), factory);
-  }
-
-
-  /**
-   * Constructs a <code>LinearRing</code> with the vertices
-   * specified by the given {@link CoordinateSequence}.
-   *
-   *@param  points  a sequence points forming a closed and simple linestring, or
-   *      <code>null</code> to create the empty geometry.
-   *
-   * @throws IllegalArgumentException if the ring is not closed, or has too few points
-   *
-   */
-  public LinearRing(CoordinateSequence points, GeometryFactory factory) {
-    super(points, factory);
-    validateConstruction();
-  }
-
-  private void validateConstruction() {
-    if (!isEmpty() && ! super.isClosed()) {
-      throw new IllegalArgumentException("Points of LinearRing do not form a closed linestring");
+    /**
+     *  Constructs a <code>LinearRing</code> with the given points.
+     *
+     * @param  points          points forming a closed and simple linestring, or
+     *       <code>null</code> or an empty array to create the empty geometry.
+     *       This array must not contain <code>null</code> elements.
+     *
+     * @param  precisionModel  the specification of the grid of allowable points
+     *       for this <code>LinearRing</code>
+     * @param  SRID            the ID of the Spatial Reference System used by this
+     *       <code>LinearRing</code>
+     *  @throws IllegalArgumentException if the ring is not closed, or has too few points
+     *
+     *  @deprecated Use GeometryFactory instead
+     */
+    public LinearRing(Coordinate[] points, PrecisionModel precisionModel, int SRID) {
+        this(points, new GeometryFactory(precisionModel, SRID));
+        validateConstruction();
     }
-    if (getCoordinateSequence().size() >= 1 && getCoordinateSequence().size() < MINIMUM_VALID_SIZE) {
-      throw new IllegalArgumentException("Invalid number of points in LinearRing (found "
-      		+ getCoordinateSequence().size() + " - must be 0 or >= " + MINIMUM_VALID_SIZE + ")");
+
+    /**
+     * This method is ONLY used to avoid deprecation warnings.
+     * @param points
+     * @param factory
+     * @throws IllegalArgumentException if the ring is not closed, or has too few points
+     */
+    private LinearRing(Coordinate[] points, GeometryFactory factory) {
+        this(factory.getCoordinateSequenceFactory().create(points), factory);
     }
-  }
 
-  /**
-   * Returns <code>Dimension.FALSE</code>, since by definition LinearRings do
-   * not have a boundary.
-   *
-   * @return Dimension.FALSE
-   */
-  public int getBoundaryDimension() {
-    return Dimension.FALSE;
-  }
-
-  /**
-   * Tests whether this ring is closed.
-   * Empty rings are closed by definition.
-   *
-   * @return true if this ring is closed
-   */
-  public boolean isClosed() {
-    if (isEmpty()) {
-    	// empty LinearRings are closed by definition
-      return true;
+    /**
+     *  Constructs a <code>LinearRing</code> with the vertices
+     *  specified by the given {@link CoordinateSequence}.
+     *
+     * @param  points  a sequence points forming a closed and simple linestring, or
+     *       <code>null</code> to create the empty geometry.
+     *
+     *  @throws IllegalArgumentException if the ring is not closed, or has too few points
+     */
+    public LinearRing(CoordinateSequence points, GeometryFactory factory) {
+        super(points, factory);
+        validateConstruction();
     }
-    return super.isClosed();
-  }
 
+    private void validateConstruction() {
+        if (!isEmpty() && !super.isClosed()) {
+            throw new IllegalArgumentException("Points of LinearRing do not form a closed linestring");
+        }
+        if (getCoordinateSequence().size() >= 1 && getCoordinateSequence().size() < MINIMUM_VALID_SIZE) {
+            throw new IllegalArgumentException("Invalid number of points in LinearRing (found " + getCoordinateSequence().size() + " - must be 0 or >= " + MINIMUM_VALID_SIZE + ")");
+        }
+    }
 
-  public String getGeometryType() {
-    return Geometry.TYPENAME_LINEARRING;
-  }
-  
-  protected int getTypeCode() {
-    return Geometry.TYPECODE_LINEARRING;
-  }
+    public int getBoundaryDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  protected LinearRing copyInternal() {
-    return new LinearRing(points.copy(), factory);
-  }
+    public boolean isClosed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public LinearRing reverse()
-  {
-    return (LinearRing) super.reverse();
-  }
+    public String getGeometryType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public LinearRing reverseInternal() {
-    CoordinateSequence seq = points.copy();
-    CoordinateSequences.reverse(seq);
-    return getFactory().createLinearRing(seq);
-  }
+    protected int getTypeCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected LinearRing copyInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LinearRing reverse() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LinearRing reverseInternal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

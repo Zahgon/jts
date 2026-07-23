@@ -24,193 +24,117 @@ import org.locationtech.jts.geom.Envelope;
  *
  * @version 1.7
  */
-public class ExtendedCoordinateSequence
-    implements CoordinateSequence
-{
-  public static ExtendedCoordinate[] copy(Coordinate[] coordinates)
-  {
-    ExtendedCoordinate[] copy = new ExtendedCoordinate[coordinates.length];
-    for (int i = 0; i < coordinates.length; i++) {
-      copy[i] = new ExtendedCoordinate(coordinates[i]);
-    }
-    return copy;
-  }
+public class ExtendedCoordinateSequence implements CoordinateSequence {
 
-  public static ExtendedCoordinate[] copy(CoordinateSequence coordSeq)
-  {
-    ExtendedCoordinate[] copy = new ExtendedCoordinate[coordSeq.size()];
-    for (int i = 0; i < coordSeq.size(); i++) {
-      copy[i] = new ExtendedCoordinate(coordSeq.getCoordinate(i));
-    }
-    return copy;
-  }
-
-  private ExtendedCoordinate[] coordinates;
-
-  /**
-   * Copy constructor -- simply aliases the input array, for better performance.
-   */
-  public ExtendedCoordinateSequence(ExtendedCoordinate[] coordinates) {
-    this.coordinates = coordinates;
-  }
-
-  /**
-   * Constructor that makes a copy of an array of Coordinates.
-   * Always makes a copy of the input array, since the actual class
-   * of the Coordinates in the input array may be different from ExtendedCoordinate.
-   */
-  public ExtendedCoordinateSequence(Coordinate[] copyCoords) {
-    coordinates = copy(copyCoords);
-  }
-
-  /**
-   * Constructor that makes a copy of a CoordinateSequence.
-   */
-  public ExtendedCoordinateSequence(CoordinateSequence coordSeq) {
-    coordinates = copy(coordSeq);
-  }
-
-  /**
-   * Constructs a sequence of a given size, populated
-   * with new {@link ExtendedCoordinate}s.
-   *
-   * @param size the size of the sequence to create
-   */
-  public ExtendedCoordinateSequence(int size) {
-    coordinates = new ExtendedCoordinate[size];
-    for (int i = 0; i < size; i++) {
-      coordinates[i] = new ExtendedCoordinate();
-    }
-  }
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getDimension()
-   */
-  public int getDimension() { return 4; }
-  
-  @Override
-  public int getMeasures()
-  {
-    return 1;
-  }
-  
-  @Override
-  public Coordinate createCoordinate()
-  {
-    return new ExtendedCoordinate();
-  }
-  
-  public Coordinate getCoordinate(int i) {
-    return coordinates[i];
-  }
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getX(int)
-   */
-  public Coordinate getCoordinateCopy(int index) {
-    return new Coordinate(coordinates[index]);
-  }
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getX(int)
-   */
-  public void getCoordinate(int index, Coordinate coord) {
-    coord.x = coordinates[index].x;
-    coord.y = coordinates[index].y;
-    coord.setZ( coordinates[index].getZ());
-    coord.setM( coordinates[index].getM());
-  }
-
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getX(int)
-   */
-  public double getX(int index) {
-      return coordinates[index].x;
-  }
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getY(int)
-   */
-  public double getY(int index) {
-      return coordinates[index].y;
-  }
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#getOrdinate(int, int)
-   */
-  public double getOrdinate(int index, int ordinateIndex)
-  {
-    switch (ordinateIndex) {
-      case CoordinateSequence.X:  return coordinates[index].x;
-      case CoordinateSequence.Y:  return coordinates[index].y;
-      case CoordinateSequence.Z:  return coordinates[index].getZ();
-      case CoordinateSequence.M:  return coordinates[index].getM();
-    }
-    return Double.NaN;
-  }
-
-  /**
-   * @see org.locationtech.jts.geom.CoordinateSequence#setOrdinate(int, int, double)
-   */
-  public void setOrdinate(int index, int ordinateIndex, double value)
-  {
-    switch (ordinateIndex) {
-      case CoordinateSequence.X:  
-        coordinates[index].x = value;
-        break;
-      case CoordinateSequence.Y:  
-        coordinates[index].y = value;
-        break;
-      case CoordinateSequence.Z:  
-        coordinates[index].setZ(value);
-        break;
-      case CoordinateSequence.M:  
-        coordinates[index].setM(value);
-        break;
-    }
-  }
-
-  /**
-   * @deprecated
-   */
-  public Object clone() {
-    return copy();
-  }
-  
-  public ExtendedCoordinateSequence copy() {
-	  ExtendedCoordinate[] cloneCoordinates = new ExtendedCoordinate[size()];
-    for (int i = 0; i < coordinates.length; i++) {
-      cloneCoordinates[i] = coordinates[i].copy();
+    public static ExtendedCoordinate[] copy(Coordinate[] coordinates) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return new ExtendedCoordinateSequence(cloneCoordinates);
-  }
-
-  public int size() {
-    return coordinates.length;
-  }
-
-  public Coordinate[] toCoordinateArray() {
-    return coordinates;
-  }
-
-  public Envelope expandEnvelope(Envelope env)
-  {
-    for (int i = 0; i < coordinates.length; i++ ) {
-      env.expandToInclude(coordinates[i]);
+    public static ExtendedCoordinate[] copy(CoordinateSequence coordSeq) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return env;
-  }
 
-  public String toString()
-  {
-    StringBuffer strBuf = new StringBuffer();
-    strBuf.append("ExtendedCoordinateSequence [");
-    for (int i = 0; i < coordinates.length; i++) {
-      if (i > 0) strBuf.append(", ");
-      strBuf.append(coordinates[i]);
+    private ExtendedCoordinate[] coordinates;
+
+    /**
+     * Copy constructor -- simply aliases the input array, for better performance.
+     */
+    public ExtendedCoordinateSequence(ExtendedCoordinate[] coordinates) {
+        this.coordinates = coordinates;
     }
-    strBuf.append("]");
-    return strBuf.toString();
-  }
+
+    /**
+     * Constructor that makes a copy of an array of Coordinates.
+     * Always makes a copy of the input array, since the actual class
+     * of the Coordinates in the input array may be different from ExtendedCoordinate.
+     */
+    public ExtendedCoordinateSequence(Coordinate[] copyCoords) {
+        coordinates = copy(copyCoords);
+    }
+
+    /**
+     * Constructor that makes a copy of a CoordinateSequence.
+     */
+    public ExtendedCoordinateSequence(CoordinateSequence coordSeq) {
+        coordinates = copy(coordSeq);
+    }
+
+    /**
+     * Constructs a sequence of a given size, populated
+     * with new {@link ExtendedCoordinate}s.
+     *
+     * @param size the size of the sequence to create
+     */
+    public ExtendedCoordinateSequence(int size) {
+        coordinates = new ExtendedCoordinate[size];
+        for (int i = 0; i < size; i++) {
+            coordinates[i] = new ExtendedCoordinate();
+        }
+    }
+
+    public int getDimension() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getMeasures() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Coordinate createCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinate(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinateCopy(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void getCoordinate(int index, Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getX(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getY(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getOrdinate(int index, int ordinateIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOrdinate(int index, int ordinateIndex, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object clone() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ExtendedCoordinateSequence copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate[] toCoordinateArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Envelope expandEnvelope(Envelope env) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

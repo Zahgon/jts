@@ -15,7 +15,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.List;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.io.ParseException;
@@ -24,7 +23,6 @@ import org.locationtech.jts.io.WKBReader;
 import org.locationtech.jts.io.WKTFileReader;
 import org.locationtech.jts.io.WKTReader;
 
-
 /**
  * Reads a {@link Geometry} from a string which is in either WKT, WKBHex
  * or GML format
@@ -32,87 +30,49 @@ import org.locationtech.jts.io.WKTReader;
  * @author Martin Davis
  * @version 1.7
  */
-public class MultiFormatBufferedReader
-{
-  public static List<Geometry> read(Reader reader, int limit, int offset, GeometryFactory geomFactory) throws Exception {
-    MultiFormatBufferedReader rdr = new MultiFormatBufferedReader(geomFactory);
-    rdr.setLimit(limit);
-    rdr.setOffset(offset);
-    return rdr.read(reader);
-  }
-  
-  private GeometryFactory geomFactory;
-  private int limit = -1;
-  private int offset = 0;
+public class MultiFormatBufferedReader {
 
-  public MultiFormatBufferedReader()
-  {
-    this(new GeometryFactory());
-  }
-
-  public MultiFormatBufferedReader(GeometryFactory geomFactory)
-  {
-    this.geomFactory = geomFactory;
-  }
-
-  /**
-   * Sets the maximum number of geometries to read.
-   * 
-   * @param limit the maximum number of geometries to read
-   */
-  public void setLimit(int limit)
-  {
-    this.limit = limit;
-  }
-  
-  /**
-   * Sets the number of geometries to skip before storing.
-   * 
-   * @param offset the number of geometries to skip
-   */
-  public void setOffset(int offset)
-  {
-    this.offset = offset;
-  }
-  
-  public List<Geometry> read(Reader reader)
-      throws ParseException, IOException
-  {
-    BufferedReader bufRdr = new BufferedReader(reader);
-    
-    bufRdr.mark(20);
-    char[] lookahead = new char[10];
-    bufRdr.read(lookahead, 0, 10);
-    bufRdr.reset();
-    
-    String laStr = new String(lookahead);
-    if (MultiFormatReader.isWKB(laStr)) {
-      return readWKBHex(bufRdr, geomFactory);
-    } 
-    else if (MultiFormatReader.isWKT(laStr)) {
-      return readWKT(bufRdr, geomFactory);
+    public static List<Geometry> read(Reader reader, int limit, int offset, GeometryFactory geomFactory) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    throw new ParseException("Unknown format of data: " + laStr);
-  }
-  
-  private List<Geometry> readWKBHex(Reader rdr, GeometryFactory geomFact)
-  throws ParseException, IOException 
-  {
-    WKBReader reader = new WKBReader(geomFact);
-    WKBHexFileReader fileReader = new WKBHexFileReader(rdr, reader);
-    if (limit >= 0) fileReader.setLimit(limit);
-    if (offset > 0) fileReader.setOffset(offset);
-    return fileReader.read();
-  }
 
-  public List<Geometry> readWKT(Reader rdr, GeometryFactory geomFact)
-  throws ParseException, IOException 
-  {
-    WKTReader reader = new WKTReader(geomFact);
-    WKTFileReader fileReader = new WKTFileReader(rdr, reader);
-    if (limit >= 0) fileReader.setLimit(limit);
-    if (offset > 0) fileReader.setOffset(offset);
-    return fileReader.read();
-  }
+    private GeometryFactory geomFactory;
 
+    private int limit = -1;
+
+    private int offset = 0;
+
+    public MultiFormatBufferedReader() {
+        this(new GeometryFactory());
+    }
+
+    public MultiFormatBufferedReader(GeometryFactory geomFactory) {
+        this.geomFactory = geomFactory;
+    }
+
+    public void setLimit(int limit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setOffset(int offset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Geometry> read(Reader reader) throws ParseException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private List<Geometry> readWKBHex(Reader rdr, GeometryFactory geomFact) throws ParseException, IOException {
+        WKBReader reader = new WKBReader(geomFact);
+        WKBHexFileReader fileReader = new WKBHexFileReader(rdr, reader);
+        if (limit >= 0)
+            fileReader.setLimit(limit);
+        if (offset > 0)
+            fileReader.setOffset(offset);
+        return fileReader.read();
+    }
+
+    public List<Geometry> readWKT(Reader rdr, GeometryFactory geomFact) throws ParseException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

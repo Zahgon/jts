@@ -17,17 +17,15 @@ import java.io.OutputStream;
 /**
  * An adapter to allow an {@link OutputStream} to be used as an {@link OutStream}
  */
-public class OutputStreamOutStream
-	implements OutStream
-{
-  private OutputStream os;
+public class OutputStreamOutStream implements OutStream {
 
-  public OutputStreamOutStream(OutputStream os)
-  {
-    this.os = os;
-  }
-  public void write(byte[] buf, int len) throws IOException
-  {
-    os.write(buf, 0, len);
-  }
+    private OutputStream os;
+
+    public OutputStreamOutStream(OutputStream os) {
+        this.os = os;
+    }
+
+    public void write(byte[] buf, int len) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

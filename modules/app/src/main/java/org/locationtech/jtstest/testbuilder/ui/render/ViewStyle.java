@@ -12,139 +12,146 @@
 package org.locationtech.jtstest.testbuilder.ui.render;
 
 import java.awt.Color;
-
 import org.locationtech.jtstest.testbuilder.AppColors;
 
 /**
  * Settings to configure the appearance of the Geometry View.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
 public class ViewStyle {
 
-  // the default values here are the ones shown in UI on app startup
-  
-  private boolean isGridEnabled = true;
-  
-  private boolean isLegendEnabled = false;
-  private boolean isLegendBorderEnabled = true;
-  private boolean isLegendStatsEnabled;
-  private boolean isLegendMetricsEnabled;
-  private Color legendFillClr = Color.WHITE;
-  
-  private boolean isTitleEnabled = false;
-  private boolean isTitleBorderEnabled = true;
-  private Color titleFillClr = Color.WHITE;
-  private String title = "";
-  
-  private Color clrBackground = AppColors.GEOM_VIEW_BACKGROUND;
+    // the default values here are the ones shown in UI on app startup
+    private boolean isGridEnabled = true;
 
-  private boolean isBorderEnabled;
-  private Color borderClr = Color.GRAY;
+    private boolean isLegendEnabled = false;
 
+    private boolean isLegendBorderEnabled = true;
 
-  public ViewStyle() {
-    
-  }
-  
-  public void setGridEnabled(boolean isEnabled) {
-    this.isGridEnabled = isEnabled;
-  }
-  
-  public boolean isGridEnabled() {
-    return isGridEnabled;
-  }
-  
-  public void setLegendEnabled(boolean isEnabled) {
-    this.isLegendEnabled = isEnabled;
-  }
-  
-  public boolean isLegendEnabled() {
-    return isLegendEnabled;
-  }
+    private boolean isLegendStatsEnabled;
 
-  public void setTitleEnabled(boolean isEnabled) {
-    this.isTitleEnabled = isEnabled;
-  }
-  
-  public boolean isTitleEnabled() {
-    return isTitleEnabled;
-  }
+    private boolean isLegendMetricsEnabled;
 
-  public void setTitle(String title) {
-    this.title = title;
-  }
-  
-  public String getTitle() {
-    return title;
-  }
+    private Color legendFillClr = Color.WHITE;
 
-  public void setBackground(Color clrBackground) {
-    this.clrBackground = clrBackground;
-  }
+    private boolean isTitleEnabled = false;
 
-  public Color getBackground() {
-    return clrBackground;
-  }
+    private boolean isTitleBorderEnabled = true;
 
-  public void setLegendBorderEnabled(boolean isEnabled) {
-    isLegendBorderEnabled = isEnabled;
-  }
+    private Color titleFillClr = Color.WHITE;
 
-  public boolean isLegendBorderEnabled() {
-    return isLegendBorderEnabled;
-  }
+    private String title = "";
 
-  public void setTitleBorderEnabled(boolean isEnabled) {
-    isTitleBorderEnabled = isEnabled;
-  }
+    private Color clrBackground = AppColors.GEOM_VIEW_BACKGROUND;
 
-  public Color getLegendFill() {
-    return legendFillClr;
-  }
-  public void setLegendFill(Color fillClr) {
-    legendFillClr = fillClr;
-  }
-  public boolean isTitleBorderEnabled() {
-    return isTitleBorderEnabled;
-  }
+    private boolean isBorderEnabled;
 
-  public void setTitleFill(Color fillClr) {
-    this.titleFillClr = fillClr;
-  }
-  public Color getTitleFill() {
-    return titleFillClr;
-  }
+    private Color borderClr = Color.GRAY;
 
-  public boolean isBorderEnabled() {
-    return isBorderEnabled;
-  }
-  public void setBorderEnabled(boolean isEnabled) {
-    isBorderEnabled = isEnabled;
-  }
+    public ViewStyle() {
+    }
 
-  public void setBorderColor(Color clr) {
-    borderClr = clr;
-  }
-  public Color getBorderColor() {
-    return borderClr;
-  }
+    public void setGridEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setLegendStatsEnabled(boolean isEabled) {
-    this.isLegendStatsEnabled = isEabled;
-  }
-  
-  public boolean isLegendStatsEnabled() {
-    return isLegendStatsEnabled;
-  }
+    public boolean isGridEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setLegendMetricsEnabled(boolean isEabled) {
-    this.isLegendMetricsEnabled = isEabled;
-  }
-  
-  public boolean isLegendMetricsEnabled() {
-    return isLegendMetricsEnabled;
-  }
+    public void setLegendEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public boolean isLegendEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTitleEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isTitleEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTitle(String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setBackground(Color clrBackground) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Color getBackground() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLegendBorderEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isLegendBorderEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTitleBorderEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Color getLegendFill() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLegendFill(Color fillClr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isTitleBorderEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setTitleFill(Color fillClr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Color getTitleFill() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isBorderEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setBorderEnabled(boolean isEnabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setBorderColor(Color clr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Color getBorderColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLegendStatsEnabled(boolean isEabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isLegendStatsEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLegendMetricsEnabled(boolean isEabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isLegendMetricsEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

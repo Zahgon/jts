@@ -12,7 +12,6 @@
 package org.locationtech.jtstest.testbuilder.event;
 
 import java.util.EventObject;
-
 import org.locationtech.jtstest.geomfunction.GeometryFunction;
 
 /**
@@ -22,6 +21,8 @@ public class GeometryFunctionEvent extends EventObject {
     public GeometryFunctionEvent(GeometryFunction source) {
         super(source);
     }
-    
-    public GeometryFunction getFunction() { return (GeometryFunction) getSource(); }
+
+    public GeometryFunction getFunction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

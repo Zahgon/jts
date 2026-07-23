@@ -9,12 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.linearref;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.CoordinateList;
 import org.locationtech.jts.geom.Geometry;
@@ -28,111 +26,56 @@ import org.locationtech.jts.geom.MultiLineString;
  *
  * @version 1.7
  */
-public class LinearGeometryBuilder
-{
-  private GeometryFactory geomFact;
-  private List lines = new ArrayList();
-  private CoordinateList coordList = null;
+public class LinearGeometryBuilder {
 
-  private boolean ignoreInvalidLines = false;
-  private boolean fixInvalidLines = false;
+    private GeometryFactory geomFact;
 
-  private Coordinate lastPt = null;
+    private List lines = new ArrayList();
 
-  public LinearGeometryBuilder(GeometryFactory geomFact) {
-    this.geomFact = geomFact;
-  }
+    private CoordinateList coordList = null;
 
-  /**
-   * Allows invalid lines to be ignored rather than causing Exceptions.
-   * An invalid line is one which has only one unique point.
-   *
-   * @param ignoreInvalidLines <code>true</code> if short lines are to be ignored
-   */
-  public void setIgnoreInvalidLines(boolean ignoreInvalidLines)
-  {
-    this.ignoreInvalidLines = ignoreInvalidLines;
-  }
+    private boolean ignoreInvalidLines = false;
 
-  /**
-   * Allows invalid lines to be ignored rather than causing Exceptions.
-   * An invalid line is one which has only one unique point.
-   *
-   * @param fixInvalidLines <code>true</code> if short lines are to be ignored
-   */
-  public void setFixInvalidLines(boolean fixInvalidLines)
-  {
-    this.fixInvalidLines = fixInvalidLines;
-  }
+    private boolean fixInvalidLines = false;
 
-  /**
-   * Adds a point to the current line.
-   *
-   * @param pt the Coordinate to add
-   */
-  public void add(Coordinate pt)
-  {
-    add(pt, true);
-  }
+    private Coordinate lastPt = null;
 
-  /**
-   * Adds a point to the current line.
-   *
-   * @param pt the Coordinate to add
-   */
-  public void add(Coordinate pt, boolean allowRepeatedPoints)
-  {
-    if (coordList == null)
-      coordList = new CoordinateList();
-    coordList.add(pt, allowRepeatedPoints);
-    lastPt = pt;
-  }
-
-  public Coordinate getLastCoordinate() { return lastPt; }
-
-  /**
-   * Terminate the current LineString.
-   */
-  public void endLine()
-  {
-    if (coordList == null) {
-      return;
-    }
-    if (ignoreInvalidLines && coordList.size() < 2) {
-      coordList = null;
-      return;
-    }
-    Coordinate[] rawPts = coordList.toCoordinateArray();
-    Coordinate[] pts = rawPts;
-    if (fixInvalidLines)
-      pts = validCoordinateSequence(rawPts);
-
-    coordList = null;
-    LineString line = null;
-    try {
-      line = geomFact.createLineString(pts);
-    }
-    catch (IllegalArgumentException ex) {
-      // exception is due to too few points in line.
-      // only propagate if not ignoring short lines
-      if (! ignoreInvalidLines)
-        throw ex;
+    public LinearGeometryBuilder(GeometryFactory geomFact) {
+        this.geomFact = geomFact;
     }
 
-    if (line != null) lines.add(line);
-  }
+    public void setIgnoreInvalidLines(boolean ignoreInvalidLines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private Coordinate[] validCoordinateSequence(Coordinate[] pts)
-  {
-    if (pts.length >= 2) return pts;
-    Coordinate[] validPts = new Coordinate[] { pts[0], pts[0]};
-    return validPts;
-  }
+    public void setFixInvalidLines(boolean fixInvalidLines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public Geometry getGeometry()
-  {
-    // end last line in case it was not done by user
-    endLine();
-    return geomFact.buildGeometry(lines);
-  }
+    public void add(Coordinate pt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void add(Coordinate pt, boolean allowRepeatedPoints) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getLastCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void endLine() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Coordinate[] validCoordinateSequence(Coordinate[] pts) {
+        if (pts.length >= 2)
+            return pts;
+        Coordinate[] validPts = new Coordinate[] { pts[0], pts[0] };
+        return validPts;
+    }
+
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

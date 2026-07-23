@@ -23,62 +23,84 @@ import org.locationtech.jts.util.Assert;
  */
 abstract public class GraphComponent {
 
-  protected Label label;
-  /**
-   * isInResult indicates if this component has already been included in the result
-   */
-  private boolean isInResult = false;
-  private boolean isCovered = false;
-  private boolean isCoveredSet = false;
-  private boolean isVisited = false;
+    protected Label label;
 
-  public GraphComponent() {
-  }
+    /**
+     * isInResult indicates if this component has already been included in the result
+     */
+    private boolean isInResult = false;
 
-  public GraphComponent(Label label) {
-    this.label = label;
-  }
+    private boolean isCovered = false;
 
-  public Label getLabel() { return label; }
-  public void setLabel(Label label) { this.label = label; }
-  public void setInResult(boolean isInResult) { this.isInResult = isInResult; }
-  public boolean isInResult() { return isInResult; }
-  public void setCovered(boolean isCovered)
-  {
-    this.isCovered = isCovered;
-    this.isCoveredSet = true;
-  }
-  public boolean isCovered()    { return isCovered; }
-  public boolean isCoveredSet() { return isCoveredSet; }
-  public boolean isVisited() { return isVisited; }
-  public void setVisited(boolean isVisited) { this.isVisited = isVisited; }
-  /**
-   * @return a coordinate in this component (or null, if there are none)
-   */
-  abstract public Coordinate getCoordinate();
-  /**
-   * Compute the contribution to an IM for this component.
-   *
-   * @param im Intersection matrix
-   */
-  abstract protected void computeIM(IntersectionMatrix im);
-  /**
-   * An isolated component is one that does not intersect or touch any other
-   * component.  This is the case if the label has valid locations for
-   * only a single Geometry.
-   *
-   * @return true if this component is isolated
-   */
-  abstract public boolean isIsolated();
-  /**
-   * Update the IM with the contribution for this component.
-   * A component only contributes if it has a labelling for both parent geometries
-   * @param im Intersection matrix
-   */
-  public void updateIM(IntersectionMatrix im)
-  {
-    Assert.isTrue(label.getGeometryCount() >= 2, "found partial label");
-    computeIM(im);
-  }
+    private boolean isCoveredSet = false;
 
+    private boolean isVisited = false;
+
+    public GraphComponent() {
+    }
+
+    public GraphComponent(Label label) {
+        this.label = label;
+    }
+
+    public Label getLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLabel(Label label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setInResult(boolean isInResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isInResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setCovered(boolean isCovered) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isCovered() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isCoveredSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isVisited() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setVisited(boolean isVisited) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * @return a coordinate in this component (or null, if there are none)
+     */
+    abstract public Coordinate getCoordinate();
+
+    /**
+     * Compute the contribution to an IM for this component.
+     *
+     * @param im Intersection matrix
+     */
+    abstract protected void computeIM(IntersectionMatrix im);
+
+    /**
+     * An isolated component is one that does not intersect or touch any other
+     * component.  This is the case if the label has valid locations for
+     * only a single Geometry.
+     *
+     * @return true if this component is isolated
+     */
+    abstract public boolean isIsolated();
+
+    public void updateIM(IntersectionMatrix im) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

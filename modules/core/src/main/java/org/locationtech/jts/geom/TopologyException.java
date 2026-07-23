@@ -16,29 +16,26 @@ package org.locationtech.jts.geom;
  *
  * @version 1.7
  */
-public class TopologyException
-  extends RuntimeException
-{
-  private static String msgWithCoord(String msg, Coordinate pt)
-  {
-    if (pt != null)
-      return msg + " [ " + pt + " ]";
-    return msg;
-  }
+public class TopologyException extends RuntimeException {
 
-  private Coordinate pt = null;
+    private static String msgWithCoord(String msg, Coordinate pt) {
+        if (pt != null)
+            return msg + " [ " + pt + " ]";
+        return msg;
+    }
 
-  public TopologyException(String msg)
-  {
-    super(msg);
-  }
+    private Coordinate pt = null;
 
-  public TopologyException(String msg, Coordinate pt)
-  {
-    super(msgWithCoord(msg, pt));
-    this.pt = new Coordinate(pt);
-  }
+    public TopologyException(String msg) {
+        super(msg);
+    }
 
-  public Coordinate getCoordinate() { return pt; }
+    public TopologyException(String msg, Coordinate pt) {
+        super(msgWithCoord(msg, pt));
+        this.pt = new Coordinate(pt);
+    }
 
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

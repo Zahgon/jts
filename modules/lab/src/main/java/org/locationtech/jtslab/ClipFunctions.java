@@ -17,30 +17,20 @@ import org.locationtech.jts.geom.PrecisionModel;
 import org.locationtech.jtslab.clip.RectangleClipPolygon;
 
 public class ClipFunctions {
-  
-  public static Geometry clipPoly(Geometry geom, Geometry rectangle) {
-    return RectangleClipPolygon.clip(geom, rectangle);
-  }
 
-  public static Geometry clipPolyPrecise(Geometry geom, Geometry rectangle, double scaleFactor) {
-    return RectangleClipPolygon.clip(geom, rectangle, new PrecisionModel(scaleFactor));
-  }
-  
-  public static Geometry clipByIntersection(Geometry geom, Geometry rectangle) {
-    // short-circuit check
-    Envelope rectEnv = rectangle.getEnvelopeInternal();
-    if (rectEnv.contains(geom.getEnvelopeInternal())) return geom.copy();
-    
-    return rectangle.intersection(geom);
-  }
-  
-  public static Geometry clipByIntersectionOpt(Geometry geom, Geometry rectangle) {
-    // short-circuit check
-    Envelope rectEnv = rectangle.getEnvelopeInternal();
-    if (rectEnv.contains(geom.getEnvelopeInternal())) return geom.copy();
-    if (! rectangle.intersects(geom)) return null;
-    return rectangle.intersection(geom);
-  }
+    public static Geometry clipPoly(Geometry geom, Geometry rectangle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static Geometry clipPolyPrecise(Geometry geom, Geometry rectangle, double scaleFactor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static Geometry clipByIntersection(Geometry geom, Geometry rectangle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry clipByIntersectionOpt(Geometry geom, Geometry rectangle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

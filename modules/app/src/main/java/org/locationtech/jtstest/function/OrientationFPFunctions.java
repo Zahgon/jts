@@ -16,26 +16,20 @@ import org.locationtech.jts.geom.Geometry;
 
 public class OrientationFPFunctions {
 
-  public static int orientationIndex(Geometry segment, Geometry ptGeom) {
-    if (segment.getNumPoints() != 2 || ptGeom.getNumPoints() != 1) {
-      throw new IllegalArgumentException("A must have two points and B must have one");
+    public static int orientationIndex(Geometry segment, Geometry ptGeom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    Coordinate[] segPt = segment.getCoordinates();
-    
-    Coordinate p = ptGeom.getCoordinate();
-    int index = orientationIndex(segPt[0], segPt[1], p);
-    return index;
-  }
 
-  private static int orientationIndex(Coordinate p1, Coordinate p2, Coordinate q)
-  {
+    private static int orientationIndex(Coordinate p1, Coordinate p2, Coordinate q) {
         double dx1 = p2.x - p1.x;
         double dy1 = p2.y - p1.y;
         double dx2 = q.x - p2.x;
         double dy2 = q.y - p2.y;
-        double det = dx1*dy2 - dx2*dy1;
-        if (det > 0.0) return 1;
-        if (det < 0.0) return -1;
+        double det = dx1 * dy2 - dx2 * dy1;
+        if (det > 0.0)
+            return 1;
+        if (det < 0.0)
+            return -1;
         return 0;
-  }
+    }
 }

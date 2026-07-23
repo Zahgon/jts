@@ -15,36 +15,34 @@ import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.SYMDIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.operation.overlayng.OverlayNG;
 
 public class OverlayNGStrictFunctions {
-  
-  public static Geometry difference(Geometry a, Geometry b) {
-    return overlay(a, b, DIFFERENCE );
-  }
 
-  public static Geometry differenceBA(Geometry a, Geometry b) {
-      return overlay(b, a, DIFFERENCE );
-  }
+    public static Geometry difference(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry intersection(Geometry a, Geometry b) {
-    return overlay(a, b, INTERSECTION );
-  }
+    public static Geometry differenceBA(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry symDifference(Geometry a, Geometry b) {
-    return overlay(a, b, SYMDIFFERENCE );
-  }
+    public static Geometry intersection(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry union(Geometry a, Geometry b) {
-    return overlay(a, b, UNION );
-  }
+    public static Geometry symDifference(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private static Geometry overlay(Geometry a, Geometry b, int opCode) {
-    OverlayNG overlay = new OverlayNG(a, b, opCode );
-    overlay.setStrictMode(true);
-    return overlay.getResult();
+    public static Geometry union(Geometry a, Geometry b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  }
+    private static Geometry overlay(Geometry a, Geometry b, int opCode) {
+        OverlayNG overlay = new OverlayNG(a, b, opCode);
+        overlay.setStrictMode(true);
+        return overlay.getResult();
+    }
 }

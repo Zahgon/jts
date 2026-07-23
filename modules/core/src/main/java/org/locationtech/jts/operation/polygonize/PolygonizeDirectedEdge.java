@@ -22,71 +22,54 @@ import org.locationtech.jts.planargraph.Node;
  *
  * @version 1.7
  */
-class PolygonizeDirectedEdge
-    extends DirectedEdge
-{
+class PolygonizeDirectedEdge extends DirectedEdge {
 
-  private EdgeRing edgeRing = null;
-  private PolygonizeDirectedEdge next = null;
-  private long label = -1;
+    private EdgeRing edgeRing = null;
 
-  /**
-   * Constructs a directed edge connecting the <code>from</code> node to the
-   * <code>to</code> node.
-   *
-   * @param directionPt
-   *                  specifies this DirectedEdge's direction (given by an imaginary
-   *                  line from the <code>from</code> node to <code>directionPt</code>)
-   * @param edgeDirection
-   *                  whether this DirectedEdge's direction is the same as or
-   *                  opposite to that of the parent Edge (if any)
-   */
-  public PolygonizeDirectedEdge(Node from, Node to, Coordinate directionPt,
-      boolean edgeDirection)
-  {
-    super(from, to, directionPt, edgeDirection);
-  }
+    private PolygonizeDirectedEdge next = null;
 
-  /**
-   * Returns the identifier attached to this directed edge.
-   */
-  public long getLabel() { return label; }
-  /**
-   * Attaches an identifier to this directed edge.
-   */
-  public void setLabel(long label) { this.label = label; }
-  /**
-   * Returns the next directed edge in the EdgeRing that this directed edge is a member
-   * of.
-   */
-  public PolygonizeDirectedEdge getNext()  {    return next;  }
-  /**
-   * Sets the next directed edge in the EdgeRing that this directed edge is a member
-   * of.
-   */
-  public void setNext(PolygonizeDirectedEdge next)  {   this.next = next;  }
-  /**
-   * Returns the ring of directed edges that this directed edge is
-   * a member of, or null if the ring has not been set.
-   * @see #setRing(EdgeRing)
-   */
-  public boolean isInRing() { return edgeRing != null; }
-  /**
-   * Sets the ring of directed edges that this directed edge is
-   * a member of.
-   */
-  public void setRing(EdgeRing edgeRing)
-  {
-      this.edgeRing = edgeRing;
-  }
-  /**
-   * Gets the {@link EdgeRing} this edge is a member of.
-   * 
-   * @return an edge ring
-   */
-  public EdgeRing getRing() 
-  {
-    return this.edgeRing;
-  }
+    private long label = -1;
 
+    /**
+     * Constructs a directed edge connecting the <code>from</code> node to the
+     * <code>to</code> node.
+     *
+     * @param directionPt
+     *                  specifies this DirectedEdge's direction (given by an imaginary
+     *                  line from the <code>from</code> node to <code>directionPt</code>)
+     * @param edgeDirection
+     *                  whether this DirectedEdge's direction is the same as or
+     *                  opposite to that of the parent Edge (if any)
+     */
+    public PolygonizeDirectedEdge(Node from, Node to, Coordinate directionPt, boolean edgeDirection) {
+        super(from, to, directionPt, edgeDirection);
+    }
+
+    public long getLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setLabel(long label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public PolygonizeDirectedEdge getNext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setNext(PolygonizeDirectedEdge next) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isInRing() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setRing(EdgeRing edgeRing) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public EdgeRing getRing() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

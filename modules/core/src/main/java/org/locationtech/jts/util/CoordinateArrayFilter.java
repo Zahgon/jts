@@ -16,36 +16,32 @@ import org.locationtech.jts.geom.CoordinateFilter;
 import org.locationtech.jts.geom.Geometry;
 
 /**
- *  A {@link CoordinateFilter} that creates an array containing every
- *  coordinate in a {@link Geometry}.
+ *   A {@link CoordinateFilter} that creates an array containing every
+ *   coordinate in a {@link Geometry}.
  *
- *@version 1.7
+ * @version 1.7
  */
 public class CoordinateArrayFilter implements CoordinateFilter {
-  Coordinate[] pts = null;
-  int n = 0;
 
-  /**
-   *  Constructs a <code>CoordinateArrayFilter</code>.
-   *
-   *@param  size  the number of points that the <code>CoordinateArrayFilter</code>
-   *      will collect
-   */
-  public CoordinateArrayFilter(int size) {
-    pts = new Coordinate[size];
-  }
+    Coordinate[] pts = null;
 
-  /**
-   *  Returns the gathered <code>Coordinate</code>s.
-   *
-   *@return    the <code>Coordinate</code>s collected by this <code>CoordinateArrayFilter</code>
-   */
-  public Coordinate[] getCoordinates() {
-    return pts;
-  }
+    int n = 0;
 
-  public void filter(Coordinate coord) {
-    pts[n++] = coord;
-  }
+    /**
+     *   Constructs a <code>CoordinateArrayFilter</code>.
+     *
+     * @param  size  the number of points that the <code>CoordinateArrayFilter</code>
+     *       will collect
+     */
+    public CoordinateArrayFilter(int size) {
+        pts = new Coordinate[size];
+    }
+
+    public Coordinate[] getCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void filter(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

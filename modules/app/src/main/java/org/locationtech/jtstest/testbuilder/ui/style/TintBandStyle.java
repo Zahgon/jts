@@ -9,12 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.ui.style;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jts.geom.TopologyException;
@@ -23,41 +21,30 @@ import org.locationtech.jts.operation.overlayng.OverlayNGRobust;
 import org.locationtech.jtstest.testbuilder.ui.Viewport;
 import org.locationtech.jtstest.testbuilder.ui.render.GeometryPainter;
 
-
 /**
  * WIP
- * 
- * Idea: draw inside buffer instead of band - avoids need for different op.
- * 
- * @author mdavis
  *
+ * Idea: draw inside buffer instead of band - avoids need for different op.
+ *
+ * @author mdavis
  */
-public class TintBandStyle implements Style
-{
-  private static final Color TINT_BAND_SHADE = new Color(255,255,255, 100);
+public class TintBandStyle implements Style {
 
-  public TintBandStyle() {
-  }
+    private static final Color TINT_BAND_SHADE = new Color(255, 255, 255, 100);
 
-  public void paint(Geometry geom, Viewport viewport, Graphics2D g2d)
-  {
-    if (! (geom instanceof Polygon)) 
-      return;
-    
-    Geometry band = computeBand((Polygon) geom, 10);
-    if (band == null)
-      return;
-    GeometryPainter.paint(band, viewport, g2d, null, TINT_BAND_SHADE);
-  }
-  
-  private Geometry computeBand(Polygon poly, double dist) {
-    try {
-      Geometry insideBuffer = poly.buffer(-dist);
-      return OverlayNGRobust.overlay(poly, insideBuffer, OverlayNG.DIFFERENCE);
+    public TintBandStyle() {
     }
-    catch (TopologyException ex) {
-      return null;
-    }
-  }
 
+    public void paint(Geometry geom, Viewport viewport, Graphics2D g2d) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Geometry computeBand(Polygon poly, double dist) {
+        try {
+            Geometry insideBuffer = poly.buffer(-dist);
+            return OverlayNGRobust.overlay(poly, insideBuffer, OverlayNG.DIFFERENCE);
+        } catch (TopologyException ex) {
+            return null;
+        }
+    }
 }

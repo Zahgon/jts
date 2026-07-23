@@ -20,17 +20,21 @@ import java.io.Serializable;
  * @version 1.7
  */
 public class ItemBoundable implements Boundable, Serializable {
-  private Object bounds;
-  private Object item;
 
-  public ItemBoundable(Object bounds, Object item) {
-    this.bounds = bounds;
-    this.item = item;
-  }
+    private Object bounds;
 
-  public Object getBounds() {
-    return bounds;
-  }
+    private Object item;
 
-  public Object getItem() { return item; }
+    public ItemBoundable(Object bounds, Object item) {
+        this.bounds = bounds;
+        this.item = item;
+    }
+
+    public Object getBounds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Object getItem() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

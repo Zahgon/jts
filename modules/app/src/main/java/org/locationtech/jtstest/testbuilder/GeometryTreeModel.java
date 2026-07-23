@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder;
 
 import java.text.DecimalFormat;
@@ -22,7 +21,6 @@ import javax.swing.ImageIcon;
 import javax.swing.event.TreeModelListener;
 import javax.swing.tree.TreeModel;
 import javax.swing.tree.TreePath;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
@@ -34,558 +32,428 @@ import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jtstest.testbuilder.geom.GeometryUtil;
 
+public class GeometryTreeModel implements TreeModel {
 
-public class GeometryTreeModel implements TreeModel
-{
-  public static Comparator<GeometricObjectNode> SORT_AREA_ASC = new AreaComparator(false);
-  public static Comparator<GeometricObjectNode> SORT_AREA_DESC = new AreaComparator(true);
-  public static Comparator<GeometricObjectNode> SORT_LEN_ASC = new LengthComparator(false);
-  public static Comparator<GeometricObjectNode> SORT_LEN_DESC = new LengthComparator(true);
-  public static Comparator<GeometricObjectNode> SORT_NUMPTS_ASC = new NumPointsComparator(false);
-  public static Comparator<GeometricObjectNode> SORT_NUMPTS_DESC = new NumPointsComparator(true);
-  
-  private Vector<TreeModelListener> treeModelListeners = new Vector<TreeModelListener>();
+    public static Comparator<GeometricObjectNode> SORT_AREA_ASC = new AreaComparator(false);
 
-  private GeometricObjectNode rootGeom;
+    public static Comparator<GeometricObjectNode> SORT_AREA_DESC = new AreaComparator(true);
 
-  public GeometryTreeModel(Geometry geom, int source, Comparator comp)
-  {
-    rootGeom = GeometryNode.create(geom, new GeometryContext(source, comp));
-  }
+    public static Comparator<GeometricObjectNode> SORT_LEN_ASC = new LengthComparator(false);
 
-  // ////////////// TreeModel interface implementation ///////////////////////
+    public static Comparator<GeometricObjectNode> SORT_LEN_DESC = new LengthComparator(true);
 
-  /**
-   * Adds a listener for the TreeModelEvent posted after the tree changes.
-   */
-  public void addTreeModelListener(TreeModelListener l)
-  {
-    treeModelListeners.addElement(l);
-  }
+    public static Comparator<GeometricObjectNode> SORT_NUMPTS_ASC = new NumPointsComparator(false);
 
-  /**
-   * Returns the child of parent at index index in the parent's child array.
-   */
-  public Object getChild(Object parent, int index)
-  {
-    GeometricObjectNode gn = (GeometricObjectNode) parent;
-    return gn.getChildAt(index);
-  }
+    public static Comparator<GeometricObjectNode> SORT_NUMPTS_DESC = new NumPointsComparator(true);
 
-  /**
-   * Returns the number of children of parent.
-   */
-  public int getChildCount(Object parent)
-  {
-    GeometricObjectNode gn = (GeometricObjectNode) parent;
-    return gn.getChildCount();
-  }
+    private Vector<TreeModelListener> treeModelListeners = new Vector<TreeModelListener>();
 
-  /**
-   * Returns the index of child in parent.
-   */
-  public int getIndexOfChild(Object parent, Object child)
-  {
-    GeometricObjectNode gn = (GeometricObjectNode) parent;
-    return gn.getIndexOfChild((GeometricObjectNode) child);
-  }
+    private GeometricObjectNode rootGeom;
 
-  /**
-   * Returns the root of the tree.
-   */
-  public Object getRoot()
-  {
-    return rootGeom;
-  }
-
-  /**
-   * Returns true if node is a leaf.
-   */
-  public boolean isLeaf(Object node)
-  {
-    GeometricObjectNode gn = (GeometricObjectNode) node;
-    return gn.isLeaf();
-  }
-
-  /**
-   * Removes a listener previously added with addTreeModelListener().
-   */
-  public void removeTreeModelListener(TreeModelListener l)
-  {
-    treeModelListeners.removeElement(l);
-  }
-
-  /**
-   * Messaged when the user has altered the value for the item identified by
-   * path to newValue. Not used by this model.
-   */
-  public void valueForPathChanged(TreePath path, Object newValue)
-  {
-    System.out
-        .println("*** valueForPathChanged : " + path + " --> " + newValue);
-  }
-  
-  public static class AreaComparator implements Comparator<GeometricObjectNode> {
-
-    private int dirFactor;
-
-    public AreaComparator(boolean direction) {
-      this.dirFactor = direction ? 1 : -1;
+    public GeometryTreeModel(Geometry geom, int source, Comparator comp) {
+        rootGeom = GeometryNode.create(geom, new GeometryContext(source, comp));
     }
-    
-    @Override
-    public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
-      double area1 = o1.getGeometry().getArea();
-      double area2 = o2.getGeometry().getArea();
-      return dirFactor * Double.compare(area1, area2);
-    }
-  }
-  public static class LengthComparator implements Comparator<GeometricObjectNode> {
 
-    private int dirFactor;
+    // ////////////// TreeModel interface implementation ///////////////////////
+    public void addTreeModelListener(TreeModelListener l) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public LengthComparator(boolean direction) {
-      this.dirFactor = direction ? 1 : -1;
+    public Object getChild(Object parent, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    @Override
-    public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
-      double area1 = o1.getGeometry().getLength();
-      double area2 = o2.getGeometry().getLength();
-      return dirFactor * Double.compare(area1, area2);
-    }
-  }
-  public static class NumPointsComparator implements Comparator<GeometricObjectNode> {
 
-    private int dirFactor;
+    public int getChildCount(Object parent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public NumPointsComparator(boolean direction) {
-      this.dirFactor = direction ? 1 : -1;
+    public int getIndexOfChild(Object parent, Object child) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    @Override
-    public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
-      int num1 = o1.getGeometry().getNumPoints();
-      int num2 = o2.getGeometry().getNumPoints();
-      return dirFactor * Integer.compare(num1, num2);
+
+    public Object getRoot() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    public boolean isLeaf(Object node) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void removeTreeModelListener(TreeModelListener l) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void valueForPathChanged(TreePath path, Object newValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static class AreaComparator implements Comparator<GeometricObjectNode> {
+
+        private int dirFactor;
+
+        public AreaComparator(boolean direction) {
+            this.dirFactor = direction ? 1 : -1;
+        }
+
+        @Override
+        public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    public static class LengthComparator implements Comparator<GeometricObjectNode> {
+
+        private int dirFactor;
+
+        public LengthComparator(boolean direction) {
+            this.dirFactor = direction ? 1 : -1;
+        }
+
+        @Override
+        public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    public static class NumPointsComparator implements Comparator<GeometricObjectNode> {
+
+        private int dirFactor;
+
+        public NumPointsComparator(boolean direction) {
+            this.dirFactor = direction ? 1 : -1;
+        }
+
+        @Override
+        public int compare(GeometricObjectNode o1, GeometricObjectNode o2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }
 
-abstract class GeometricObjectNode
-{
-  protected static String indexString(int index)
-  {
-    return "[" + index + "]";
-  }
+abstract class GeometricObjectNode {
 
-  protected static String sizeString(int size)
-  {
-    return "(" + size + ")";
-  }
-
-  protected int index = -1;
-
-  protected String text = "";;
-
-  public GeometricObjectNode(String text)
-  {
-    this.text = text;
-  }
-
-  public void setIndex(int index)
-  {
-    this.index = index;
-  }
-
-  public String getText()
-  {
-    if (index >= 0) {
-      return indexString(index) + " " + text;
+    protected static String indexString(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return text;
-  }
-  
-  public abstract ImageIcon getIcon();
-  
-  public abstract Geometry getGeometry();
 
-  public abstract boolean isLeaf();
+    protected static String sizeString(int size) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public abstract GeometricObjectNode getChildAt(int index);
+    protected int index = -1;
 
-  public abstract int getChildCount();
+    protected String text = "";
 
-  public abstract int getIndexOfChild(GeometricObjectNode child);
+    public GeometricObjectNode(String text) {
+        this.text = text;
+    }
 
+    public void setIndex(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public abstract ImageIcon getIcon();
+
+    public abstract Geometry getGeometry();
+
+    public abstract boolean isLeaf();
+
+    public abstract GeometricObjectNode getChildAt(int index);
+
+    public abstract int getChildCount();
+
+    public abstract int getIndexOfChild(GeometricObjectNode child);
 }
 
 class GeometryContext {
-  int source = 0;
-  private Comparator comp;
-  
-  GeometryContext(int source) {
-    this.source = source;
-  }
 
-  public GeometryContext(int source, Comparator comp) {
-    this.source = source;
-    this.comp = comp;
-  }
-  
-  public Comparator getComparator() {
-    return comp;
-  }
+    int source = 0;
 
-  public boolean isSorted() {
-    return comp != null;
-  }
+    private Comparator comp;
+
+    GeometryContext(int source) {
+        this.source = source;
+    }
+
+    public GeometryContext(int source, Comparator comp) {
+        this.source = source;
+        this.comp = comp;
+    }
+
+    public Comparator getComparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isSorted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
-abstract class GeometryNode extends GeometricObjectNode
-{
-  public static GeometryNode create(Geometry geom, GeometryContext context)
-  {
-    if (geom instanceof GeometryCollection)
-      return new GeometryCollectionNode((GeometryCollection) geom, context);
-    if (geom instanceof Polygon)
-      return new PolygonNode((Polygon) geom, context);
-    if (geom instanceof LineString)
-      return new LineStringNode((LineString) geom, context);
-    if (geom instanceof LinearRing)
-      return new LinearRingNode((LinearRing) geom, context);
-    if (geom instanceof Point)
-      return new PointNode((Point) geom, context);
-    return null;
-  }
+abstract class GeometryNode extends GeometricObjectNode {
 
-  protected GeometryContext context;
-  private boolean isLeaf;
-  protected List<GeometricObjectNode> children = null;
-
-  public GeometryNode(Geometry geom, GeometryContext context)
-  {
-    this(geom, 0, null, context);
-  }
-
-  public GeometryNode(Geometry geom, int size, String tag, GeometryContext context)
-  {
-    super(geometryText(geom, size, tag));
-    this.context = context;
-    if (geom.isEmpty()) {
-      isLeaf = true;
+    public static GeometryNode create(Geometry geom, GeometryContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private static String geometryText(Geometry geom, int size, String tag)
-  {
-    StringBuilder buf = new StringBuilder();
-    if (tag != null && tag.length() > 0) {
-      buf.append(tag + " : ");
+    protected GeometryContext context;
+
+    private boolean isLeaf;
+
+    protected List<GeometricObjectNode> children = null;
+
+    public GeometryNode(Geometry geom, GeometryContext context) {
+        this(geom, 0, null, context);
     }
-    buf.append(geom.getGeometryType());
-    if (geom.isEmpty()) {
-      buf.append(" EMPTY");
+
+    public GeometryNode(Geometry geom, int size, String tag, GeometryContext context) {
+        super(geometryText(geom, size, tag));
+        this.context = context;
+        if (geom.isEmpty()) {
+            isLeaf = true;
+        }
     }
-    else {
-      if (size > 0) {
-        buf.append(" " + sizeString(size));
-      }
+
+    private static String geometryText(Geometry geom, int size, String tag) {
+        StringBuilder buf = new StringBuilder();
+        if (tag != null && tag.length() > 0) {
+            buf.append(tag + " : ");
+        }
+        buf.append(geom.getGeometryType());
+        if (geom.isEmpty()) {
+            buf.append(" EMPTY");
+        } else {
+            if (size > 0) {
+                buf.append(" " + sizeString(size));
+            }
+        }
+        String metrics = GeometryUtil.metricsSummary(geom);
+        if (metrics.length() > 0) {
+            buf.append("  -  ");
+        }
+        buf.append(metrics);
+        return buf.toString();
     }
-    String metrics = GeometryUtil.metricsSummary(geom);
-    if (metrics.length() > 0) {
-      buf.append("  -  ");
+
+    public boolean isLeaf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    buf.append( metrics );
-    
-    return buf.toString();
-  }
-  
-  public boolean isLeaf()
-  {
-    return isLeaf;
-  }
-  
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_POLYGON : AppIcons.ICON_POLYGON_B;
-  }
 
-  public GeometricObjectNode getChildAt(int index)
-  {
-    if (isLeaf)
-      return null;
-    populateChildren();
-    return children.get(index);
-  }
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int getChildCount()
-  {
-    if (isLeaf)
-      return 0;
-    populateChildren();
-    return children.size();
-  }
+    public GeometricObjectNode getChildAt(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public int getIndexOfChild(GeometricObjectNode child)
-  {
-    if (isLeaf)
-      return -1;
-    populateChildren();
-    return children.indexOf(child);
-  }
+    public int getChildCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Lazily creates child nodes
-   */
-  private void populateChildren()
-  {
-    // already initialized
-    if (children != null)
-      return;
+    public int getIndexOfChild(GeometricObjectNode child) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    children = new ArrayList<GeometricObjectNode>();
-    fillChildren();
-  }
+    /**
+     * Lazily creates child nodes
+     */
+    private void populateChildren() {
+        // already initialized
+        if (children != null)
+            return;
+        children = new ArrayList<GeometricObjectNode>();
+        fillChildren();
+    }
 
-  protected abstract void fillChildren();
+    protected abstract void fillChildren();
 }
 
+class PolygonNode extends GeometryNode {
 
-class PolygonNode extends GeometryNode
-{
-  Polygon poly;
+    Polygon poly;
 
-  PolygonNode(Polygon poly, GeometryContext context)
-  {
-    super(poly, poly.getNumPoints(), null, context);
-    this.poly = poly;
-  }
-
-  public Geometry getGeometry()
-  {
-    return poly;
-  }
-
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_POLYGON : AppIcons.ICON_POLYGON_B;
-  }
-
-  protected void fillChildren()
-  {
-    for (int i = 0; i < poly.getNumInteriorRing(); i++) {
-      children.add(new LinearRingNode((LinearRing) poly.getInteriorRingN(i),
-          "Hole " + i, context));
+    PolygonNode(Polygon poly, GeometryContext context) {
+        super(poly, poly.getNumPoints(), null, context);
+        this.poly = poly;
     }
-    if (context.isSorted()) {
-      children.sort(context.getComparator());
-    }
-    children.add(0, new LinearRingNode((LinearRing) poly.getExteriorRing(),
-        "Shell", context));
-  }
 
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void fillChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
-class LineStringNode extends GeometryNode
-{
-  private LineString line;
+class LineStringNode extends GeometryNode {
 
-  public LineStringNode(LineString line, GeometryContext context)
-  {
-    super(line, line.getNumPoints(), null, context);
-    this.line = line;
-  }
+    private LineString line;
 
-  public LineStringNode(LineString line, String tag, GeometryContext context)
-  {
-    super(line, line.getNumPoints(), tag, context);
-    this.line = line;
-  }
-
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_LINESTRING : AppIcons.ICON_LINESTRING_B;
-  }
-
-  public Geometry getGeometry()
-  {
-    return line;
-  }
-
-  protected void fillChildren()
-  {
-    populateChildren(line.getCoordinates());
-  }
-
-  private void populateChildren(Coordinate[] pt)
-  {
-    Envelope env = line.getEnvelopeInternal();
-    
-    
-    for (int i = 0; i < pt.length; i++) {
-      double dist = Double.NaN;
-      if (i < pt.length - 1) dist = pt[i].distance(pt[i + 1]);
-      GeometricObjectNode node = CoordinateNode.create(pt[i], i, dist);
-      children.add(node);
+    public LineStringNode(LineString line, GeometryContext context) {
+        super(line, line.getNumPoints(), null, context);
+        this.line = line;
     }
-  }
+
+    public LineStringNode(LineString line, String tag, GeometryContext context) {
+        super(line, line.getNumPoints(), tag, context);
+        this.line = line;
+    }
+
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void fillChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void populateChildren(Coordinate[] pt) {
+        Envelope env = line.getEnvelopeInternal();
+        for (int i = 0; i < pt.length; i++) {
+            double dist = Double.NaN;
+            if (i < pt.length - 1)
+                dist = pt[i].distance(pt[i + 1]);
+            GeometricObjectNode node = CoordinateNode.create(pt[i], i, dist);
+            children.add(node);
+        }
+    }
 }
 
-class LinearRingNode extends LineStringNode
-{
-  public LinearRingNode(LinearRing ring, GeometryContext context)
-  {
-    super(ring, context);
-  }
-  public LinearRingNode(LinearRing ring, String tag,
-      GeometryContext context) {
-    super(ring, tag, context);
-  }
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_LINEARRING : AppIcons.ICON_LINEARRING_B;
-  }
+class LinearRingNode extends LineStringNode {
+
+    public LinearRingNode(LinearRing ring, GeometryContext context) {
+        super(ring, context);
+    }
+
+    public LinearRingNode(LinearRing ring, String tag, GeometryContext context) {
+        super(ring, tag, context);
+    }
+
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
-class PointNode extends GeometryNode
-{
-  Point pt;
+class PointNode extends GeometryNode {
 
-  public PointNode(Point p, GeometryContext context)
-  {
-    super(p, context);
-    pt = p;
-  }
+    Point pt;
 
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_POINT : AppIcons.ICON_POINT_B;
-  }
+    public PointNode(Point p, GeometryContext context) {
+        super(p, context);
+        pt = p;
+    }
 
-  public Geometry getGeometry()
-  {
-    return pt;
-  }
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  protected void fillChildren()
-  {
-    children.add(CoordinateNode.create(pt.getCoordinate()));
-  }
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void fillChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
-class GeometryCollectionNode extends GeometryNode
-{
-  GeometryCollection coll;
+class GeometryCollectionNode extends GeometryNode {
 
-  GeometryCollectionNode(GeometryCollection coll, GeometryContext context)
-  {
-    super(coll, coll.getNumGeometries(), null, context);
-    this.coll = coll;
-  }
+    GeometryCollection coll;
 
-  public Geometry getGeometry()
-  {
-    return coll;
-  }
-
-  protected void fillChildren()
-  {
-    for (int i = 0; i < coll.getNumGeometries(); i++) {
-      GeometryNode node = create(coll.getGeometryN(i), context);
-      node.setIndex(i);
-      children.add(node);
+    GeometryCollectionNode(GeometryCollection coll, GeometryContext context) {
+        super(coll, coll.getNumGeometries(), null, context);
+        this.coll = coll;
     }
-    if (context.isSorted()) {
-      children.sort(context.getComparator());
+
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  
-  public ImageIcon getIcon()
-  {
-    return context.source == 0 ? AppIcons.ICON_COLLECTION : AppIcons.ICON_COLLECTION_B;
-  }
 
+    protected void fillChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
 /**
- * Coordinate is the only leaf node now, but could be 
+ * Coordinate is the only leaf node now, but could be
  * refactored into a LeafNode class.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
-class CoordinateNode extends GeometricObjectNode
-{
-  public static CoordinateNode create(Coordinate p)
-  {
-    return new CoordinateNode(p);
-  }
+class CoordinateNode extends GeometricObjectNode {
 
-  public static CoordinateNode create(Coordinate p, int i, double distPrev)
-  {
-    return new CoordinateNode(p, i, distPrev);
-  }
-
-  private static DecimalFormat fmt = new DecimalFormat("0.#################", new DecimalFormatSymbols());
-  
-  private static String label(Coordinate coord, int i, double distPrev)
-  {
-    String lbl = fmt.format(coord.x) + "   " + fmt.format(coord.y);
-    if (! Double.isNaN(distPrev)) {
-      lbl += "  --  dist: " + distPrev;
+    public static CoordinateNode create(Coordinate p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return lbl;
-  }
-  
 
-  Coordinate coord;
+    public static CoordinateNode create(Coordinate p, int i, double distPrev) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public CoordinateNode(Coordinate coord)
-  {
-    this(coord, 0, Double.NaN);
-  }
+    private static DecimalFormat fmt = new DecimalFormat("0.#################", new DecimalFormatSymbols());
 
-  public CoordinateNode(Coordinate coord, int i, double distPrev)
-  {
-    super(label(coord, i, distPrev));
-    this.coord = coord;
-    this.index = i;
-  }
-  public ImageIcon getIcon()
-  {
-    return AppIcons.ICON_POINT;
-  }
+    private static String label(Coordinate coord, int i, double distPrev) {
+        String lbl = fmt.format(coord.x) + "   " + fmt.format(coord.y);
+        if (!Double.isNaN(distPrev)) {
+            lbl += "  --  dist: " + distPrev;
+        }
+        return lbl;
+    }
 
-  public Geometry getGeometry()
-  {
-    GeometryFactory geomFact = new GeometryFactory();
-    return geomFact.createPoint(coord);
-  }
+    Coordinate coord;
 
-  @Override
-  public boolean isLeaf()
-  {
-    return true;
-  }
+    public CoordinateNode(Coordinate coord) {
+        this(coord, 0, Double.NaN);
+    }
 
-  @Override
-  public GeometricObjectNode getChildAt(int index)
-  {
-    throw new IllegalStateException("should not be here");
-  }
+    public CoordinateNode(Coordinate coord, int i, double distPrev) {
+        super(label(coord, i, distPrev));
+        this.coord = coord;
+        this.index = i;
+    }
 
-  @Override
-  public int getChildCount()
-  {
-    return 0;
-  }
+    public ImageIcon getIcon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int getIndexOfChild(GeometricObjectNode child)
-  {
-    throw new IllegalStateException("should not be here");
-  }
+    public Geometry getGeometry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isLeaf() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public GeometricObjectNode getChildAt(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getChildCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getIndexOfChild(GeometricObjectNode child) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

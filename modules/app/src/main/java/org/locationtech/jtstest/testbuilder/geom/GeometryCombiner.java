@@ -9,13 +9,11 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.locationtech.jts.algorithm.PointLocator;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Geometry;
@@ -27,104 +25,50 @@ import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jts.geom.Polygonal;
 
-public class GeometryCombiner 
-{
-  private GeometryFactory geomFactory;
-  
-  public GeometryCombiner(GeometryFactory geomFactory) {
-    this.geomFactory = geomFactory;
-  }
+public class GeometryCombiner {
 
-  public Geometry addPolygonRing(Geometry orig, Coordinate[] pts)
-  {
-    LinearRing ring = geomFactory.createLinearRing(pts);
-    
-    if (orig == null) {
-      return geomFactory.createPolygon(ring, null);
+    private GeometryFactory geomFactory;
+
+    public GeometryCombiner(GeometryFactory geomFactory) {
+        this.geomFactory = geomFactory;
     }
-    if (! (orig instanceof Polygonal)) {
-      return combine(orig, 
-          geomFactory.createPolygon(ring, null));
+
+    public Geometry addPolygonRing(Geometry orig, Coordinate[] pts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // add the ring as either a hole or a shell
-    Polygon polyContaining = findPolygonContaining(orig, pts[0]);
-    if (polyContaining == null) {
-      return combine(orig, geomFactory.createPolygon(ring, null));
+
+    public Geometry addLineString(Geometry orig, Coordinate[] pts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    // add ring as hole
-    Polygon polyWithHole = addHole(polyContaining, ring);
-    return replace(orig, polyContaining, polyWithHole);
-  }
-  
-  public Geometry addLineString(Geometry orig, Coordinate[] pts)
-  {
-    LineString line = geomFactory.createLineString(pts);
-    return combine(orig, line);
-  }
-  
-  public Geometry addPoint(Geometry orig, Coordinate pt)
-  {
-    Point point = geomFactory.createPoint(pt);
-    return combine(orig, point);
-  }
-  
-  private static Polygon findPolygonContaining(Geometry geom, Coordinate pt)
-  {
-    PointLocator locator = new PointLocator();
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      Polygon poly = (Polygon) geom.getGeometryN(i);
-      int loc = locator.locate(pt, poly);
-      if (loc == Location.INTERIOR)
-        return poly;
+
+    public Geometry addPoint(Geometry orig, Coordinate pt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
-  
-  public Polygon addHole(Polygon poly, LinearRing hole)
-  {
-    int nOrigHoles = poly.getNumInteriorRing();
-    LinearRing[] newHoles = new LinearRing[nOrigHoles + 1];
-    for (int i = 0; i < nOrigHoles; i++) {
-      newHoles[i] = poly.getInteriorRingN(i);
+
+    private static Polygon findPolygonContaining(Geometry geom, Coordinate pt) {
+        PointLocator locator = new PointLocator();
+        for (int i = 0; i < geom.getNumGeometries(); i++) {
+            Polygon poly = (Polygon) geom.getGeometryN(i);
+            int loc = locator.locate(pt, poly);
+            if (loc == Location.INTERIOR)
+                return poly;
+        }
+        return null;
     }
-    newHoles[nOrigHoles] = hole;
-    return geomFactory.createPolygon(poly.getExteriorRing(), newHoles);
-  }
-  
-  public Geometry combine(Geometry orig, Geometry geom)
-  {
-    List origList = extractElements(orig, true);
-    List geomList = extractElements(geom, true);
-    origList.addAll(geomList);
-    
-    if (origList.size() == 0) {
-      // return a clone of the orig geometry
-      return (Geometry) orig.clone();
+
+    public Polygon addHole(Polygon poly, LinearRing hole) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    // return the "simplest possible" geometry
-    return geomFactory.buildGeometry(origList);
-  }
-  
-  public static List extractElements(Geometry geom, boolean skipEmpty)
-  {
-    List elem = new ArrayList();
-    if (geom == null)
-      return elem;
-    
-    for (int i = 0; i < geom.getNumGeometries(); i++) {
-      Geometry elemGeom = geom.getGeometryN(i);
-      if (skipEmpty && elemGeom.isEmpty())
-        continue;
-      elem.add(elemGeom);
+
+    public Geometry combine(Geometry orig, Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return elem;
-  }
-  
-  public static Geometry replace(Geometry parent, Geometry original, Geometry replacement)
-  {
-    List elem = extractElements(parent, false);
-    Collections.replaceAll(elem, original, replacement);
-    return parent.getFactory().buildGeometry(elem);
-  }
+
+    public static List extractElements(Geometry geom, boolean skipEmpty) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry replace(Geometry parent, Geometry original, Geometry replacement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

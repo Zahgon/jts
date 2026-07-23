@@ -13,65 +13,45 @@ package org.locationtech.jtstest.testbuilder.ui.tools;
 
 import java.awt.event.InputEvent;
 import java.awt.event.MouseEvent;
-
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jtstest.testbuilder.AppCursors;
 import org.locationtech.jtstest.testbuilder.model.GeometryType;
-
 
 /**
  * @version 1.7
  */
 public abstract class AbstractStreamDrawTool extends LineBandTool {
 
-	protected AbstractStreamDrawTool() {
-	  super(AppCursors.DRAW_GEOM);
-	}
-
-	protected abstract int getGeometryType();
-
-  protected void mouseLocationChanged(MouseEvent e) {
-    try {
-      if ((e.getModifiersEx() & InputEvent.BUTTON1_DOWN_MASK) 
-          == InputEvent.BUTTON1_DOWN_MASK) {
-        Coordinate newCoord = toModelCoordinate(e.getPoint());
-        if (newCoord.distance(lastCoordinate()) < gridSize())
-          return;
-        //add(toModelSnapped(e.getPoint()));
-        add(newCoord);
-      }
-
-      tentativeCoordinate = toModelSnapped(e.getPoint());
-      redrawIndicator();
-    } catch (Throwable t) {
+    protected AbstractStreamDrawTool() {
+        super(AppCursors.DRAW_GEOM);
     }
-  }
 
-  public void mousePressed(MouseEvent e) {
-    setBandType();
-    super.mousePressed(e);
-  }
+    protected abstract int getGeometryType();
 
+    protected void mouseLocationChanged(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void mouseClicked(MouseEvent e) {
-		setBandType();
-		super.mouseClicked(e);
-	}
+    public void mousePressed(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected void bandFinished() throws Exception {
-		setType();
-		geomModel().addComponent(getCoordinates());
-		panel().updateGeom();
-	}
+    public void mouseClicked(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void setType() {
-		if (panel().getModel() == null)
-			return;
-		panel().getGeomModel().setGeometryType(getGeometryType());
-	}
+    protected void bandFinished() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void setBandType() {
-		int geomType = getGeometryType();
-		setCloseRing(geomType == GeometryType.POLYGON);
-	}
+    private void setType() {
+        if (panel().getModel() == null)
+            return;
+        panel().getGeomModel().setGeometryType(getGeometryType());
+    }
+
+    private void setBandType() {
+        int geomType = getGeometryType();
+        setCloseRing(geomType == GeometryType.POLYGON);
+    }
 }

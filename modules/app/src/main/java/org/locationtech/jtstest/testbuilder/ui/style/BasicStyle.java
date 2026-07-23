@@ -9,157 +9,150 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.ui.style;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Stroke;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jtstest.testbuilder.ui.ColorUtil;
 import org.locationtech.jtstest.testbuilder.ui.Viewport;
 import org.locationtech.jtstest.testbuilder.ui.render.GeometryPainter;
 
+public class BasicStyle implements Style {
 
-public class BasicStyle implements Style
-{
-  private Color lineColor;
-  private int lineAlpha = 255;
-  private Color fillColor;
-  private int fillAlpha = 150;
-  
-  private boolean isStroked = true;
-  private boolean isFilled = true;
-  private float strokeWidth = 1;
-  private boolean isDashed = false;
-  private float[] dashes = { 5 };
+    private Color lineColor;
 
-  public BasicStyle(Color lineColor, Color fillColor) {
-    this.lineColor = lineColor;
-    this.fillColor = fillColor;
-  }
+    private int lineAlpha = 255;
 
-  public BasicStyle() {
-  }
+    private Color fillColor;
 
-  public BasicStyle(BasicStyle style) {
-    this.lineColor = style.lineColor;
-    this.lineAlpha = style.lineAlpha;
-    this.fillColor = style.fillColor;
-    this.fillAlpha = style.fillAlpha;
-    this.isStroked = style.isStroked;
-    this.isFilled = style.isFilled;
-    this.strokeWidth = style.strokeWidth;
-    this.isDashed = style.isDashed;
-    this.dashes = style.dashes.clone();
-  }
+    private int fillAlpha = 150;
 
-  public BasicStyle copy() {
-    return new BasicStyle(this);
-  }
-  
-  public void paint(Geometry geom, Viewport viewport, Graphics2D g)
-  {
-    Stroke stroke = createStroke();
-    Color lineClr = (isStroked && stroke != null) ? getLineColor() : null;
-    Color fillClr = isFilled ? getFillColor() : null;
-    
-    GeometryPainter.paint(geom, viewport, g, lineClr, fillClr, stroke);
-  }
-  
-  private Stroke createStroke() {
-    if (strokeWidth <= 0) return null;
-    
-    if (! isDashed)
-      return new BasicStroke(strokeWidth);
-    
-    dashes = createDashes(strokeWidth);
-    return new BasicStroke(strokeWidth, 
-        BasicStroke.CAP_SQUARE, BasicStroke.JOIN_MITER, 10.0f, 
-        dashes, 0
-    );
-  }
+    private boolean isStroked = true;
 
-  private float[] createDashes(float width) {
-    float dashSize = 5;
-    float len = 2 * dashSize * width;
-    float dashFrac = 0.5f;
-    return new float[] { (1f - dashFrac) * len, dashFrac * len };
-  }
+    private boolean isFilled = true;
 
-  public Color getLineColor() {
-    return ColorUtil.setAlpha(lineColor, lineAlpha);
-  }
+    private float strokeWidth = 1;
 
-  public void setLineColor(Color color) {
-    lineColor = color;
-  }
-  
-  public void setLineAlpha(int alpha) {
-    lineAlpha = alpha;
-  }
+    private boolean isDashed = false;
 
-  public int getLineAlpha() {
-    return lineAlpha;
-  }
-  
-  public Color getFillColor() {
-    return ColorUtil.setAlpha(fillColor, fillAlpha);
-  }
+    private float[] dashes = { 5 };
 
-  public void setFillColor(Color color) {
-    fillColor = color;
-  }
+    public BasicStyle(Color lineColor, Color fillColor) {
+        this.lineColor = lineColor;
+        this.fillColor = fillColor;
+    }
 
-  public void setFillAlpha(int alpha) {
-    fillAlpha = alpha;
-  }
+    public BasicStyle() {
+    }
 
-  public int getFillAlpha() {
-    return fillAlpha;
-  }
+    public BasicStyle(BasicStyle style) {
+        this.lineColor = style.lineColor;
+        this.lineAlpha = style.lineAlpha;
+        this.fillColor = style.fillColor;
+        this.fillAlpha = style.fillAlpha;
+        this.isStroked = style.isStroked;
+        this.isFilled = style.isFilled;
+        this.strokeWidth = style.strokeWidth;
+        this.isDashed = style.isDashed;
+        this.dashes = style.dashes.clone();
+    }
 
-  public boolean isStroked() {
-    return isStroked;
-  }
+    public BasicStyle copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setStroked(boolean isStroked) {
-    this.isStroked = isStroked;
-  }
-  
-  public boolean isFilled() {
-    return isFilled;
-  }
+    public void paint(Geometry geom, Viewport viewport, Graphics2D g) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setFilled(boolean isFilled) {
-    this.isFilled = isFilled;
-  }
-  
-  public float getStrokeWidth() {
-    return strokeWidth;
-  }
+    private Stroke createStroke() {
+        if (strokeWidth <= 0)
+            return null;
+        if (!isDashed)
+            return new BasicStroke(strokeWidth);
+        dashes = createDashes(strokeWidth);
+        return new BasicStroke(strokeWidth, BasicStroke.CAP_SQUARE, BasicStroke.JOIN_MITER, 10.0f, dashes, 0);
+    }
 
-  public void setStrokeWidth(float width) {
-    strokeWidth = width;
-  }
-  
-  public boolean isDashed() {
-    return isDashed;
-  }
+    private float[] createDashes(float width) {
+        float dashSize = 5;
+        float len = 2 * dashSize * width;
+        float dashFrac = 0.5f;
+        return new float[] { (1f - dashFrac) * len, dashFrac * len };
+    }
 
-  public void setDashed(boolean isDashed) {
-    this.isDashed = isDashed;
-  }
+    public Color getLineColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public float[] getDashes() {
-    return dashes;
-  }
+    public void setLineColor(Color color) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setDashes(float[] dashArray) {
-    this.dashes = dashArray;
-  }
+    public void setLineAlpha(int alpha) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int getLineAlpha() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public Color getFillColor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFillColor(Color color) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFillAlpha(int alpha) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getFillAlpha() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isStroked() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setStroked(boolean isStroked) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isFilled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setFilled(boolean isFilled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public float getStrokeWidth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setStrokeWidth(float width) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isDashed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setDashed(boolean isDashed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public float[] getDashes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setDashes(float[] dashArray) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

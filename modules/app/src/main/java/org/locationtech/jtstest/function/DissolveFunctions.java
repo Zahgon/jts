@@ -9,17 +9,14 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.function;
-
 
 import org.locationtech.jts.dissolve.LineDissolver;
 import org.locationtech.jts.geom.Geometry;
 
 public class DissolveFunctions {
-  
-  public static Geometry dissolve(Geometry geom)
-  {
-    return LineDissolver.dissolve(geom);
-  }
+
+    public static Geometry dissolve(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

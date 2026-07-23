@@ -17,58 +17,50 @@ import java.awt.event.ActionEvent;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
-
 import org.locationtech.jts.geom.PrecisionModel;
-
-
 
 /**
  * @version 1.7
  */
 public class PrecisionModelDialog extends JDialog {
-  JPanel panel1 = new JPanel();
-  BorderLayout borderLayout1 = new BorderLayout();
-  PrecisionModelPanel precisionModelPanel = new PrecisionModelPanel();
-  JPanel jPanel1 = new JPanel();
-  JButton okButton = new JButton();
 
-  public PrecisionModelDialog(Frame frame, String title, boolean modal) {
-    super(frame, title, modal);
-    try {
-      jbInit();
-      pack();
+    JPanel panel1 = new JPanel();
+
+    BorderLayout borderLayout1 = new BorderLayout();
+
+    PrecisionModelPanel precisionModelPanel = new PrecisionModelPanel();
+
+    JPanel jPanel1 = new JPanel();
+
+    JButton okButton = new JButton();
+
+    public PrecisionModelDialog(Frame frame, String title, boolean modal) {
+        super(frame, title, modal);
+        try {
+            jbInit();
+            pack();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-    catch(Exception ex) {
-      ex.printStackTrace();
+
+    public PrecisionModelDialog() {
+        this(null, "", false);
     }
-  }
 
-  public PrecisionModelDialog() {
-    this(null, "", false);
-  }
-  void jbInit() throws Exception {
-    panel1.setLayout(borderLayout1);
-    okButton.setText("OK");
-    okButton.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(ActionEvent e) {
-        okButton_actionPerformed(e);
-      }
-    });
-    getContentPane().add(panel1);
-    panel1.add(precisionModelPanel, BorderLayout.CENTER);
-    panel1.add(jPanel1, BorderLayout.SOUTH);
-    jPanel1.add(okButton, null);
-  }
+    void jbInit() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  void okButton_actionPerformed(ActionEvent e) {
-    setVisible(false);
-  }
+    void okButton_actionPerformed(ActionEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public PrecisionModel getPrecisionModel() {
-    return precisionModelPanel.getPrecisionModel();
-  }
+    public PrecisionModel getPrecisionModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void setPrecisionModel(PrecisionModel precisionModel) {
-    precisionModelPanel.setPrecisionModel(precisionModel);
-  }
+    public void setPrecisionModel(PrecisionModel precisionModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

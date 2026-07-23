@@ -21,35 +21,24 @@ class BoundsExtractor implements CoordinateSequenceFilter {
 
     private final int dimensions;
 
-    double[] ordinates = new double[]{
-        Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
-        Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
-        Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
-        Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY
-    };
+    double[] ordinates = new double[] { Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY };
 
     BoundsExtractor(int dimensions) {
         this.dimensions = dimensions;
     }
 
-    public @Override
-    void filter(final CoordinateSequence seq, final int coordIndex) {
-        for (int ordinateIndex = 0; ordinateIndex < dimensions; ordinateIndex++) {
-            final double ordinate = seq.getOrdinate(coordIndex, ordinateIndex);
-            final int minIndex = 2 * ordinateIndex;
-            final int maxIndex = minIndex + 1;
-            ordinates[minIndex] = Math.min(ordinates[minIndex], ordinate);
-            ordinates[maxIndex] = Math.max(ordinates[maxIndex], ordinate);
-        }
+    @Override
+    public void filter(final CoordinateSequence seq, final int coordIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isGeometryChanged() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

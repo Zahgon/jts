@@ -9,15 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.model;
 
 import org.locationtech.jts.geom.Geometry;
 
 public interface GeometryContainer {
-  Geometry getGeometry();
 
-  default void clear() {
-    
-  }
+    Geometry getGeometry();
+
+    default void clear() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

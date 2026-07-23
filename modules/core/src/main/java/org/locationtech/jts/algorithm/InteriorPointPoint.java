@@ -25,61 +25,48 @@ import org.locationtech.jts.geom.Point;
  */
 public class InteriorPointPoint {
 
-  /**
-   * Computes an interior point for the
-   * puntal components of a Geometry.
-   * 
-   * @param geom the geometry to compute
-   * @return the computed interior point,
-   * or <code>null</code> if the geometry has no puntal components
-   */
-  public static Coordinate getInteriorPoint(Geometry geom) {
-    InteriorPointPoint intPt = new InteriorPointPoint(geom);
-    return intPt.getInteriorPoint();
-  }
-  
-  private Coordinate centroid;
-  private double minDistance = Double.MAX_VALUE;
-
-  private Coordinate interiorPoint = null;
-
-  public InteriorPointPoint(Geometry g)
-  {
-    centroid = g.getCentroid().getCoordinate();
-    add(g);
-  }
-
-  /**
-   * Tests the point(s) defined by a Geometry for the best inside point.
-   * If a Geometry is not of dimension 0 it is not tested.
-   * @param geom the geometry to add
-   */
-  private void add(Geometry geom)
-  {
-    if (geom.isEmpty())
-      return;
-    
-    if (geom instanceof Point) {
-      add(geom.getCoordinate());
+    public static Coordinate getInteriorPoint(Geometry geom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    else if (geom instanceof GeometryCollection) {
-      GeometryCollection gc = (GeometryCollection) geom;
-      for (int i = 0; i < gc.getNumGeometries(); i++) {
-        add(gc.getGeometryN(i));
-      }
-    }
-  }
-  private void add(Coordinate point)
-  {
-    double dist = point.distance(centroid);
-    if (dist < minDistance) {
-      interiorPoint = new Coordinate(point);
-      minDistance = dist;
-    }
-  }
 
-  public Coordinate getInteriorPoint()
-  {
-    return interiorPoint;
-  }
+    private Coordinate centroid;
+
+    private double minDistance = Double.MAX_VALUE;
+
+    private Coordinate interiorPoint = null;
+
+    public InteriorPointPoint(Geometry g) {
+        centroid = g.getCentroid().getCoordinate();
+        add(g);
+    }
+
+    /**
+     * Tests the point(s) defined by a Geometry for the best inside point.
+     * If a Geometry is not of dimension 0 it is not tested.
+     * @param geom the geometry to add
+     */
+    private void add(Geometry geom) {
+        if (geom.isEmpty())
+            return;
+        if (geom instanceof Point) {
+            add(geom.getCoordinate());
+        } else if (geom instanceof GeometryCollection) {
+            GeometryCollection gc = (GeometryCollection) geom;
+            for (int i = 0; i < gc.getNumGeometries(); i++) {
+                add(gc.getGeometryN(i));
+            }
+        }
+    }
+
+    private void add(Coordinate point) {
+        double dist = point.distance(centroid);
+        if (dist < minDistance) {
+            interiorPoint = new Coordinate(point);
+            minDistance = dist;
+        }
+    }
+
+    public Coordinate getInteriorPoint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

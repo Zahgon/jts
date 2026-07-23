@@ -19,24 +19,12 @@ import org.locationtech.jts.geom.GeometryFactory;
  * Unions a polygonal coverage in an efficient way.
  * <p>
  * Valid polygonal coverage topology allows merging polygons in a very efficient way.
- * 
- * @author Martin Davis
  *
+ * @author Martin Davis
  */
 public class CoverageUnion {
-  /**
-   * Unions a polygonal coverage.
-   * 
-   * @param coverage the polygons in the coverage
-   * @return the union of the coverage polygons
-   */
-  public static Geometry union(Geometry[] coverage) {
-    // union of an empty coverage is null, since no factory is available
-    if (coverage.length == 0)
-      return null;
-    
-    GeometryFactory geomFact = coverage[0].getFactory();
-    GeometryCollection geoms = geomFact.createGeometryCollection(coverage);
-    return org.locationtech.jts.operation.overlayng.CoverageUnion.union(geoms);
-  }
+
+    public static Geometry union(Geometry[] coverage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

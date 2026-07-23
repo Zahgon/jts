@@ -28,99 +28,86 @@ import org.locationtech.jts.geom.Geometry;
  * as midpoints of the curve segments.
  * Due to the way buffer curves are constructed, this
  * should be a very close approximation.
- * 
- * @author mbdavis
  *
+ * @author mbdavis
  */
-public class BufferCurveMaximumDistanceFinder 
-{
-	private Geometry inputGeom;
-  private PointPairDistance maxPtDist = new PointPairDistance();
+public class BufferCurveMaximumDistanceFinder {
 
-	public BufferCurveMaximumDistanceFinder(Geometry inputGeom)
-	{
-		this.inputGeom = inputGeom;
-	}
-	
-	public double findDistance(Geometry bufferCurve)
-	{
-    computeMaxVertexDistance(bufferCurve);
-    computeMaxMidpointDistance(bufferCurve);
-    return maxPtDist.getDistance();
-	}
-	
-	public PointPairDistance getDistancePoints()
-	{
-		return maxPtDist;
-	}
-	private void computeMaxVertexDistance(Geometry curve)
-	{
-    MaxPointDistanceFilter distFilter = new MaxPointDistanceFilter(inputGeom);
-    curve.apply(distFilter);
-    maxPtDist.setMaximum(distFilter.getMaxPointDistance());
-	}
-	
-	private void computeMaxMidpointDistance(Geometry curve)
-	{
-    MaxMidpointDistanceFilter distFilter = new MaxMidpointDistanceFilter(inputGeom);
-    curve.apply(distFilter);
-    maxPtDist.setMaximum(distFilter.getMaxPointDistance());
-	}
-	
-  public static class MaxPointDistanceFilter implements CoordinateFilter {
-		private PointPairDistance maxPtDist = new PointPairDistance();
-		private PointPairDistance minPtDist = new PointPairDistance();
-		private Geometry geom;
+    private Geometry inputGeom;
 
-		public MaxPointDistanceFilter(Geometry geom) {
-			this.geom = geom;
-		}
+    private PointPairDistance maxPtDist = new PointPairDistance();
 
-		public void filter(Coordinate pt) {
-			minPtDist.initialize();
-			DistanceToPointFinder.computeDistance(geom, pt, minPtDist);
-			maxPtDist.setMaximum(minPtDist);
-		}
+    public BufferCurveMaximumDistanceFinder(Geometry inputGeom) {
+        this.inputGeom = inputGeom;
+    }
 
-		public PointPairDistance getMaxPointDistance() {
-			return maxPtDist;
-		}
-	}
+    public double findDistance(Geometry bufferCurve) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static class MaxMidpointDistanceFilter 
-  	implements CoordinateSequenceFilter 
-  	{
-		private PointPairDistance maxPtDist = new PointPairDistance();
-		private PointPairDistance minPtDist = new PointPairDistance();
-		private Geometry geom;
+    public PointPairDistance getDistancePoints() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		public MaxMidpointDistanceFilter(Geometry geom) {
-			this.geom = geom;
-		}
+    private void computeMaxVertexDistance(Geometry curve) {
+        MaxPointDistanceFilter distFilter = new MaxPointDistanceFilter(inputGeom);
+        curve.apply(distFilter);
+        maxPtDist.setMaximum(distFilter.getMaxPointDistance());
+    }
 
-		public void filter(CoordinateSequence seq, int index) 
-		{
-			if (index == 0)
-				return;
-			
-			Coordinate p0 = seq.getCoordinate(index - 1);
-			Coordinate p1 = seq.getCoordinate(index);
-			Coordinate midPt = new Coordinate(
-					(p0.x + p1.x)/2,
-					(p0.y + p1.y)/2);
-			
-			minPtDist.initialize();
-			DistanceToPointFinder.computeDistance(geom, midPt, minPtDist);
-			maxPtDist.setMaximum(minPtDist);
-		}
+    private void computeMaxMidpointDistance(Geometry curve) {
+        MaxMidpointDistanceFilter distFilter = new MaxMidpointDistanceFilter(inputGeom);
+        curve.apply(distFilter);
+        maxPtDist.setMaximum(distFilter.getMaxPointDistance());
+    }
 
-		public boolean isGeometryChanged() { return false; }
-		
-		public boolean isDone() { return false; }
-		
-		public PointPairDistance getMaxPointDistance() {
-			return maxPtDist;
-		}
-	}
+    public static class MaxPointDistanceFilter implements CoordinateFilter {
 
+        private PointPairDistance maxPtDist = new PointPairDistance();
+
+        private PointPairDistance minPtDist = new PointPairDistance();
+
+        private Geometry geom;
+
+        public MaxPointDistanceFilter(Geometry geom) {
+            this.geom = geom;
+        }
+
+        public void filter(Coordinate pt) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public PointPairDistance getMaxPointDistance() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    public static class MaxMidpointDistanceFilter implements CoordinateSequenceFilter {
+
+        private PointPairDistance maxPtDist = new PointPairDistance();
+
+        private PointPairDistance minPtDist = new PointPairDistance();
+
+        private Geometry geom;
+
+        public MaxMidpointDistanceFilter(Geometry geom) {
+            this.geom = geom;
+        }
+
+        public void filter(CoordinateSequence seq, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isGeometryChanged() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public boolean isDone() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        public PointPairDistance getMaxPointDistance() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

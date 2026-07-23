@@ -17,30 +17,21 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 public class StreamGrabber implements Runnable {
-  private InputStream inputStream;
-  StringBuilder output = new StringBuilder();
 
-  public StreamGrabber(InputStream inputStream) {
-      this.inputStream = inputStream;
-  }
+    private InputStream inputStream;
 
-  public String getOutput() {
-    return output.toString();
-  }
-  
-  @Override
-  public void run() {
- 
-    BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+    StringBuilder output = new StringBuilder();
 
-    String line;
-    try {
-      while ((line = reader.readLine()) != null) {
-        output.append(line + "\n");
-      }
-    } catch (IOException e) {
-      // TODO Auto-generated catch block
-      e.printStackTrace();
+    public StreamGrabber(InputStream inputStream) {
+        this.inputStream = inputStream;
     }
-  }
+
+    public String getOutput() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

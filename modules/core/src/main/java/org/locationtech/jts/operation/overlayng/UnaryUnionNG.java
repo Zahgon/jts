@@ -12,9 +12,7 @@
 package org.locationtech.jts.operation.overlayng;
 
 import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
-
 import java.util.Collection;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.PrecisionModel;
@@ -30,73 +28,40 @@ import org.locationtech.jts.operation.union.UnionStrategy;
  * a fixed-precision model. 
  * For unary union using floating precision,  
  * {@link OverlayNGRobust#union(Geometry)} should be used.
- * 
+ *
  * @author Martin Davis
  * @see OverlayNGRobust
- *
  */
 public class UnaryUnionNG {
-  
-  /**
-   * Unions a geometry (which is often a collection)
-   * using a given precision model.
-   * 
-   * @param geom the geometry to union
-   * @param pm the precision model to use
-   * @return the union of the geometry
-   */
-  public static Geometry union(Geometry geom, PrecisionModel pm) {
-    UnaryUnionOp op = new UnaryUnionOp(geom);
-    op.setUnionFunction( createUnionStrategy(pm) );
-    return op.union();
-  }
-  
-  /**
-   * Unions a collection of geometries
-   * using a given precision model.
-   * 
-   * @param geoms the collection of geometries to union
-   * @param pm the precision model to use
-   * @return the union of the geometries
-   */
-  public static Geometry union(Collection<Geometry> geoms, PrecisionModel pm) {
-    UnaryUnionOp op = new UnaryUnionOp(geoms);
-    op.setUnionFunction( createUnionStrategy(pm) );
-    return op.union();
-  }
-  
-  /**
-   * Unions a collection of geometries
-   * using a given precision model.
-   * 
-   * @param geoms the collection of geometries to union
-   * @param geomFact the geometry factory to use
-   * @param pm the precision model to use
-   * @return the union of the geometries
-   */
-  public static Geometry union(Collection<Geometry> geoms, GeometryFactory geomFact, PrecisionModel pm) {
-    UnaryUnionOp op = new UnaryUnionOp(geoms, geomFact);
-    op.setUnionFunction( createUnionStrategy(pm) );
-    return op.union();
-  }
-  
-  private static UnionStrategy createUnionStrategy(PrecisionModel pm) {
-    UnionStrategy unionSRFun = new UnionStrategy() {
 
-      public Geometry union(Geometry g0, Geometry g1) {
-        return OverlayNG.overlay(g0, g1, UNION, pm);
-      }
+    public static Geometry union(Geometry geom, PrecisionModel pm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-      @Override
-      public boolean isFloatingPrecision() {
-         return OverlayUtil.isFloating(pm);
-      }
-      
-    };
-    return unionSRFun;
-  }
-  
-  private UnaryUnionNG() {
-    // no instantiation for now
-  }
+    public static Geometry union(Collection<Geometry> geoms, PrecisionModel pm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Geometry union(Collection<Geometry> geoms, GeometryFactory geomFact, PrecisionModel pm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static UnionStrategy createUnionStrategy(PrecisionModel pm) {
+        UnionStrategy unionSRFun = new UnionStrategy() {
+
+            public Geometry union(Geometry g0, Geometry g1) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+
+            @Override
+            public boolean isFloatingPrecision() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        return unionSRFun;
+    }
+
+    private UnaryUnionNG() {
+        // no instantiation for now
+    }
 }

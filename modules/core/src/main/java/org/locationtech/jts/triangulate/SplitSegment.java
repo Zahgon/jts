@@ -9,24 +9,24 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.triangulate;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.LineSegment;
 
 /**
- * Models a constraint segment which can be split in two in various ways, 
+ * Models a constraint segment which can be split in two in various ways,
  * according to certain geometric constraints.
- * 
+ *
  * @author Martin Davis
  */
 public class SplitSegment {
+
     /**
      * Computes the {@link Coordinate} that lies a given fraction along the line defined by the
      * reverse of the given segment. A fraction of <code>0.0</code> returns the end point of the
      * segment; a fraction of <code>1.0</code> returns the start point of the segment.
-     * 
+     *
      * @param seg the LineSegment
      * @param segmentLengthFraction the fraction of the segment length along the line
      * @return the point at that distance
@@ -39,9 +39,12 @@ public class SplitSegment {
     }
 
     private LineSegment seg;
-    private double      segLen;
-    private Coordinate  splitPt;
-    private double      minimumLen = 0.0;
+
+    private double segLen;
+
+    private Coordinate splitPt;
+
+    private double minimumLen = 0.0;
 
     public SplitSegment(LineSegment seg) {
         this.seg = seg;
@@ -49,35 +52,19 @@ public class SplitSegment {
     }
 
     public void setMinimumLength(double minLen) {
-        minimumLen = minLen;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Coordinate getSplitPoint() {
-        return splitPt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void splitAt(double length, Coordinate endPt) {
-        double actualLen = getConstrainedLength(length);
-        double frac = actualLen / segLen;
-        if (endPt.equals2D(seg.p0))
-            splitPt = seg.pointAlong(frac);
-        else
-            splitPt = pointAlongReverse(seg, frac);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void splitAt(Coordinate pt) {
-        // check that given pt doesn't violate min length
-        double minFrac = minimumLen / segLen;
-        if (pt.distance(seg.p0) < minimumLen) {
-            splitPt = seg.pointAlong(minFrac);
-            return;
-        }
-        if (pt.distance(seg.p1) < minimumLen) {
-            splitPt = pointAlongReverse(seg, minFrac);
-            return;
-        }
-        // passes minimum distance check - use provided point as split pt
-        splitPt = pt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private double getConstrainedLength(double len) {
@@ -85,5 +72,4 @@ public class SplitSegment {
             return minimumLen;
         return len;
     }
-
 }

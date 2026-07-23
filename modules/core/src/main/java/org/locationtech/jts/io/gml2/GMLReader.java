@@ -14,11 +14,9 @@ package org.locationtech.jts.io.gml2;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
-
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -26,7 +24,6 @@ import org.locationtech.jts.geom.PrecisionModel;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
-
 
 /**
  * Reads a GML2 geometry from an XML fragment into a {@link Geometry}.
@@ -47,13 +44,13 @@ import org.xml.sax.helpers.DefaultHandler;
  *  &lt;/LineString&gt;
  * </pre>
  *
- * The reader ignores namespace prefixes, 
+ * The reader ignores namespace prefixes,
  * and disables both the validation and namespace options on the <tt>SAXParser</tt>.
- * This class requires the presence of a SAX Parser available via the 
+ * This class requires the presence of a SAX Parser available via the
  * {@link javax.xml.parsers.SAXParserFactory#newInstance()}
  * method.
  * <p>
- * A specification of the GML XML format 
+ * A specification of the GML XML format
  * can be found at the OGC web site: <a href='http://www.opengeospatial.org/'>http://www.opengeospatial.org/</a>.
  * <p>
  * It is the caller's responsibility to ensure that the supplied {@link PrecisionModel}
@@ -64,57 +61,16 @@ import org.xml.sax.helpers.DefaultHandler;
  * To parse and build geometry directly from a SAX stream, see {@link GMLHandler}.
  *
  * @author David Zwiers, Vivid Solutions.
- * 
+ *
  * @see GMLHandler
  */
-public class GMLReader 
-{
+public class GMLReader {
 
-	/**
-	 * Reads a GML2 Geometry from a <tt>String</tt> into a single {@link Geometry}
-	 *
-	 * If a collection of geometries is found, a {@link GeometryCollection} is returned.
-	 *
-	 * @param gml The GML String to parse
-	 * @param geometryFactory When null, a default will be used.
-	 * @return the resulting JTS Geometry
-	 * 
-	 * @throws ParserConfigurationException
-	 * @throws IOException
-	 * @throws SAXException
-	 *
-	 * @see #read(Reader, GeometryFactory)
-	 */
-	public Geometry read(String gml, GeometryFactory geometryFactory) throws SAXException, IOException, ParserConfigurationException{
-		return read(new StringReader(gml),geometryFactory);
-	}
+    public Geometry read(String gml, GeometryFactory geometryFactory) throws SAXException, IOException, ParserConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Reads a GML2 Geometry from a {@link Reader} into a single {@link Geometry}
-	 *
-	 * If a collection of Geometries is found, a {@link GeometryCollection} is returned.
-	 *
-	 * @param reader The input source
-	 * @param geometryFactory When null, a default will be used.
-	 * @return The resulting JTS Geometry
-	 * @throws SAXException
-	 * @throws IOException
-	 */
-	public Geometry read(Reader reader, GeometryFactory geometryFactory) throws SAXException, IOException, ParserConfigurationException{
-		SAXParserFactory fact = SAXParserFactory.newInstance();
-
-		fact.setNamespaceAware(false);
-		fact.setValidating(false);
-
-		SAXParser parser = fact.newSAXParser();
-
-		if(geometryFactory == null)
-			geometryFactory = new GeometryFactory();
-
-		GMLHandler gh = new GMLHandler(geometryFactory,null);
-		parser.parse(new InputSource(reader), (DefaultHandler)gh);
-
-		return gh.getGeometry();
-	}
-
+    public Geometry read(Reader reader, GeometryFactory geometryFactory) throws SAXException, IOException, ParserConfigurationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

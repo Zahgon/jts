@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-
 import org.locationtech.jts.algorithm.Orientation;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Location;
@@ -45,200 +44,104 @@ import org.locationtech.jts.util.Debug;
  *
  * @version 1.7
  */
-public class PlanarGraph
-{
-  /**
-   * For nodes in the Collection, link the DirectedEdges at the node that are in the result.
-   * This allows clients to link only a subset of nodes in the graph, for
-   * efficiency (because they know that only a subset is of interest).
-   *
-   * @param nodes Collection of nodes
-   */
-  public static void linkResultDirectedEdges(Collection nodes)
-  {
-    for (Iterator nodeit = nodes.iterator(); nodeit.hasNext(); ) {
-      Node node = (Node) nodeit.next();
-      ((DirectedEdgeStar) node.getEdges()).linkResultDirectedEdges();
+public class PlanarGraph {
+
+    public static void linkResultDirectedEdges(Collection nodes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  protected List edges        = new ArrayList();
-  protected NodeMap nodes;
-  protected List edgeEndList  = new ArrayList();
+    protected List edges = new ArrayList();
 
-  public PlanarGraph(NodeFactory nodeFact) {
-    nodes = new NodeMap(nodeFact);
-  }
+    protected NodeMap nodes;
 
-  public PlanarGraph() {
-    nodes = new NodeMap(new NodeFactory());
-  }
+    protected List edgeEndList = new ArrayList();
 
-  public Iterator getEdgeIterator() { return edges.iterator(); }
-  public Collection getEdgeEnds() { return edgeEndList; }
-
-  public boolean isBoundaryNode(int geomIndex, Coordinate coord)
-  {
-    Node node = nodes.find(coord);
-    if (node == null) return false;
-    Label label = node.getLabel();
-    if (label != null && label.getLocation(geomIndex) == Location.BOUNDARY) return true;
-    return false;
-  }
-  protected void insertEdge(Edge e)
-  {
-    edges.add(e);
-  }
-  public void add(EdgeEnd e)
-  {
-    nodes.add(e);
-    edgeEndList.add(e);
-  }
-
-  public Iterator getNodeIterator() { return nodes.iterator(); }
-  public Collection getNodes() { return nodes.values(); }
-  public Node addNode(Node node) { return nodes.addNode(node); }
-  public Node addNode(Coordinate coord) { return nodes.addNode(coord); }
-  /**
-   * Find coordinate.
-   *
-   * @param coord Coordinate to find
-   * @return the node if found; null otherwise
-   */
-  public Node find(Coordinate coord) { return nodes.find(coord); }
-
-  /**
-   * Add a set of edges to the graph.  For each edge two DirectedEdges
-   * will be created.  DirectedEdges are NOT linked by this method.
-   *
-   * @param edgesToAdd Set of edges to add to the graph
-   */
-  public void addEdges(List edgesToAdd)
-  {
-    // create all the nodes for the edges
-    for (Iterator it = edgesToAdd.iterator(); it.hasNext(); ) {
-      Edge e = (Edge) it.next();
-      edges.add(e);
-
-      DirectedEdge de1 = new DirectedEdge(e, true);
-      DirectedEdge de2 = new DirectedEdge(e, false);
-      de1.setSym(de2);
-      de2.setSym(de1);
-
-      add(de1);
-      add(de2);
+    public PlanarGraph(NodeFactory nodeFact) {
+        nodes = new NodeMap(nodeFact);
     }
-  }
 
-  /**
-   * Link the DirectedEdges at the nodes of the graph.
-   * This allows clients to link only a subset of nodes in the graph, for
-   * efficiency (because they know that only a subset is of interest).
-   */
-  public void linkResultDirectedEdges()
-  {
-    for (Iterator nodeit = nodes.iterator(); nodeit.hasNext(); ) {
-      Node node = (Node) nodeit.next();
-      ((DirectedEdgeStar) node.getEdges()).linkResultDirectedEdges();
+    public PlanarGraph() {
+        nodes = new NodeMap(new NodeFactory());
     }
-  }
-  /**
-   * Link the DirectedEdges at the nodes of the graph.
-   * This allows clients to link only a subset of nodes in the graph, for
-   * efficiency (because they know that only a subset is of interest).
-   */
-  public void linkAllDirectedEdges()
-  {
-    for (Iterator nodeit = nodes.iterator(); nodeit.hasNext(); ) {
-      Node node = (Node) nodeit.next();
-      ((DirectedEdgeStar) node.getEdges()).linkAllDirectedEdges();
+
+    public Iterator getEdgeIterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-  /**
-   * Returns the EdgeEnd which has edge e as its base edge
-   * (MD 18 Feb 2002 - this should return a pair of edges)
-   *
-   * @param e Edge
-   * @return the edge, if found
-   *    <code>null</code> if the edge was not found
-   */
-  public EdgeEnd findEdgeEnd(Edge e)
-  {
-    for (Iterator i = getEdgeEnds().iterator(); i.hasNext(); ) {
-      EdgeEnd ee = (EdgeEnd) i.next();
-      if (ee.getEdge() == e)
-        return ee;
+
+    public Collection getEdgeEnds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  /**
-   * Returns the edge whose first two coordinates are p0 and p1
-   *
-   * @param p0 first coordinate to match
-   * @param p1 second coordinate to match
-   * @return the edge, if found
-   *    <code>null</code> if the edge was not found
-   */
-  public Edge findEdge(Coordinate p0, Coordinate p1)
-  {
-    for (int i = 0; i < edges.size(); i++) {
-      Edge e = (Edge) edges.get(i);
-      Coordinate[] eCoord = e.getCoordinates();
-      if (p0.equals(eCoord[0]) && p1.equals(eCoord[1]) )
-        return e;
+    public boolean isBoundaryNode(int geomIndex, Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
-  /**
-   * Returns the edge which starts at p0 and whose first segment is
-   * parallel to p1
-   *
-   * @param p0 Starting coordinate
-   * @param p1 Coordinate used to establish direction
-   * @return matching edge, if found
-   *    <code>null</code> if the edge was not found
-   */
-  public Edge findEdgeInSameDirection(Coordinate p0, Coordinate p1)
-  {
-    for (int i = 0; i < edges.size(); i++) {
-      Edge e = (Edge) edges.get(i);
 
-      Coordinate[] eCoord = e.getCoordinates();
-      if (matchInSameDirection(p0, p1, eCoord[0], eCoord[1]) )
-        return e;
-
-      if (matchInSameDirection(p0, p1, eCoord[eCoord.length - 1], eCoord[eCoord.length - 2]) )
-        return e;
+    protected void insertEdge(Edge e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return null;
-  }
 
-  /**
-   * The coordinate pairs match if they define line segments lying in the same direction.
-   * E.g. the segments are parallel and in the same quadrant
-   * (as opposed to parallel and opposite!).
-   */
-  private boolean matchInSameDirection(Coordinate p0, Coordinate p1, Coordinate ep0, Coordinate ep1)
-  {
-    if (! p0.equals(ep0))
-      return false;
-
-    if (Orientation.index(p0, p1, ep1) == Orientation.COLLINEAR
-         && Quadrant.quadrant(p0, p1) == Quadrant.quadrant(ep0, ep1) )
-      return true;
-    return false;
-  }
-
-  public void printEdges(PrintStream out)
-  {
-    out.println("Edges:");
-    for (int i = 0; i < edges.size(); i++) {
-      out.println("edge " + i + ":");
-      Edge e = (Edge) edges.get(i);
-      e.print(out);
-      e.eiList.print(out);
+    public void add(EdgeEnd e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    public Iterator getNodeIterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Collection getNodes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Node addNode(Node node) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Node addNode(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Node find(Coordinate coord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void addEdges(List edgesToAdd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void linkResultDirectedEdges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void linkAllDirectedEdges() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public EdgeEnd findEdgeEnd(Edge e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Edge findEdge(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Edge findEdgeInSameDirection(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The coordinate pairs match if they define line segments lying in the same direction.
+     * E.g. the segments are parallel and in the same quadrant
+     * (as opposed to parallel and opposite!).
+     */
+    private boolean matchInSameDirection(Coordinate p0, Coordinate p1, Coordinate ep0, Coordinate ep1) {
+        if (!p0.equals(ep0))
+            return false;
+        if (Orientation.index(p0, p1, ep1) == Orientation.COLLINEAR && Quadrant.quadrant(p0, p1) == Quadrant.quadrant(ep0, ep1))
+            return true;
+        return false;
+    }
+
+    public void printEdges(PrintStream out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

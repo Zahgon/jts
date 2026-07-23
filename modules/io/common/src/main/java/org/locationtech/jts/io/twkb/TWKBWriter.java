@@ -13,14 +13,12 @@ package org.locationtech.jts.io.twkb;
 
 import static org.locationtech.jts.io.twkb.Varint.writeSignedVarLong;
 import static org.locationtech.jts.io.twkb.Varint.writeUnsignedVarInt;
-
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutput;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Objects;
-
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryCollection;
@@ -42,115 +40,53 @@ import org.locationtech.jts.io.twkb.TWKBHeader.GeometryType;
  */
 public class TWKBWriter {
 
-    private TWKBHeader paramsHeader = new TWKBHeader()
-        .setXyPrecision(7)
-        .setZPrecision(0)
-        .setMPrecision(0)
-        .setHasBBOX(false)
-        .setHasSize(false);
+    private TWKBHeader paramsHeader = new TWKBHeader().setXyPrecision(7).setZPrecision(0).setMPrecision(0).setHasBBOX(false).setHasSize(false);
 
-    /**
-     * Number of base-10 decimal places stored for X and Y dimensions.
-     * <p>
-     * A positive retaining information to the right of the decimal place, negative rounding up to
-     * the left of the decimal place).
-     * <p>
-     * Defaults to {@code 7}
-     */
     public TWKBWriter setXYPrecision(int xyprecision) {
-        if (xyprecision < -7 || xyprecision > 7) {
-            throw new IllegalArgumentException(
-                    "X/Z precision cannot be greater than 7 or less than -7");
-        }
-        paramsHeader = paramsHeader.setXyPrecision(xyprecision);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBWriter setEncodeZ(boolean includeZDimension) {
-        paramsHeader = paramsHeader.setHasZ(includeZDimension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TWKBWriter setEncodeM(boolean includeMDimension) {
-        paramsHeader = paramsHeader.setHasM(includeMDimension);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Number of base-10 decimal places stored for Z dimension.
-     * <p>
-     * A positive retaining information to the right of the decimal place, negative rounding up to
-     * the left of the decimal place).
-     * <p>
-     * Defaults to {@code 0}
-     */
     public TWKBWriter setZPrecision(int zprecision) {
-        if (zprecision < 0 || zprecision > 7) {
-            throw new IllegalArgumentException("Z precision cannot be negative or greater than 7");
-        }
-        paramsHeader = paramsHeader.setZPrecision(zprecision);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Number of base-10 decimal places stored for M dimension.
-     * <p>
-     * A positive retaining information to the right of the decimal place, negative rounding up to
-     * the left of the decimal place).
-     * <p>
-     * Defaults to {@code 0}
-     */
     public TWKBWriter setMPrecision(int mprecision) {
-        if (mprecision < 0 || mprecision > 7) {
-            throw new IllegalArgumentException("M precision cannot be negative or greater than 7");
-        }
-        paramsHeader = paramsHeader.setMPrecision(mprecision);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Whether the generated TWKB should include the size in bytes of the geometry.
-     */
     public TWKBWriter setIncludeSize(boolean includeSize) {
-        paramsHeader = paramsHeader.setHasSize(includeSize);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Whether the generated TWKB should include a Bounding Box for the geometry.
-     */
     public TWKBWriter setIncludeBbox(boolean includeBbox) {
-        paramsHeader = paramsHeader.setHasBBOX(includeBbox);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] write(Geometry geom) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try {
-            write(geom, out);
-        } catch (IOException ex) {
-            throw new RuntimeException("Unexpected IOException caught: " + ex.getMessage(), ex);
-        }
-        return out.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(Geometry geom, OutputStream out) throws IOException {
-        write(geom, (DataOutput) new DataOutputStream(out));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(Geometry geom, DataOutput out) throws IOException {
-        Objects.requireNonNull(geom, "geometry is null");
-        write(geom, out, paramsHeader, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private TWKBHeader write(Geometry geometry, DataOutput out, TWKBHeader params,
-        boolean forcePreserveHeaderDimensions) throws IOException {
+    private TWKBHeader write(Geometry geometry, DataOutput out, TWKBHeader params, boolean forcePreserveHeaderDimensions) throws IOException {
         Objects.requireNonNull(geometry, "Geometry is null");
         Objects.requireNonNull(out, "DataOutput is null");
         Objects.requireNonNull(params, "TWKBHeader is null");
-
         TWKBHeader header = prepareHeader(geometry, new TWKBHeader(params), forcePreserveHeaderDimensions);
-
         if (header.hasSize()) {
             BufferedDataOutput bufferedBody = new BufferedDataOutput();
             writeGeometryBody(geometry, bufferedBody, header);
@@ -173,12 +109,11 @@ public class TWKBWriter {
             final int geometryType = header.geometryType().getValue();
             final int precisionHeader = Varint.zigZagEncode(header.xyPrecision()) << 4;
             typeAndPrecisionHeader = precisionHeader | geometryType;
-
-            metadataHeader = (header.hasBBOX() ? 0b00000001 : 0) //
-                | (header.hasSize() ? 0b00000010 : 0)//
-                | (header.hasIdList() ? 0b00000100 : 0)//
-                | (header.hasExtendedPrecision() ? 0b00001000 : 0)//
-                | (header.isEmpty() ? 0b00010000 : 0);
+            metadataHeader = //
+            (header.hasBBOX() ? 0b00000001 : 0) | //
+            (header.hasSize() ? 0b00000010 : 0) | //
+            (header.hasIdList() ? 0b00000100 : 0) | //
+            (header.hasExtendedPrecision() ? 0b00001000 : 0) | (header.isEmpty() ? 0b00010000 : 0);
         }
         out.writeByte(typeAndPrecisionHeader);
         out.writeByte(metadataHeader);
@@ -186,7 +121,6 @@ public class TWKBWriter {
             int extendedDimsHeader = (header.hasZ() ? 0b00000001 : 0) | (header.hasM() ? 0b00000010 : 0);
             extendedDimsHeader |= header.zPrecision() << 2;
             extendedDimsHeader |= header.mPrecision() << 5;
-
             out.writeByte(extendedDimsHeader);
         }
         if (header.hasSize()) {
@@ -194,23 +128,19 @@ public class TWKBWriter {
         }
     }
 
-    private TWKBHeader prepareHeader(Geometry geometry, TWKBHeader params,
-        boolean forcePreserveHeaderDimensions) {
-
+    private TWKBHeader prepareHeader(Geometry geometry, TWKBHeader params, boolean forcePreserveHeaderDimensions) {
         final boolean isEmpty = geometry.isEmpty();
         final GeometryType geometryType = GeometryType.valueOf(geometry.getClass());
         TWKBHeader header = forcePreserveHeaderDimensions ? params : setDimensions(geometry, params);
         header.setEmpty(isEmpty);
         header.setGeometryType(geometryType);
-
         if (isEmpty && header.hasBBOX()) {
             header = header.setHasBBOX(false);
         }
         return header;
     }
 
-    private void writeGeometryBody(Geometry geom, DataOutput out, TWKBHeader header)
-        throws IOException {
+    private void writeGeometryBody(Geometry geom, DataOutput out, TWKBHeader header) throws IOException {
         if (header.isEmpty()) {
             return;
         }
@@ -218,7 +148,7 @@ public class TWKBWriter {
             writeBbox(geom, out, header);
         }
         final GeometryType geometryType = GeometryType.valueOf(geom.getClass());
-        switch (geometryType) {
+        switch(geometryType) {
             case POINT:
                 writePoint((Point) geom, out, header);
                 return;
@@ -245,8 +175,7 @@ public class TWKBWriter {
         }
     }
 
-    private void writePoint(Point geom, DataOutput out, TWKBHeader header)
-        throws IOException {
+    private void writePoint(Point geom, DataOutput out, TWKBHeader header) throws IOException {
         assert !geom.isEmpty();
         CoordinateSequence seq = geom.getCoordinateSequence();
         int dimensions = header.getDimensions();
@@ -255,16 +184,13 @@ public class TWKBWriter {
         }
     }
 
-    private void writeCoordinateSequence(CoordinateSequence coordinateSequence,
-        DataOutput out, TWKBHeader header, long[] prev, int minNPoints) throws IOException {
-
+    private void writeCoordinateSequence(CoordinateSequence coordinateSequence, DataOutput out, TWKBHeader header, long[] prev, int minNPoints) throws IOException {
         final int dimensions = header.getDimensions();
         long[] delta = new long[dimensions];
         int nPoints = 0;
         int nPointsRemaining = coordinateSequence.size();
         // Real number of points can't be determined beforehand, since duplicated points may be removed, so buffering is required
         BufferedDataOutput bufferedOut = new BufferedDataOutput();
-
         for (int coordIndex = 0; coordIndex < coordinateSequence.size(); coordIndex++) {
             long diff = 0;
             nPointsRemaining--;
@@ -280,13 +206,11 @@ public class TWKBWriter {
                 // Skip this point
                 continue;
             }
-
             for (int ordinateIndex = 0; ordinateIndex < header.getDimensions(); ordinateIndex++) {
                 writeSignedVarLong(delta[ordinateIndex], bufferedOut);
             }
             nPoints++;
         }
-
         writeUnsignedVarInt(nPoints, out);
         out.write(bufferedOut.content());
     }
@@ -302,13 +226,11 @@ public class TWKBWriter {
         return Math.round(value * Math.pow(10, precision));
     }
 
-    private void writeLineString(LineString geom, DataOutput out, TWKBHeader header,
-        long[] prev) throws IOException {
+    private void writeLineString(LineString geom, DataOutput out, TWKBHeader header, long[] prev) throws IOException {
         writeCoordinateSequence(geom.getCoordinateSequence(), out, header, prev, 3);
     }
 
-    private void writePolygon(Polygon geom, DataOutput out, TWKBHeader header,
-        long[] prev) throws IOException {
+    private void writePolygon(Polygon geom, DataOutput out, TWKBHeader header, long[] prev) throws IOException {
         if (geom.isEmpty()) {
             writeUnsignedVarInt(0, out);
             return;
@@ -322,8 +244,7 @@ public class TWKBWriter {
         }
     }
 
-    private void writeLinearRing(LinearRing geom, DataOutput out, TWKBHeader header,
-        long[] prev) throws IOException {
+    private void writeLinearRing(LinearRing geom, DataOutput out, TWKBHeader header, long[] prev) throws IOException {
         if (geom.isEmpty()) {
             writeUnsignedVarInt(0, out);
             return;
@@ -331,12 +252,9 @@ public class TWKBWriter {
         writeCoordinateSequence(geom.getCoordinateSequence(), out, header, prev, 3);
     }
 
-    private void writeMultiPoint(MultiPoint geom, DataOutput out, TWKBHeader header)
-        throws IOException {
+    private void writeMultiPoint(MultiPoint geom, DataOutput out, TWKBHeader header) throws IOException {
         assert !geom.isEmpty();
-
-        CoordinateSequence seq = geom.getFactory().getCoordinateSequenceFactory()
-            .create(geom.getCoordinates());
+        CoordinateSequence seq = geom.getFactory().getCoordinateSequenceFactory().create(geom.getCoordinates());
         writeCoordinateSequence(seq, out, header, new long[header.getDimensions()], 2);
     }
 
@@ -365,18 +283,15 @@ public class TWKBWriter {
         }
     }
 
-    private int writeNumGeometries(GeometryCollection geom, DataOutput out)
-        throws IOException {
+    private int writeNumGeometries(GeometryCollection geom, DataOutput out) throws IOException {
         int size = geom.getNumGeometries();
         writeUnsignedVarInt(size, out);
         return size;
     }
 
-    private void writeBbox(Geometry geom, DataOutput out, TWKBHeader header)
-        throws IOException {
+    private void writeBbox(Geometry geom, DataOutput out, TWKBHeader header) throws IOException {
         final int dimensions = header.getDimensions();
         final double[] boundsCoordinates = computeEnvelope(geom, dimensions);
-
         for (int d = 0; d < dimensions; d++) {
             final int precision = header.getPrecision(d);
             double min = boundsCoordinates[2 * d];
@@ -421,8 +336,7 @@ public class TWKBWriter {
         }
 
         public byte[] content() {
-            return ((ByteArrayOutputStream) out).toByteArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

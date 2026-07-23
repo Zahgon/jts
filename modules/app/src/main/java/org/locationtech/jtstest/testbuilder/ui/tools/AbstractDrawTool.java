@@ -12,42 +12,37 @@
 package org.locationtech.jtstest.testbuilder.ui.tools;
 
 import java.awt.event.MouseEvent;
-
 import org.locationtech.jtstest.testbuilder.AppCursors;
 import org.locationtech.jtstest.testbuilder.model.GeometryType;
 
 //import com.vividsolutions.jtstest.testbuilder.IconLoader;
-
 /**
  * @version 1.7
  */
 public abstract class AbstractDrawTool extends LineBandTool {
 
-	protected AbstractDrawTool() {
-	  super(AppCursors.DRAW_GEOM);
-	}
+    protected AbstractDrawTool() {
+        super(AppCursors.DRAW_GEOM);
+    }
 
-	protected abstract int getGeometryType();
+    protected abstract int getGeometryType();
 
-	public void mouseClicked(MouseEvent e) {
-		setBandType();
-		super.mouseClicked(e);
-	}
+    public void mouseClicked(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected void bandFinished() throws Exception {
-		setType();
-		geomModel().addComponent(getCoordinates());
-		panel().updateGeom();
-	}
+    protected void bandFinished() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void setType() {
-		if (panel().getModel() == null)
-			return;
-		panel().getGeomModel().setGeometryType(getGeometryType());
-	}
+    private void setType() {
+        if (panel().getModel() == null)
+            return;
+        panel().getGeomModel().setGeometryType(getGeometryType());
+    }
 
-	private void setBandType() {
-		int geomType = getGeometryType();
-		setCloseRing(geomType == GeometryType.POLYGON);
-	}
+    private void setBandType() {
+        int geomType = getGeometryType();
+        setCloseRing(geomType == GeometryType.POLYGON);
+    }
 }

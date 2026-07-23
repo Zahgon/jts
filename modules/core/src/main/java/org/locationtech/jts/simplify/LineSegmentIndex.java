@@ -9,12 +9,10 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.simplify;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.LineSegment;
 import org.locationtech.jts.index.ItemVisitor;
@@ -26,70 +24,49 @@ import org.locationtech.jts.index.quadtree.Quadtree;
  *
  * @author Martin Davis
  */
-class LineSegmentIndex
-{
-  private Quadtree index = new Quadtree();
+class LineSegmentIndex {
 
-  public LineSegmentIndex()
-  {
-  }
+    private Quadtree index = new Quadtree();
 
-  public void add(TaggedLineString line) {
-    TaggedLineSegment[] segs = line.getSegments();
-    for (int i = 0; i < segs.length; i++) {
-      TaggedLineSegment seg = segs[i];
-      add(seg);
+    public LineSegmentIndex() {
     }
-  }
 
-  public void add(LineSegment seg)
-  {
-    index.insert(new Envelope(seg.p0, seg.p1), seg);
-  }
+    public void add(TaggedLineString line) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public void remove(LineSegment seg)
-  {
-    index.remove(new Envelope(seg.p0, seg.p1), seg);
-  }
+    public void add(LineSegment seg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public List<Object> query(LineSegment querySeg)
-  {
-    Envelope env = new Envelope(querySeg.p0, querySeg.p1);
+    public void remove(LineSegment seg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    LineSegmentVisitor visitor = new LineSegmentVisitor(querySeg);
-    index.query(env, visitor);
-    List<Object> itemsFound = visitor.getItems();
-
-//    List listQueryItems = index.query(env);
-//    System.out.println("visitor size = " + itemsFound.size()
-//                       + "  query size = " + listQueryItems.size());
-//    List itemsFound = index.query(env);
-
-    return itemsFound;
-  }
+    public List<Object> query(LineSegment querySeg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
 
 /**
  * ItemVisitor subclass to reduce volume of query results.
  */
-class LineSegmentVisitor
-    implements ItemVisitor
-{
-// MD - only seems to make about a 10% difference in overall time.
+class LineSegmentVisitor implements ItemVisitor {
 
-  private LineSegment querySeg;
-  private ArrayList<Object> items = new ArrayList<Object>();
+    // MD - only seems to make about a 10% difference in overall time.
+    private LineSegment querySeg;
 
-  public LineSegmentVisitor(LineSegment querySeg) {
-    this.querySeg = querySeg;
-  }
+    private ArrayList<Object> items = new ArrayList<Object>();
 
-  public void visitItem(Object item)
-  {
-    LineSegment seg = (LineSegment) item;
-    if (Envelope.intersects(seg.p0, seg.p1, querySeg.p0, querySeg.p1))
-      items.add(item);
-  }
+    public LineSegmentVisitor(LineSegment querySeg) {
+        this.querySeg = querySeg;
+    }
 
-  public ArrayList<Object> getItems() { return items; }
+    public void visitItem(Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ArrayList<Object> getItems() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -9,25 +9,17 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder.geom;
 
 import org.locationtech.jts.geom.Envelope;
 
-public class EnvelopeUtil 
-{
-	public static double minExtent(Envelope env)
-	{
-		double w = env.getWidth();
-		double h = env.getHeight();
-		if (w < h) return w;
-		return h;
-	}
-	public static double maxExtent(Envelope env)
-	{
-		double w = env.getWidth();
-		double h = env.getHeight();
-		if (w > h) return w;
-		return h;
-	}
+public class EnvelopeUtil {
+
+    public static double minExtent(Envelope env) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static double maxExtent(Envelope env) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -14,7 +14,6 @@ package org.locationtech.jtstest.function;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.DIFFERENCE;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.INTERSECTION;
 import static org.locationtech.jts.operation.overlayng.OverlayNG.UNION;
-
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.noding.Noder;
 import org.locationtech.jts.noding.ValidatingNoder;
@@ -25,62 +24,32 @@ import org.locationtech.jts.operation.union.UnionStrategy;
 
 public class OverlayNGSnappingFunctions {
 
-  public static Geometry difference(Geometry a, Geometry b, double tolerance) {
-    return OverlayNG.overlay(a, b, DIFFERENCE, null, getNoder(tolerance) );
-  }
+    public static Geometry difference(Geometry a, Geometry b, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry intersection(Geometry a, Geometry b, double tolerance) {
-    return OverlayNG.overlay(a, b, INTERSECTION, null, getNoder(tolerance) );
-  }
+    public static Geometry intersection(Geometry a, Geometry b, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry union(Geometry a, Geometry b, double tolerance) {
-    return OverlayNG.overlay(a, b, UNION, null, getNoder(tolerance) );
-  }
+    public static Geometry union(Geometry a, Geometry b, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private static Noder getNoder(double tolerance) {
-    SnappingNoder snapNoder = new SnappingNoder(tolerance);
-    return new ValidatingNoder(snapNoder);
-  }
-  
+    private static Noder getNoder(double tolerance) {
+        SnappingNoder snapNoder = new SnappingNoder(tolerance);
+        return new ValidatingNoder(snapNoder);
+    }
 
+    public static Geometry unaryUnion(Geometry a, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Geometry unaryUnion(Geometry a, double tolerance) {
-    UnionStrategy unionSRFun = new UnionStrategy() {
+    private static Geometry unionNoValid(Geometry a, Geometry b, double tolerance) {
+        return OverlayNG.overlay(a, b, UNION, null, new SnappingNoder(tolerance));
+    }
 
-      public Geometry union(Geometry g0, Geometry g1) {
-         return OverlayNGSnappingFunctions.union(g0, g1, tolerance );
-      }
-
-      @Override
-      public boolean isFloatingPrecision() {
-        return true;
-      }
-      
-    };
-    UnaryUnionOp op = new UnaryUnionOp(a);
-    op.setUnionFunction(unionSRFun);
-    return op.union();
-  }
-  
-  private static Geometry unionNoValid(Geometry a, Geometry b, double tolerance) {
-    return OverlayNG.overlay(a, b, UNION, null, new SnappingNoder(tolerance) );
-  }
-  
-  public static Geometry unaryUnionNoValid(Geometry a, double tolerance) {
-    UnionStrategy unionSRFun = new UnionStrategy() {
-
-      public Geometry union(Geometry g0, Geometry g1) {
-         return OverlayNGSnappingFunctions.unionNoValid(g0, g1, tolerance );
-      }
-
-      @Override
-      public boolean isFloatingPrecision() {
-        return true;
-      }
-      
-    };
-    UnaryUnionOp op = new UnaryUnionOp(a);
-    op.setUnionFunction(unionSRFun);
-    return op.union();
-  }
+    public static Geometry unaryUnionNoValid(Geometry a, double tolerance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -15,7 +15,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.locationtech.jts.algorithm.BoundaryNodeRule;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.LineString;
@@ -23,61 +22,58 @@ import org.locationtech.jts.geom.LineString;
 /**
  * Determines the boundary points of a linear geometry,
  * using a {@link BoundaryNodeRule}.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 class LinearBoundary {
-  
-  private Map<Coordinate, Integer> vertexDegree = new HashMap<Coordinate, Integer>();
-  private boolean hasBoundary;
-  private BoundaryNodeRule boundaryNodeRule;
-  
-  public LinearBoundary(List<LineString> lines, BoundaryNodeRule bnRule) {
-    //assert: dim(geom) == 1
-    this.boundaryNodeRule = bnRule;
-    vertexDegree = computeBoundaryPoints(lines);
-    hasBoundary = checkBoundary(vertexDegree);
-  }
 
-  private boolean checkBoundary(Map<Coordinate, Integer> vertexDegree) {
-    for (int degree : vertexDegree.values()) {
-      if (boundaryNodeRule.isInBoundary(degree)) {
-        return true;
-      }
+    private Map<Coordinate, Integer> vertexDegree = new HashMap<Coordinate, Integer>();
+
+    private boolean hasBoundary;
+
+    private BoundaryNodeRule boundaryNodeRule;
+
+    public LinearBoundary(List<LineString> lines, BoundaryNodeRule bnRule) {
+        //assert: dim(geom) == 1
+        this.boundaryNodeRule = bnRule;
+        vertexDegree = computeBoundaryPoints(lines);
+        hasBoundary = checkBoundary(vertexDegree);
     }
-    return false;
-  }
 
-  public boolean hasBoundary() {
-    return hasBoundary;
-  }
-  
-  public boolean isBoundary(Coordinate pt) {
-    if (! vertexDegree.containsKey(pt))
-      return false;
-    int degree = vertexDegree.get(pt);
-    return boundaryNodeRule.isInBoundary(degree);
-  }
-  
-  private static Map<Coordinate, Integer> computeBoundaryPoints(List<LineString> lines) {
-    Map<Coordinate, Integer> vertexDegree = new HashMap<Coordinate, Integer>();
-    for (LineString line : lines) {
-      if (line.isEmpty())
-        continue;
-      addEndpoint(line.getCoordinateN(0), vertexDegree);
-      addEndpoint(line.getCoordinateN(line.getNumPoints() - 1), vertexDegree);
+    private boolean checkBoundary(Map<Coordinate, Integer> vertexDegree) {
+        for (int degree : vertexDegree.values()) {
+            if (boundaryNodeRule.isInBoundary(degree)) {
+                return true;
+            }
+        }
+        return false;
     }
-    return vertexDegree;
-  }
 
-  private static void addEndpoint(Coordinate p, Map<Coordinate, Integer> degree) {
-    int dim = 0;
-    if (degree.containsKey(p)) {
-      dim = degree.get(p);
+    public boolean hasBoundary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    dim++;
-    degree.put(p, dim);
-  }
 
+    public boolean isBoundary(Coordinate pt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Map<Coordinate, Integer> computeBoundaryPoints(List<LineString> lines) {
+        Map<Coordinate, Integer> vertexDegree = new HashMap<Coordinate, Integer>();
+        for (LineString line : lines) {
+            if (line.isEmpty())
+                continue;
+            addEndpoint(line.getCoordinateN(0), vertexDegree);
+            addEndpoint(line.getCoordinateN(line.getNumPoints() - 1), vertexDegree);
+        }
+        return vertexDegree;
+    }
+
+    private static void addEndpoint(Coordinate p, Map<Coordinate, Integer> degree) {
+        int dim = 0;
+        if (degree.containsKey(p)) {
+            dim = degree.get(p);
+        }
+        dim++;
+        degree.put(p, dim);
+    }
 }

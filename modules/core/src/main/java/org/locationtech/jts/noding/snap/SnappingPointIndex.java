@@ -17,64 +17,39 @@ import org.locationtech.jts.index.kdtree.KdTree;
 
 /**
  * An index providing fast creation and lookup of snap points.
- * 
- * @author mdavis
  *
+ * @author mdavis
  */
 public class SnappingPointIndex {
 
-  private double snapTolerance;
+    private double snapTolerance;
 
-  /**
-   * Since points are added incrementally, this index needs to be dynamic.
-   * This class also makes use of the KdTree support for a tolerance distance
-   * for point equality.
-   */
-  private KdTree snapPointIndex;
-  
-  /**
-   * Creates a snap point index using a specified distance tolerance.
-   * 
-   * @param snapTolerance points are snapped if within this distance
-   */
-  public SnappingPointIndex(double snapTolerance) {
-    this.snapTolerance = snapTolerance;
-    snapPointIndex = new KdTree(snapTolerance);
-  }
-  
-  /**
-   * Snaps a coordinate to an existing snap point, 
-   * if it is within the snap tolerance distance.
-   * Otherwise adds the coordinate to the snap point index.
-   * 
-   * @param p the point to snap
-   * @return the point it snapped to, or the input point
-   */
-  public Coordinate snap(Coordinate p) {
     /**
-     * Inserting the coordinate snaps it to any existing
-     * one within tolerance, or adds it if not.
+     * Since points are added incrementally, this index needs to be dynamic.
+     * This class also makes use of the KdTree support for a tolerance distance
+     * for point equality.
      */
-    KdNode node = snapPointIndex.insert(p);
-    return node.getCoordinate();
-  }
+    private KdTree snapPointIndex;
 
-  /**
-   * Gets the snapping tolerance value for the index.
-   * 
-   * @return the snapping tolerance value
-   */
-  public double getTolerance() {
-    return snapTolerance;
-  }
+    /**
+     * Creates a snap point index using a specified distance tolerance.
+     *
+     * @param snapTolerance points are snapped if within this distance
+     */
+    public SnappingPointIndex(double snapTolerance) {
+        this.snapTolerance = snapTolerance;
+        snapPointIndex = new KdTree(snapTolerance);
+    }
 
-  /**
-   * Computes the depth of the index tree.
-   * 
-   * @return the depth of the index tree
-   */
-  public int depth() {
-    return snapPointIndex.depth();
-  }
+    public Coordinate snap(Coordinate p) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public double getTolerance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int depth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

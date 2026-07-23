@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.algorithm.distance;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -22,98 +21,59 @@ import org.locationtech.jts.io.WKTWriter;
  */
 public class PointPairDistance {
 
-  private final Coordinate[] pt = { new Coordinate(), new Coordinate() };
-  private double distance = Double.NaN;
-  private boolean isNull = true;
+    private final Coordinate[] pt = { new Coordinate(), new Coordinate() };
 
-  /**
-   * Creates an instance of this class
-   */
-  public PointPairDistance()
-  {
-  }
+    private double distance = Double.NaN;
 
-  /**
-   * Initializes this instance.
-   */
-  public void initialize() { isNull = true; }
+    private boolean isNull = true;
 
-  /**
-   * Initializes the points, computing the distance between them.
-   * @param p0 the 1st point
-   * @param p1 the 2nd point
-   */
-  public void initialize(Coordinate p0, Coordinate p1)  {
-    initialize(p0, p1, p0.distance(p1));
-  }
-
-  /**
-   * Initializes the points, avoiding recomputing the distance.
-   * @param p0 the 1st point
-   * @param p1 the 2nd point
-   * @param distance the distance between p0 and p1
-   */
-  void initialize(Coordinate p0, Coordinate p1, double distance)
-  {
-    pt[0].setCoordinate(p0);
-    pt[1].setCoordinate(p1);
-    this.distance = distance;
-    isNull = false;
-  }
-
-  /**
-   * Gets the distance between the paired points
-   * @return the distance between the paired points
-   */
-  public double getDistance() { return distance; }
-
-  /**
-   * Gets the paired points
-   * @return the paired points
-   */
-  public Coordinate[] getCoordinates() { return pt; }
-
-  /**
-   * Gets one of the paired points
-   * @param i the index of the paired point (0 or 1)
-   * @return A point
-   */
-  public Coordinate getCoordinate(int i) { return pt[i]; }
-
-  public void setMaximum(PointPairDistance ptDist)
-  {
-    setMaximum(ptDist.pt[0], ptDist.pt[1]);
-  }
-
-  public void setMaximum(Coordinate p0, Coordinate p1)
-  {
-    if (isNull) {
-      initialize(p0, p1);
-      return;
+    /**
+     * Creates an instance of this class
+     */
+    public PointPairDistance() {
     }
-    double dist = p0.distance(p1);
-    if (dist > distance)
-      initialize(p0, p1, dist);
-  }
 
-  public void setMinimum(PointPairDistance ptDist)
-  {
-    setMinimum(ptDist.pt[0], ptDist.pt[1]);
-  }
-
-  public void setMinimum(Coordinate p0, Coordinate p1)
-  {
-    if (isNull) {
-      initialize(p0, p1);
-      return;
+    public void initialize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    double dist = p0.distance(p1);
-    if (dist < distance)
-      initialize(p0, p1, dist);
-  }
 
-  public String toString()
-  {
-  	return WKTWriter.toLineString(pt[0], pt[1]);
-  }
+    public void initialize(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    void initialize(Coordinate p0, Coordinate p1, double distance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getDistance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate[] getCoordinates() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinate(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setMaximum(PointPairDistance ptDist) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setMaximum(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setMinimum(PointPairDistance ptDist) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setMinimum(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

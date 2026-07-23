@@ -15,43 +15,23 @@ import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jtstest.testbuilder.geom.GeometryBoxDeleter;
 
-
 /**
  * Deletes vertices or components within a selection box from a geometry component
  * @version 1.7
  */
 public class DeleteByBoxTool extends BoxBandTool {
-  private static DeleteByBoxTool singleton = null;
 
-  public static DeleteByBoxTool getInstance() {
-    if (singleton == null)
-      singleton = new DeleteByBoxTool();
-    return singleton;
-  }
+    private static DeleteByBoxTool singleton = null;
 
-  private DeleteByBoxTool() {
-    super();
-  }
-
-  protected void gestureFinished() 
-  {      
-    Envelope env = getBox().getEnvelopeInternal();
-    Geometry g = geomModel().getGeometry();
-    
-    Geometry edit = null;
-    
-    if (isRightButton()) {
-      edit = GeometryBoxDeleter.deleteVertices(g, env);
+    public static DeleteByBoxTool getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    else if (isControlKeyDown()) {
-      edit = GeometryBoxDeleter.deleteComponents(g, env, true);
-    }
-    else {
-      edit = GeometryBoxDeleter.deleteComponents(g, env, false);
-    }
-    
-    geomModel().setGeometry(edit);
-  }
 
+    private DeleteByBoxTool() {
+        super();
+    }
 
+    protected void gestureFinished() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

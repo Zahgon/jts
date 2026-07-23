@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jts.algorithm.match;
 
 import org.locationtech.jts.geom.Geometry;
@@ -21,34 +20,25 @@ import org.locationtech.jts.geom.Geometry;
  * Higher measures indicate a great degree of similarity.
  * <p>
  * NOTE: Currently experimental and incomplete.
- * 
- * @author mbdavis
  *
+ * @author mbdavis
  */
-public class AreaSimilarityMeasure 
-	implements SimilarityMeasure
-{
-	/*
+public class AreaSimilarityMeasure implements SimilarityMeasure {
+
+    /*
 	public static double measure(Geometry a, Geometry b)
 	{
 		AreaSimilarityMeasure gv = new AreaSimilarityMeasure(a, b);
 		return gv.measure();
 	}
 	*/
-	
-  /**
-   * Creates a new instance.
-   */
-	public AreaSimilarityMeasure()
-	{
-	}
-	
-	public double measure(Geometry g1, Geometry g2)
-	{		
-		double areaInt = g1.intersection(g2).getArea();
-		double areaUnion = g1.union(g2).getArea();
-		return areaInt / areaUnion;
-	}
-	
-	
+    /**
+     * Creates a new instance.
+     */
+    public AreaSimilarityMeasure() {
+    }
+
+    public double measure(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

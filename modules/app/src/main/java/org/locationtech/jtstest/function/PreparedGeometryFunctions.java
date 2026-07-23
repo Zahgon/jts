@@ -9,7 +9,6 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.function;
 
 import org.locationtech.jts.geom.Geometry;
@@ -19,35 +18,26 @@ import org.locationtech.jts.geom.prep.PreparedGeometryFactory;
 /**
  * Function to execute PreparedGeometry methods which have optimized behaviour.
  * @author mdavis
- *
  */
-public class PreparedGeometryFunctions 
-{
-  private static PreparedGeometry createPG(Geometry g)
-  {
-    return (new PreparedGeometryFactory()).create(g);
-  }
-  
-  public static boolean preparedIntersects(Geometry g1, Geometry g2)
-  {
-    return createPG(g1).intersects(g2);
-  }
+public class PreparedGeometryFunctions {
 
-  public static boolean preparedContains(Geometry g1, Geometry g2)
-  {
-    return createPG(g1).contains(g2);
-  }
+    private static PreparedGeometry createPG(Geometry g) {
+        return (new PreparedGeometryFactory()).create(g);
+    }
 
-  public static boolean preparedContainsProperly(Geometry g1, Geometry g2)
-  {
-    return createPG(g1).containsProperly(g2);
-  }
+    public static boolean preparedIntersects(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static boolean preparedCovers(Geometry g1, Geometry g2)
-  {
-    return createPG(g1).covers(g2);
-  }
+    public static boolean preparedContains(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  
+    public static boolean preparedContainsProperly(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static boolean preparedCovers(Geometry g1, Geometry g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

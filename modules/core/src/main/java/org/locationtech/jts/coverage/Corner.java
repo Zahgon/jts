@@ -19,111 +19,85 @@ import org.locationtech.jts.geom.Triangle;
 import org.locationtech.jts.simplify.LinkedLine;
 
 class Corner implements Comparable<Corner> {
-  private LinkedLine edge;
-  private int index;
-  private int prev;
-  private int next;
-  private double area;
 
-  public Corner(LinkedLine edge, int i, double area) {
-    this.edge = edge;
-    this.index = i; 
-    this.prev = edge.prev(i);
-    this.next = edge.next(i);
-    this.area = area;
-  }
+    private LinkedLine edge;
 
-  public boolean isVertex(int index) {
-    return index == this.index
-        || index == prev
-        || index == next;
-  }
+    private int index;
 
-  public int getIndex() {
-    return index;
-  }
-  
-  public Coordinate getCoordinate() {
-    return edge.getCoordinate(index);
-  }
-  
-  public double getArea() {
-    return area;
-  }
-  
-  public Coordinate prev() {
-    return edge.getCoordinate(prev);  
-  }
-  
-  public Coordinate next() {
-    return edge.getCoordinate(next);  
-  }
+    private int prev;
 
-  /**
-   * Orders corners by increasing area.
-   * To ensure equal-area corners have a deterministic ordering,
-   * if area is equal then compares corner index.
-   */
-  @Override
-  public int compareTo(Corner o) {
-    int comp = Double.compare(area, o.area);
-    if (comp != 0) 
-      return comp;
-    //-- ensure equal-area corners have a deterministic ordering
-    return Integer.compare(index, o.index);
-  }
-  
-  public Envelope envelope() {
-    Coordinate pp = edge.getCoordinate(prev);
-    Coordinate p = edge.getCoordinate(index);
-    Coordinate pn = edge.getCoordinate(next);
-    Envelope env = new Envelope(pp, pn);
-    env.expandToInclude(p);
-    return env;
-  }
-  
-  public boolean isVertex(Coordinate v) {
-    if (v.equals2D(edge.getCoordinate(prev))) return true;
-    if (v.equals2D(edge.getCoordinate(index))) return true;
-    if (v.equals2D(edge.getCoordinate(next))) return true;
-    return false;
-  }
+    private int next;
 
-  public boolean isBaseline(Coordinate p0, Coordinate p1) {
-    Coordinate prev = prev();
-    Coordinate next = next();
-    if (prev.equals2D( p0 ) && next.equals2D( p1 )) return true;
-    if (prev.equals2D( p1 ) && next.equals2D( p0 )) return true;
-    return false;
-  }
-  
-  public boolean intersects(Coordinate v) {
-    Coordinate pp = edge.getCoordinate(prev);
-    Coordinate p = edge.getCoordinate(index);
-    Coordinate pn = edge.getCoordinate(next);
-    return Triangle.intersects(pp, p, pn, v);
-  }
-  
-  public boolean isRemoved() {
-    return edge.prev(index) != prev || edge.next(index) != next;
-  }
-  
-  public LineString toLineString() {
-    Coordinate pp = edge.getCoordinate(prev);
-    Coordinate p = edge.getCoordinate(index);
-    Coordinate pn = edge.getCoordinate(next);
-    return (new GeometryFactory()).createLineString(
-        new Coordinate[] { safeCoord(pp), safeCoord(p), safeCoord(pn) });
-  }
+    private double area;
 
-  public String toString() {
-    return toLineString().toString();
-  }
+    public Corner(LinkedLine edge, int i, double area) {
+        this.edge = edge;
+        this.index = i;
+        this.prev = edge.prev(i);
+        this.next = edge.next(i);
+        this.area = area;
+    }
 
-  private static Coordinate safeCoord(Coordinate p) {
-    if (p == null) return new Coordinate(Double.NaN, Double.NaN);
-    return p;
-  }
+    public boolean isVertex(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public int getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate getCoordinate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public double getArea() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate prev() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Coordinate next() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int compareTo(Corner o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Envelope envelope() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isVertex(Coordinate v) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isBaseline(Coordinate p0, Coordinate p1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean intersects(Coordinate v) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean isRemoved() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public LineString toLineString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Coordinate safeCoord(Coordinate p) {
+        if (p == null)
+            return new Coordinate(Double.NaN, Double.NaN);
+        return p;
+    }
 }
-

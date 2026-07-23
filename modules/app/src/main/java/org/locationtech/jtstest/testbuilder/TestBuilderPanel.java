@@ -9,32 +9,29 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.testbuilder;
 
 import javax.swing.JPanel;
-
 import org.locationtech.jtstest.testbuilder.model.TestBuilderModel;
 
+public abstract class TestBuilderPanel extends JPanel {
 
-public abstract class TestBuilderPanel extends JPanel 
-{
-  protected TestBuilderModel tbModel;
-  //protected JTSTestBuilderFrame tbFrame;
-  
-  TestBuilderPanel() {
-    /*
+    protected TestBuilderModel tbModel;
+
+    //protected JTSTestBuilderFrame tbFrame;
+    TestBuilderPanel() {
+        /*
     try {
         jbInit();
     } catch (Exception ex) {
         ex.printStackTrace();
     }
     */
-  }
-  
-  protected abstract void uiInit();
+    }
 
-  public void setModel(TestBuilderModel tbModel) {
-    this.tbModel = tbModel;
-  }
+    protected abstract void uiInit();
+
+    public void setModel(TestBuilderModel tbModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

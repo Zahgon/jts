@@ -9,23 +9,15 @@
  *
  * http://www.eclipse.org/org/documents/edl-v10.php.
  */
-
 package org.locationtech.jtstest.util;
 
 public class ExceptionFormatter {
 
-  public static String getFullString(Throwable ex)
-  {
-    return ex.getClass().getName() + " : " + ex.toString();
-  }
+    public static String getFullString(Throwable ex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static String condense(String str) {
-    final int N_START = 10;
-    final int N_END = 10;
-    int len = str.length();
-    if (len <= N_START + N_END + 10) return str;
-    return str.substring(0, N_START)
-        + "..."
-        + str.substring(len - N_START, len);
-  }
+    public static String condense(String str) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
